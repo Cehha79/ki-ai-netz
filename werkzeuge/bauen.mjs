@@ -121,7 +121,8 @@ async function chromeStarten() {
   await cdp("Page.enable");
   await cdp("Runtime.enable");
   // Gebaut und fotografiert wird im dunklen Thema, dem Erscheinungsbild der Website.
-  await cdp("Emulation.setEmulatedMedia", { features: [{ name: "prefers-color-scheme", value: "dark" }] });
+  // Ohne Bewegung bauen: Zahlen, die beim Laden hochzählen, stehen so mit ihrem Endwert im HTML.
+  await cdp("Emulation.setEmulatedMedia", { features: [{ name: "prefers-color-scheme", value: "dark" }, { name: "prefers-reduced-motion", value: "reduce" }] });
 }
 
 async function aufrufen(datei, zusatz, sprache) {
@@ -151,8 +152,6 @@ function abzug(w) {
   h.lang = w.sprache;
   h.dataset.sprache = w.sprache;
   // Was nur zur Laufzeit gehört, kommt nicht in die gebaute Datei.
-  const uhr = d.getElementById("uhr");
-  if (uhr) uhr.textContent = "";
   for (const fremd of d.querySelectorAll('script[src^="http"]')) fremd.remove();
   // Gemeinsame Dateien liegen eine Ebene über dem Sprachordner.
   const hoch = wert => /^(https?:|data:|mailto:|#|\.\.\/)/.test(wert) ? wert : "../" + wert;

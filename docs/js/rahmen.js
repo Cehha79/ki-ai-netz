@@ -1,4 +1,4 @@
-// Baut auf jeder Seite den gemeinsamen Rahmen: Seitenleiste, Kopfzeile, Fußzeile und die Übersicht des Bereichs.
+// Baut auf jeder Seite den gemeinsamen Rahmen: Seitenleiste, Kopfzeile, Überschrift und Fußzeile.
 // Steuert außerdem Sprache, Klang und Bewegung. Die Inhalte kommen aus js/texte.js und js/bereiche.js.
 (() => {
   "use strict";
@@ -7,11 +7,15 @@
   const bereiche = window.KI_BEREICHE || [];
   const Klang = window.Klang;
   const sprachen = ["de", "en", "tr"];
-  const sprachkennung = { de: "de-DE", en: "en-GB", tr: "tr-TR" };
   const $ = id => document.getElementById(id);
   // Die Seite gehört zu einem der acht Bereiche oder ist eine Nebenseite ohne Platz in der Leiste.
   const nebenseiten = window.KI_NEBENSEITEN || [];
   const bereich = [...bereiche, ...nebenseiten].find(eintrag => eintrag.id === document.body.dataset.bereich) || bereiche[0];
+  // Die Farbe des Bereichs hängt in css/mosaik.css an dieser Kennung; am html-Element kann Rahmen.farbe("f") sie lesen.
+  document.documentElement.dataset.bereich = bereich.id;
+  const leistengruppen = window.KI_LEISTENGRUPPEN || [];
+  // Eine Nebenseite kann zu einem Bereich gehören (eltern); die Leiste kennzeichnet dann diesen.
+  const leistenBereich = bereiche.find(eintrag => eintrag.id === bereich.eltern) || bereich;
   const versionsangabe = document.querySelector('meta[name="site-version"]');
   const seitenversion = versionsangabe ? versionsangabe.content : "";
   // Gebaute Seiten (werkzeuge/bauen.mjs) liegen in einem Ordner je Sprache und nennen die Sprache
@@ -73,33 +77,73 @@
     return knoten;
   }
 
-  // Baut eine Tafel: Kasten mit Kopfzeile in eckigen Klammern und optionalem Zusatz rechts.
+  // Baut eine Tafel: Kasten mit Titel und optionalem Zusatz rechts.
   function tafel(titel, zusatz) {
     const kasten = el("section", "tafel");
-    const kopf = el("h2", "", "[ " + titel + " ]");
+    const kopf = el("h2", "", titel);
     if (zusatz) kopf.append(el("small", "", zusatz));
     kasten.append(kopf);
     return kasten;
   }
 
+  // Adresse eines Bausteins: in der gebauten Fassung eine eigene Datei, sonst ein Anker der Bereichsseite.
+  // Der erste Baustein steht auf der Seite des Bereichs selbst.
+  // Ein Sprungziel (anker) liegt immer auf der Seite des Bereichs.
+  function bausteinAdresse(eintrag, baustein) {
+    if (baustein.anker) return eintrag.datei + "#" + baustein.anker;
+    const erster = eintrag.bausteine.find(kandidat => kandidat.id);
+    if (!gebaut) return eintrag.datei + "#" + baustein.id;
+    return baustein === erster ? eintrag.datei : eintrag.datei.replace(".html", "-" + baustein.id + ".html");
+  }
+
+  // Seitenleiste: Bereiche in Gruppen, jeder mit Punkt in seiner Farbe und seinem Umfang.
+  // Der Bereich der Seite zeigt darunter seine Bausteine.
   function leisteBauen() {
     const leiste = $("leiste");
     leiste.setAttribute("aria-label", T("nav.seitennavigation"));
     const marke = el("a", "marke");
     marke.href = "index.html";
-    marke.append(el("b", "", "KI/AI-NETZ"), el("small", "", T("marke.unterzeile")));
-    const nav = el("nav");
-    nav.setAttribute("aria-label", T("nav.bereiche"));
-    for (const eintrag of bereiche) {
-      const link = el("a");
-      link.href = eintrag.datei;
-      link.title = L(eintrag.name);
-      if (eintrag === bereich) link.setAttribute("aria-current", "page");
-      link.append(el("span", "", eintrag.nr), el("b", "", L(eintrag.name)));
-      link.addEventListener("mouseenter", () => Klang.ton(660, 0.2, 0.04));
-      nav.append(link);
+    const zeichen = el("i");
+    zeichen.setAttribute("aria-hidden", "true");
+    zeichen.append(el("b"), el("b"), el("b"), el("b"));
+    marke.append(zeichen, el("span", "", "KI/AI-Netz"));
+    const gruppen = leistengruppen.map(gruppe => {
+      const nav = el("nav", "gruppe");
+      nav.setAttribute("aria-label", T("nav." + gruppe));
+      nav.append(el("p", "gruppe-titel", T("nav." + gruppe)));
+      for (const eintrag of bereiche.filter(kandidat => kandidat.gruppe === gruppe)) {
+        const link = el("a");
+        link.href = eintrag.datei;
+        link.dataset.bereich = eintrag.id;
+        if (eintrag === leistenBereich) link.setAttribute("aria-current", eintrag === bereich ? "page" : "true");
+        link.append(el("i", "punkt"), el("span", "", L(eintrag.name)), el("em", "", String(eintrag.umfang || eintrag.bausteine.length)));
+        link.addEventListener("mouseenter", () => Klang.ton(660, 0.2, 0.04));
+        nav.append(link);
+        const unterpunkte = eintrag === leistenBereich ? eintrag.bausteine.filter(baustein => baustein.id || baustein.anker) : [];
+        if (!unterpunkte.length) continue;
+        const unter = el("div", "unter");
+        for (const baustein of unterpunkte) {
+          const zeile = el("a", "", L(baustein.name));
+          zeile.href = bausteinAdresse(eintrag, baustein);
+          zeile.dataset.baustein = baustein.id || baustein.anker;
+          unter.append(zeile);
+        }
+        nav.append(unter);
+      }
+      return nav;
+    });
+    leiste.replaceChildren(marke, ...gruppen, el("div", "leiste-fuss", T("marke.projekt")));
+    unterpunkt(gewaehlterBaustein);
+  }
+
+  // Kennzeichnet in der Leiste den Baustein, der gerade gezeigt wird (js/reiter.js meldet ihn).
+  let gewaehlterBaustein = "";
+  function unterpunkt(kennung) {
+    gewaehlterBaustein = kennung;
+    for (const zeile of document.querySelectorAll("#leiste .unter a")) {
+      if (zeile.dataset.baustein === kennung) zeile.setAttribute("aria-current", "true");
+      else zeile.removeAttribute("aria-current");
     }
-    leiste.replaceChildren(marke, nav, el("div", "leiste-fuss", T("marke.projekt")));
   }
 
   function klangKnopfBeschriften(knopf) {
@@ -114,10 +158,13 @@
 
   function kopfBauen() {
     const pfad = el("div", "pfad");
-    pfad.append(document.createTextNode("KI/AI-NETZ / "), el("b", "", L(bereich.name)));
-    const uhr = el("div", "uhr");
-    uhr.id = "uhr";
-    uhr.setAttribute("aria-hidden", "true");
+    pfad.append(document.createTextNode("KI/AI-Netz · "));
+    if (leistenBereich !== bereich) {
+      const eltern = el("a", "", L(leistenBereich.name));
+      eltern.href = leistenBereich.datei;
+      pfad.append(eltern, document.createTextNode(" · "));
+    }
+    pfad.append(el("b", "", L(bereich.name)));
 
     const sprachwahl = el("div", "sprachwahl");
     sprachwahl.setAttribute("role", "group");
@@ -151,16 +198,7 @@
 
     const schalter = el("div", "schalter");
     schalter.append(sprachwahl, klangKnopf, bewegungKnopf);
-    $("kopf").replaceChildren(pfad, uhr, schalter);
-    uhrStellen();
-  }
-
-  function uhrStellen() {
-    const uhr = $("uhr");
-    if (!uhr) return;
-    uhr.textContent = new Intl.DateTimeFormat(sprachkennung[sprache], {
-      day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false
-    }).format(new Date());
+    $("kopf").replaceChildren(pfad, schalter);
   }
 
   function titelBauen() {
@@ -168,9 +206,7 @@
     document.title = bereich.id === "start" ? "KI/AI-Netz · " + L(bereich.titel) + " " + L(bereich.akzent) : L(bereich.name) + " · KI/AI-Netz";
     const beschreibung = document.querySelector('meta[name="description"]');
     if (beschreibung) beschreibung.content = L(bereich.text);
-    const zeiger = el("i", "zeiger");
-    zeiger.setAttribute("aria-hidden", "true");
-    $("seitentitel").replaceChildren(document.createTextNode(L(bereich.titel) + " "), el("span", "", L(bereich.akzent)), zeiger);
+    $("seitentitel").replaceChildren(document.createTextNode(L(bereich.titel) + " "), el("span", "", L(bereich.akzent)));
     $("seitentext").textContent = L(bereich.text);
   }
 
@@ -242,6 +278,7 @@
     L,
     el,
     tafel,
+    unterpunkt,
     bereich,
     wurzel,
     gebaut,
@@ -260,7 +297,6 @@
 
   document.documentElement.classList.toggle("ruhig", !bewegung);
   allesBauen();
-  setInterval(uhrStellen, 1000);
 
   // Besucherzähler GoatCounter: ohne Cookies, nur auf der öffentlichen Website, nie in lokalen Vorschauen.
   const zaehlerName = "kiainetz";

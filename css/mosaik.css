@@ -1,0 +1,4218 @@
+/* KI/AI-Netz · Gestaltung „Mosaik“ · gemeinsame Datei für alle Seiten */
+
+/* ---------- 1. Grundwerte ---------- */
+
+:root {
+  color-scheme: dark;
+
+  /* Flächen: vom Seitengrund zur erhabenen Fläche */
+  --grund: #0b0b0b;
+  --leistengrund: #101113;
+  --flaeche: #151618;
+  --flaeche-2: #1d1f22;
+  --rand: #2c2f34;
+  /* Rand von Feldern und Knöpfen, an dem man sie erkennt: mindestens 3:1 zum Grund */
+  --rand-stark: #696e77;
+
+  /* Schrift: drei Stufen, mehr gibt es nicht */
+  --tinte: #f1f2f4;
+  --tinte-2: #a4a8b0;
+  --tinte-3: #878c95;
+  /* Schrift auf einer der acht Farben: in beiden Themen dunkel */
+  --dunkel: #0b0b0b;
+  /* Schrift auf einem Knopf in der Farbe der Schrift */
+  --auf-tinte: #0b0b0b;
+
+  /* Bühne des Mosaiks, schwebende Leisten und ihr Schatten */
+  --buehne: radial-gradient(120% 80% at 50% 0%, #17191c, #0e0f10 70%);
+  --glas: rgba(24, 26, 29, 0.92);
+  --schatten: 0 14px 40px rgba(0, 0, 0, 0.55);
+  /* Lupe der Suchfelder, in der Farbe der leisen Schrift */
+  --lupe: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 20 20%27%3E%3Ccircle cx=%278.5%27 cy=%278.5%27 r=%275.5%27 fill=%27none%27 stroke=%27%23a4a8b0%27 stroke-width=%272%27/%3E%3Cpath d=%27M13 13l4.5 4.5%27 stroke=%27%23a4a8b0%27 stroke-width=%272%27 stroke-linecap=%27round%27/%3E%3C/svg%3E");
+
+  /* Acht Farben in fester Reihenfolge, mit dem Prüfskript der Fähigkeit „dataviz“ gemessen.
+     Sie kennzeichnen die acht Schichten des Mosaiks und die Bereiche der Website. */
+  --blau: #338ced;
+  --orange: #e76624;
+  --tuerkis: #00a888;
+  --gelb: #d28e05;
+  --pink: #e24d8b;
+  --gruen: #0aac23;
+  --violett: #9887ef;
+  --rot: #eb6263;
+
+  /* Farbe des Bereichs; Abschnitt 4 setzt sie je Seite */
+  --f: var(--tinte);
+
+  /* Schriftarten: gewöhnliche Schrift für alles, Festbreite nur für Zahlen */
+  --schrift: Inter, "Helvetica Neue", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --zahl: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+
+  /* Schriftgrößen */
+  --g-klein: 12.5px;
+  --g-text: 15px;
+  --g-lese: 17px;
+  --g-titel-3: 20px;
+  --g-titel-2: 28px;
+  --g-titel-1: clamp(34px, 4.2vw, 56px);
+  --g-kennzahl: 40px;
+
+  /* Abstände */
+  --a1: 4px;
+  --a2: 8px;
+  --a3: 12px;
+  --a4: 18px;
+  --a5: 26px;
+  --a6: 36px;
+  --a7: 56px;
+
+  /* Rundungen */
+  --rund-1: 8px;
+  --rund-2: 12px;
+  --rund-3: 18px;
+  --rund-voll: 999px;
+
+  /* Bewegung */
+  --kurve: cubic-bezier(0.22, 1, 0.36, 1);
+  --dauer-1: 140ms;
+  --dauer-2: 220ms;
+  --dauer-3: 520ms;
+
+  --leiste: 272px;
+}
+
+/* Helles Thema: folgt der Einstellung des Geräts. Es gibt keinen Schalter und nichts wird gespeichert.
+   Die acht Farben bleiben dieselben; das Prüfskript besteht sie auch auf hellem Grund, Gelb und Violett
+   liegen dort knapp unter 3:1 und stehen deshalb nie ohne Beschriftung. */
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --grund: #f6f6f7;
+    --leistengrund: #eeeff1;
+    --flaeche: #ffffff;
+    --flaeche-2: #eff0f3;
+    --rand: #dadde2;
+    --rand-stark: #868b94;
+    --tinte: #111214;
+    --tinte-2: #474c55;
+    --tinte-3: #626770;
+    --auf-tinte: #ffffff;
+    --buehne: radial-gradient(120% 80% at 50% 0%, #ffffff, #eceef1 70%);
+    --glas: rgba(255, 255, 255, 0.94);
+    --schatten: 0 14px 40px rgba(20, 24, 32, 0.18);
+    --lupe: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 20 20%27%3E%3Ccircle cx=%278.5%27 cy=%278.5%27 r=%275.5%27 fill=%27none%27 stroke=%27%23474c55%27 stroke-width=%272%27/%3E%3Cpath d=%27M13 13l4.5 4.5%27 stroke=%27%23474c55%27 stroke-width=%272%27 stroke-linecap=%27round%27/%3E%3C/svg%3E");
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  background: var(--grund);
+  color: var(--tinte);
+  font: var(--g-text)/1.5 var(--schrift);
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--tinte);
+  outline-offset: 2px;
+}
+
+/* ---------- 2. Grundaufbau: Leiste links, Inhalt rechts, gerollt wird nur im Inhalt ---------- */
+
+.seite {
+  display: grid;
+  grid-template-columns: var(--leiste) minmax(0, 1fr);
+  height: 100dvh;
+}
+
+.rahmen {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  min-width: 0;
+  min-height: 0;
+}
+
+.inhalt {
+  min-width: 0;
+  padding: var(--a2) var(--a6) var(--a7);
+  overflow: auto;
+}
+
+.titel {
+  margin-bottom: var(--a5);
+}
+
+/* Sprungmarke für die Tastatur: erscheint erst, wenn sie den Fokus hat. */
+.sprung {
+  position: absolute;
+  left: var(--a2);
+  top: -60px;
+  z-index: 10;
+  padding: var(--a2) var(--a3);
+  border-radius: var(--rund-1);
+  background: var(--tinte);
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--auf-tinte);
+}
+
+.sprung:focus {
+  top: var(--a2);
+}
+
+.inhalt:focus {
+  outline: 0;
+}
+
+.abschnitt {
+  margin-top: var(--a7);
+  scroll-margin-top: var(--a4);
+}
+
+.abschnitt > p {
+  max-width: 68ch;
+  margin: 0 0 var(--a4);
+  color: var(--tinte-2);
+}
+
+.stapel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--a4);
+}
+
+.reihe {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--a3) var(--a4);
+}
+
+.raster {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--a3);
+}
+
+.raster.drei {
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+/* ---------- 3. Schrift ---------- */
+
+h1 {
+  max-width: 22ch;
+  overflow-wrap: break-word;
+  margin: var(--a3) 0 var(--a2);
+  font-size: var(--g-titel-1);
+  font-weight: 750;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+}
+
+/* Das betonte Wort der Überschrift trägt den Farbverlauf der Schichten. */
+h1 span {
+  background: linear-gradient(90deg, var(--blau), var(--tuerkis) 30%, var(--gelb) 55%, var(--pink) 78%, var(--violett));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+h2 {
+  margin: 0 0 var(--a2);
+  font-size: var(--g-titel-2);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+h3 {
+  margin: 0 0 var(--a2);
+  font-size: var(--g-titel-3);
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+p {
+  margin: 0;
+}
+
+.vorspann {
+  max-width: 62ch;
+  font-size: var(--g-lese);
+  color: var(--tinte-2);
+}
+
+.pfad {
+  font-size: var(--g-klein);
+  color: var(--tinte-3);
+}
+
+/* Etikett: kleine Großschrift, nur für Beschriftungen, nie für Fließtext */
+.etikett {
+  margin: 0 0 var(--a2);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tinte-3);
+}
+
+.zahl {
+  font-family: var(--zahl);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 4. Farbe des Bereichs ---------- */
+
+/* Die Kennung steht am body jeder Seite; js/rahmen.js setzt sie zusätzlich am html-Element,
+   damit Skripte die Farbe über Rahmen.farbe("f") lesen können. */
+
+[data-bereich="start"],
+[data-bereich="firma"] {
+  --f: var(--tinte);
+}
+
+[data-bereich="neuigkeiten"] {
+  --f: var(--orange);
+}
+
+[data-bereich="anbieter"] {
+  --f: var(--blau);
+}
+
+[data-bereich="modelle"] {
+  --f: var(--tuerkis);
+}
+
+[data-bereich="finanzen"] {
+  --f: var(--gruen);
+}
+
+[data-bereich="technik"] {
+  --f: var(--pink);
+}
+
+[data-bereich="wissen"] {
+  --f: var(--gelb);
+}
+
+[data-bereich="methodik"] {
+  --f: var(--violett);
+}
+
+[data-bereich="datenschutz"] {
+  --f: var(--tinte-2);
+}
+
+/* ---------- 5. Seitenleiste ---------- */
+
+.leiste {
+  display: flex;
+  flex-direction: column;
+  gap: var(--a4);
+  padding: 20px 14px;
+  overflow: auto;
+  background: var(--leistengrund);
+  border-right: 1px solid var(--rand);
+}
+
+.marke {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 var(--a2);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+/* Zeichen der Website: vier Steine */
+.marke i {
+  display: grid;
+  grid-template-columns: repeat(2, 9px);
+  gap: 2px;
+}
+
+.marke i b {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+}
+
+.marke i b:nth-child(1) {
+  background: var(--blau);
+}
+
+.marke i b:nth-child(2) {
+  background: var(--orange);
+}
+
+.marke i b:nth-child(3) {
+  background: var(--tuerkis);
+}
+
+.marke i b:nth-child(4) {
+  background: var(--pink);
+}
+
+.gruppe-titel {
+  margin: 0 0 var(--a1);
+  padding: 0 10px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tinte-3);
+}
+
+.gruppe {
+  display: grid;
+  gap: 2px;
+}
+
+.gruppe a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 34px;
+  padding: 0 10px;
+  border-radius: var(--rund-1);
+  font-size: 14.5px;
+  text-decoration: none;
+  color: var(--tinte-2);
+  transition: background var(--dauer-1), color var(--dauer-1);
+}
+
+.gruppe a:hover {
+  background: var(--flaeche);
+  color: var(--tinte);
+}
+
+/* Punkt in der Farbe des Bereichs; jede Zeile setzt ihr eigenes --f */
+.gruppe a .punkt {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--f);
+}
+
+.gruppe a em {
+  margin-left: auto;
+  font: 12px var(--zahl);
+  color: var(--tinte-3);
+}
+
+.gruppe a[aria-current] {
+  background: var(--flaeche-2);
+  box-shadow: inset 3px 0 0 var(--f);
+  font-weight: 600;
+  color: var(--tinte);
+}
+
+.unter {
+  display: grid;
+  margin: 2px 0 6px 30px;
+  padding-left: 10px;
+  border-left: 1px solid var(--rand);
+}
+
+.unter a {
+  min-height: 28px;
+  font-size: 13.5px;
+}
+
+.unter a[aria-current] {
+  box-shadow: none;
+}
+
+.leiste-fuss {
+  margin-top: auto;
+  padding: var(--a3) 10px 0;
+  border-top: 1px solid var(--rand);
+  font-size: var(--g-klein);
+  color: var(--tinte-3);
+}
+
+/* ---------- 6. Kopfzeile und Fußzeile ---------- */
+
+.kopf {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--a2) var(--a4);
+  min-height: 56px;
+  padding: var(--a3) var(--a6);
+}
+
+.pfad b {
+  font-weight: 600;
+  color: var(--tinte);
+}
+
+.pfad a {
+  text-decoration: none;
+}
+
+.pfad a:hover {
+  color: var(--tinte);
+}
+
+.schalter {
+  display: flex;
+  align-items: center;
+  gap: var(--a2);
+}
+
+.schalter button {
+  height: 30px;
+  padding: 0 var(--a3);
+  border: 1px solid var(--rand);
+  border-radius: var(--rund-voll);
+  background: none;
+  font-size: 13px;
+  white-space: nowrap;
+  color: var(--tinte-2);
+  transition: color var(--dauer-1), border-color var(--dauer-1);
+}
+
+.schalter button:hover {
+  color: var(--tinte);
+}
+
+.schalter button[aria-pressed="true"] {
+  border-color: var(--rand-stark);
+  color: var(--tinte);
+}
+
+.sprachwahl {
+  display: flex;
+  padding: 2px;
+  border: 1px solid var(--rand);
+  border-radius: var(--rund-voll);
+}
+
+.sprachwahl button {
+  height: 24px;
+  padding: 0 10px;
+  border: 0;
+}
+
+.sprachwahl button[aria-pressed="true"] {
+  background: var(--tinte);
+  font-weight: 600;
+  color: var(--auf-tinte);
+}
+
+.fuss {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--a1) var(--a4);
+  padding: var(--a3) var(--a6);
+  border-top: 1px solid var(--rand);
+  font-size: var(--g-klein);
+  color: var(--tinte-3);
+}
+
+.fuss nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--a1) var(--a4);
+}
+
+.fuss a {
+  text-decoration: none;
+}
+
+.fuss a:hover {
+  color: var(--tinte);
+}
+
+/* ---------- 7. Knöpfe, Umschalter, Reiter ---------- */
+
+.knopf {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--a2);
+  height: 38px;
+  padding: 0 var(--a4);
+  border: 0;
+  border-radius: 10px;
+  background: var(--tinte);
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--auf-tinte);
+  transition: transform var(--dauer-1) var(--kurve), filter var(--dauer-1);
+}
+
+.knopf:hover {
+  filter: brightness(1.1);
+}
+
+.knopf:active {
+  transform: scale(0.97);
+}
+
+.knopf.leise {
+  border: 1px solid var(--rand-stark);
+  background: var(--flaeche-2);
+  color: var(--tinte);
+}
+
+.knopf.farbe {
+  background: var(--f);
+}
+
+/* Knopf als Schalter: gedrückt ist er hell. */
+.knopf.leise[aria-pressed="true"] {
+  border-color: var(--tinte);
+  background: var(--tinte);
+  color: var(--auf-tinte);
+}
+
+.knopf.klein {
+  height: 30px;
+  padding: 0 var(--a3);
+  border-radius: var(--rund-1);
+  font-size: 13.5px;
+}
+
+/* Umschalter: eine Wahl aus wenigen, alle sichtbar */
+.umschalter {
+  display: inline-flex;
+  flex-wrap: wrap;
+  width: fit-content;
+  max-width: 100%;
+  padding: 3px;
+  border: 1px solid var(--rand);
+  border-radius: 11px;
+  background: var(--flaeche);
+}
+
+.umschalter button {
+  height: 32px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--rund-1);
+  background: none;
+  font-size: 14px;
+  color: var(--tinte-2);
+  transition: background var(--dauer-1), color var(--dauer-1);
+}
+
+.umschalter button:hover {
+  color: var(--tinte);
+}
+
+.umschalter button[aria-pressed="true"] {
+  background: var(--tinte);
+  font-weight: 600;
+  color: var(--auf-tinte);
+}
+
+/* Reiter: wechseln den Baustein einer Seite; der gewählte trägt die Farbe des Bereichs */
+.reiter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--a5);
+  border-bottom: 1px solid var(--rand);
+}
+
+.reiter button {
+  padding: 10px 0 12px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  font-size: var(--g-text);
+  color: var(--tinte-2);
+  transition: color var(--dauer-1), border-color var(--dauer-1);
+}
+
+.reiter button:hover {
+  color: var(--tinte);
+}
+
+.reiter button[aria-pressed="true"] {
+  border-bottom-color: var(--f);
+  font-weight: 600;
+  color: var(--tinte);
+}
+
+.reiter button:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
+/* ---------- 8. Schild, Kennzahl, Tafel, Hinweis ---------- */
+
+.schild {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 3px 10px;
+  border-radius: var(--rund-voll);
+  background: color-mix(in srgb, var(--f) 22%, transparent);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.schild i {
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+  background: var(--f);
+}
+
+/* Schild ohne Farbe: für Angaben wie Land oder Zustand */
+.schild.leise {
+  border: 1px solid var(--rand);
+  background: none;
+  font-weight: 400;
+  color: var(--tinte-2);
+}
+
+/* Merkmal: kleines Kennzeichen in Tabellen */
+.merkmal {
+  display: inline-block;
+  margin: 2px 4px 2px 0;
+  padding: 1px 7px;
+  border: 1px solid var(--rand);
+  border-radius: var(--rund-voll);
+  font-size: 12px;
+  font-style: normal;
+  white-space: nowrap;
+  color: var(--tinte-2);
+}
+
+/* Originallogo eines Anbieters auf hellem Grund; die Ausnahmen stehen im Datenfeld logoGrund. */
+.logo {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  padding: 1px;
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--rand);
+}
+
+.logo img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.logo.dunkel,
+.logo.system {
+  background: #000;
+}
+
+.logo.gross {
+  width: 46px;
+  height: 46px;
+  padding: 6px;
+  border-radius: var(--rund-1);
+}
+
+.kennzahlen {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 10px;
+}
+
+.kennzahl {
+  padding: 14px 16px;
+  border: 1px solid var(--rand);
+  border-radius: 14px;
+  background: linear-gradient(180deg, var(--flaeche-2), var(--flaeche));
+  text-align: left;
+  transition: transform var(--dauer-1) var(--kurve), border-color var(--dauer-1);
+}
+
+button.kennzahl:hover {
+  transform: translateY(-2px);
+  border-color: var(--f);
+}
+
+.kennzahl b {
+  display: block;
+  font-size: var(--g-kennzahl);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Strich in der Farbe der Sache, um die es geht */
+.kennzahl b::after {
+  content: "";
+  display: block;
+  width: 28px;
+  height: 4px;
+  margin-top: 10px;
+  border-radius: 2px;
+  background: var(--f);
+}
+
+/* Kennzahl, die ein Name ist */
+.kennzahl.text b {
+  font-size: 22px;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+.kennzahl span {
+  display: block;
+  margin-top: var(--a2);
+  font-size: 13.5px;
+  line-height: 1.35;
+  color: var(--tinte-2);
+}
+
+.tafel {
+  min-width: 0;
+  padding: var(--a5);
+  border: 1px solid var(--rand);
+  border-radius: var(--rund-3);
+  background: var(--flaeche);
+}
+
+.tafel > h2 {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--a1) var(--a3);
+  margin: 0 0 var(--a4);
+  font-size: var(--g-titel-3);
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.tafel > h2 small {
+  font-size: var(--g-klein);
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--tinte-3);
+}
+
+/* Kachel: Tafel, die als Ganzes zu einer anderen Seite führt */
+a.tafel {
+  display: block;
+  text-decoration: none;
+  box-shadow: inset 0 4px 0 var(--f);
+  transition: transform var(--dauer-2) var(--kurve), border-color var(--dauer-2);
+}
+
+a.tafel:hover {
+  transform: translateY(-3px);
+  border-color: var(--f);
+}
+
+a.tafel p {
+  font-size: 14px;
+  color: var(--tinte-2);
+}
+
+.hinweis {
+  max-width: 78ch;
+  padding: var(--a3) var(--a4);
+  border-left: 4px solid var(--f);
+  border-radius: 0 var(--rund-2) var(--rund-2) 0;
+  background: var(--flaeche);
+  color: var(--tinte-2);
+}
+
+.hinweis b {
+  color: var(--tinte);
+}
+
+.schaubild-rumpf > .hinweis {
+  margin-bottom: var(--a4);
+}
+
+/* Notiz: Erläuterung unter einer Tabelle oder einem Schaubild */
+.notiz,
+.abschnitt > p.notiz {
+  max-width: 86ch;
+  margin: var(--a3) 0 0;
+  font-size: 14px;
+  color: var(--tinte-2);
+}
+
+/* ---------- 9. Feld, Auswahl, Regler ---------- */
+
+/* Felder: deutlicher Rahmen, leicht eingesenkt; mit Fokus ein Ring in der Farbe des Bereichs */
+.feld,
+.filterzeile select,
+.schaubild-rumpf input[type="search"],
+.schaubild-rumpf input[type="text"] {
+  max-width: 100%;
+  height: 40px;
+  padding: 0 var(--a3);
+  border: 1.5px solid var(--rand-stark);
+  border-radius: 10px;
+  background-color: var(--flaeche-2);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.18);
+  font-size: 15px;
+  color: var(--tinte);
+  transition: border-color var(--dauer-1), box-shadow var(--dauer-1);
+}
+
+/* Suchfelder tragen links eine Lupe. */
+input[type="search"].feld,
+.schaubild-rumpf input[type="search"] {
+  padding-left: 38px;
+  background-image: var(--lupe);
+  background-position: 12px center;
+  background-size: 17px 17px;
+  background-repeat: no-repeat;
+}
+
+.feld::placeholder {
+  color: var(--tinte-3);
+}
+
+/* Auswahlfelder: Statt des eingebauten Pfeils sitzt rechts eine eigene Taste mit Winkel. */
+select.feld,
+.filterzeile select {
+  padding-right: 52px;
+  -webkit-appearance: none;
+  appearance: none;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--tinte) 50%),
+    linear-gradient(135deg, var(--tinte) 50%, transparent 50%),
+    linear-gradient(var(--flaeche-2), var(--flaeche-2)),
+    linear-gradient(var(--rand), var(--rand));
+  background-position:
+    right 19px center,
+    right 14px center,
+    right 3px center,
+    right 39px center;
+  background-size: 5px 5px, 5px 5px, 34px calc(100% - 6px), 1px calc(100% - 14px);
+  background-repeat: no-repeat;
+  cursor: pointer;
+}
+
+select.feld:hover,
+.filterzeile select:hover {
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--tinte) 50%),
+    linear-gradient(135deg, var(--tinte) 50%, transparent 50%),
+    linear-gradient(var(--rand), var(--rand)),
+    linear-gradient(var(--rand), var(--rand));
+}
+
+select.feld option,
+.filterzeile select option {
+  background: var(--flaeche);
+  color: var(--tinte);
+}
+
+.feld:hover,
+.filterzeile select:hover,
+.schaubild-rumpf input[type="search"]:hover {
+  border-color: var(--tinte-2);
+}
+
+.feld:focus,
+.filterzeile select:focus,
+.schaubild-rumpf input[type="search"]:focus,
+.schaubild-rumpf input[type="text"]:focus {
+  border-color: var(--f, var(--tinte));
+  outline: 0;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--f, var(--tinte)) 30%, transparent);
+}
+
+/* Schalter, die an sind, tragen einen Haken. */
+.knopf.leise[aria-pressed]::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid currentColor;
+  border-radius: 4px;
+  opacity: 0.6;
+}
+
+.knopf.leise[aria-pressed="true"]::before {
+  content: "✓";
+  display: grid;
+  place-items: center;
+  border-color: transparent;
+  background: var(--f, var(--tinte-2));
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--dunkel);
+  opacity: 1;
+}
+
+.regler {
+  display: grid;
+  gap: var(--a1);
+  margin-bottom: var(--a3);
+}
+
+.regler-kopf {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--a3);
+  color: var(--tinte-2);
+}
+
+.regler-kopf b {
+  font: 600 15px var(--zahl);
+  font-variant-numeric: tabular-nums;
+  color: var(--tinte);
+}
+
+.regler input[type="range"] {
+  width: 100%;
+  accent-color: var(--f);
+}
+
+/* ---------- 10. Tabelle ---------- */
+
+.tabellenhuelle {
+  overflow: auto;
+  border: 1px solid var(--rand);
+  border-radius: var(--rund-2);
+}
+
+.tabelle {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14.5px;
+}
+
+/* Kopf einer Tabelle: eigene Leiste mit kräftiger Unterkante in der Farbe des Bereichs */
+.tabelle th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 12px 14px;
+  border-bottom: 2px solid color-mix(in srgb, var(--f, var(--tinte)) 70%, var(--rand));
+  background: var(--flaeche-2);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--tinte-2);
+}
+
+.tabelle td {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--rand);
+  vertical-align: top;
+}
+
+.tabelle tr:last-child td {
+  border-bottom: 0;
+}
+
+.tabelle tbody tr:hover td {
+  background: var(--flaeche);
+}
+
+.tabelle .rechts {
+  text-align: right;
+}
+
+.tabelle td.rechts {
+  font-family: var(--zahl);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabelle td b {
+  font-weight: 600;
+}
+
+.tabelle td.rechts {
+  white-space: nowrap;
+}
+
+/* Zeile für Abgekündigtes */
+.tabelle tr.matt td {
+  color: var(--tinte-3);
+}
+
+/* ---------- 11. Messliste und Quellenliste ---------- */
+
+/* Messliste: Name, Wert und Balken; ersetzt Linien, wo es um Größen geht */
+.messliste {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.messzeile {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--a1) 9px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--rand);
+}
+
+.messzeile i {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--f);
+}
+
+.messzeile b {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.messzeile em {
+  font: 13px var(--zahl);
+  font-variant-numeric: tabular-nums;
+  color: var(--tinte-2);
+}
+
+.messzeile u {
+  grid-column: 2 / 4;
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--f) var(--w), var(--flaeche-2) var(--w));
+}
+
+.quellenliste {
+  display: grid;
+  gap: var(--a2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  color: var(--tinte-2);
+}
+
+.quellenliste a {
+  color: var(--tinte);
+  text-decoration-color: var(--tinte-3);
+  text-underline-offset: 3px;
+}
+
+.quellenliste a:hover {
+  text-decoration-color: var(--tinte);
+}
+
+/* ---------- 12. Stein: farbige Fläche des Mosaiks ---------- */
+
+.stein {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--a2);
+  width: 100%;
+  padding: var(--a2) 10px;
+  border: 0;
+  border-radius: var(--rund-1);
+  background: linear-gradient(160deg, color-mix(in srgb, var(--f) 78%, #fff) 0%, var(--f) 38%, color-mix(in srgb, var(--f) 80%, #000) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), inset 0 -1px 0 rgba(0, 0, 0, 0.25);
+  font-size: 13.5px;
+  font-weight: 650;
+  line-height: 1.18;
+  text-align: left;
+  color: var(--dunkel);
+  transition: opacity var(--dauer-2), transform var(--dauer-2) var(--kurve), filter var(--dauer-2);
+}
+
+/* Lichtkante von links oben */
+.stein::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(105deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0) 32%);
+  pointer-events: none;
+}
+
+.stein span {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+
+button.stein:hover {
+  z-index: 3;
+  transform: scale(1.03);
+  filter: brightness(1.08);
+}
+
+/* Tastatur: Der Stein mit dem Fokus tritt hervor, auch wenn er gerade zurückgetreten ist. */
+button.stein:focus-visible {
+  z-index: 5;
+  outline: 3px solid var(--tinte);
+  outline-offset: 2px;
+  opacity: 1 !important;
+  filter: none !important;
+}
+
+/* Zeilen der Leiste, Kacheln und Reiter zeigen den Fokus innen, damit nichts abgeschnitten wird. */
+.gruppe a:focus-visible,
+.verz-eintrag:focus-visible,
+.firmenkachel:focus-visible,
+.reiter button:focus-visible {
+  outline-offset: -2px;
+}
+
+/* ---------- 13. Bewegung ---------- */
+
+/* Einsetzen: Elemente mit dieser Klasse erscheinen nacheinander; --nr zählt die Reihenfolge. */
+.einsetzen {
+  animation: einsetzen var(--dauer-3) var(--kurve) both;
+  animation-delay: calc(var(--nr, 0) * 40ms);
+}
+
+@keyframes einsetzen {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+}
+
+/* Aufbau beim Öffnen: Überschrift, Vorspann und die Teile der Seite steigen nacheinander auf.
+   Nur Verschieben und Einblenden, damit sich keine Breite ändert, an der ein Schaubild Maß nimmt.
+   Die Reiter bleiben stehen, wenn der Baustein wechselt. */
+@keyframes aufsteigen {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+.titel > *,
+.stapel > *:not(.reiter) {
+  animation: aufsteigen var(--dauer-3) var(--kurve) backwards;
+}
+
+.titel > *:nth-child(2) {
+  animation-delay: 60ms;
+}
+
+.titel > *:nth-child(3) {
+  animation-delay: 120ms;
+}
+
+.stapel > *:nth-child(1) {
+  animation-delay: 160ms;
+}
+
+.stapel > *:nth-child(2) {
+  animation-delay: 220ms;
+}
+
+.stapel > *:nth-child(n + 3) {
+  animation-delay: 280ms;
+}
+
+/* Abschnitte weiter unten erscheinen, wenn sie ins Bild rollen. Browser ohne diese Technik zeigen sie sofort. */
+@supports (animation-timeline: view()) {
+  .stapel > .abschnitt,
+  .abschnitt > .schichtreihen > .schichtreihe,
+  .profil-teil {
+    animation: aufsteigen linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 30%;
+    animation-delay: 0s;
+  }
+}
+
+/* Rückmeldung bei Druck: Was man drücken kann, gibt kurz nach. */
+button.stein:active,
+button.kennzahl:active,
+.firmenkachel:active,
+a.tafel:active,
+.verz-eintrag:active,
+.umschalter button:active,
+.reiter button:active,
+.schalter button:active,
+.gruppe a:active {
+  transform: scale(0.97);
+  transition-duration: 60ms;
+}
+
+/* Wechsel zwischen den Seiten: Die Leiste bleibt stehen, der Inhalt blendet weich über.
+   Wirkt nur auf der veröffentlichten Website und nur in Browsern, die das können. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+.leiste {
+  view-transition-name: leiste;
+}
+
+.rahmen {
+  view-transition-name: inhalt;
+}
+
+@keyframes ausblenden {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes einblenden {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+::view-transition-old(inhalt) {
+  animation: ausblenden 120ms ease-out both;
+}
+
+::view-transition-new(inhalt) {
+  animation: einblenden 260ms var(--kurve) both;
+}
+
+::view-transition-group(leiste) {
+  animation: none;
+}
+
+/* Der Schalter „Bewegung“ setzt die Klasse „ruhig“; dazu gilt die Einstellung des Geräts. */
+.ruhig *,
+.ruhig *::before,
+.ruhig *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+.ruhig::view-transition-group(*),
+.ruhig::view-transition-old(*),
+.ruhig::view-transition-new(*) {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ---------- 14. Startseite: Kennzahlen, Einstieg, Mosaik, Einzelheiten ---------- */
+
+/* Drei Kennzahlen rechts neben Überschrift und Vorspann */
+[data-bereich="start"] .titel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 0 var(--a6);
+}
+
+[data-bereich="start"] .titel h1,
+[data-bereich="start"] .titel .vorspann {
+  grid-column: 1;
+}
+
+/* Die Frage der Startseite steht in zwei Zeilen neben den Kennzahlen. */
+[data-bereich="start"] .titel h1 {
+  max-width: none;
+  font-size: clamp(32px, 3.5vw, 50px);
+}
+
+[data-bereich="start"] .titel .kennzahlen {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.einstieg {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--a2) var(--a4);
+  margin-bottom: var(--a2);
+  padding: var(--a3) var(--a4);
+  border: 1px solid var(--rand);
+  border-radius: 14px;
+  background: var(--flaeche);
+  scroll-margin-top: var(--a4);
+}
+
+.einstieg .etikett {
+  margin: 0;
+}
+
+.einstieg-text {
+  flex: 1 1 320px;
+  color: var(--tinte-2);
+}
+
+.mosaik-abschnitt {
+  display: grid;
+  gap: var(--a3);
+  scroll-margin-top: var(--a3);
+}
+
+.mosaik-abschnitt > * {
+  min-width: 0;
+}
+
+/* Suche und Modellwahl der Startseite: feste Breiten, damit lange Modellnamen die Zeile nicht sprengen. */
+.mosaik-abschnitt input.feld {
+  width: 240px;
+}
+
+.mosaik-abschnitt select.feld {
+  width: 260px;
+}
+
+.zeitregler {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--a2);
+  font-size: 14px;
+  color: var(--tinte-2);
+}
+
+.zeitregler input {
+  width: 170px;
+  accent-color: var(--tinte);
+}
+
+.zeitregler b {
+  color: var(--tinte);
+}
+
+.mosaik-hinweis {
+  font-size: 14px;
+  color: var(--tinte-2);
+}
+
+.mosaik-hinweis button {
+  padding: 2px 10px;
+  border: 1px solid var(--rand-stark);
+  border-radius: var(--rund-voll);
+  background: var(--flaeche);
+  font-size: 13.5px;
+}
+
+.mosaik-hinweis button:hover {
+  border-color: var(--tinte);
+}
+
+/* Lesehilfe über dem Bild: drei Felder, jedes mit einem kleinen Muster aus Steinen */
+.lesehilfe {
+  display: grid;
+  grid-template-columns: max-content repeat(3, minmax(0, 1fr));
+  align-items: center;
+  gap: var(--a3) var(--a5);
+  padding: var(--a3) var(--a4);
+  border: 1px solid var(--rand);
+  border-radius: 14px;
+  background: var(--flaeche);
+}
+
+.lesehilfe > .etikett {
+  margin: 0;
+}
+
+.lesehilfe-feld {
+  display: flex;
+  align-items: center;
+  gap: var(--a3);
+  min-width: 0;
+}
+
+.lesehilfe-feld p {
+  font-size: 13.5px;
+  line-height: 1.35;
+  color: var(--tinte-2);
+}
+
+.lesehilfe-bild {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 3px;
+}
+
+.lesehilfe-bild .stein {
+  width: 12px;
+  height: 22px;
+  padding: 0;
+  border-radius: 3px;
+}
+
+/* Richtung: fünf Steine in den Farben der Schichten, dazu ein Pfeil */
+.lesehilfe-bild.richtung::after {
+  content: "→";
+  margin-left: 4px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--tinte);
+}
+
+.lesehilfe-bild.groesse {
+  align-items: flex-end;
+}
+
+.lesehilfe-bild .stein.gross {
+  width: 26px;
+  height: 30px;
+}
+
+.lesehilfe-bild .stein.klein {
+  width: 14px;
+  height: 14px;
+}
+
+/* Spalte: drei Steine übereinander */
+.lesehilfe-bild.spalte {
+  flex-direction: column;
+  gap: 2px;
+}
+
+.lesehilfe-bild.spalte .stein {
+  width: 22px;
+  height: 8px;
+  border-radius: 2px;
+}
+
+/* Mosaik: acht Schichten, Firmen als Steine, in Ruhe ohne Linien */
+.mosaik-rahmen {
+  padding: 14px;
+  border: 1px solid var(--rand);
+  border-radius: var(--rund-3);
+  background: var(--buehne);
+}
+
+.mosaik {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.schicht {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+
+/* Kopf einer Schicht: Kachel in der Farbe der Schicht, darüber eine kräftige Kante */
+.schicht header {
+  height: 104px;
+  margin-bottom: var(--a2);
+  padding: 10px var(--a3);
+  border-radius: var(--rund-2);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--f) 26%, var(--flaeche)), color-mix(in srgb, var(--f) 10%, var(--flaeche)));
+  box-shadow: inset 0 3px 0 var(--f), inset 0 0 0 1px color-mix(in srgb, var(--f) 30%, transparent);
+}
+
+.schicht header b {
+  display: block;
+  font-size: 30px;
+  font-weight: 750;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.schicht header span {
+  display: block;
+  margin-top: var(--a1);
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.schicht header small {
+  display: block;
+  font-size: 12px;
+  color: var(--tinte-2);
+}
+
+/* Die höchste Spalte gibt die Höhe vor (js/start.js setzt --hoehe); in den übrigen wachsen die
+   Steine nach ihrem Gewicht. Kein Name wird abgeschnitten. */
+.steine {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--a1);
+  min-height: var(--hoehe, 0px);
+}
+
+/* Aufbau Schicht für Schicht */
+.mosaik .stein {
+  animation: einsetzen var(--dauer-3) var(--kurve) both;
+  animation-delay: calc(var(--spalte) * 90ms + var(--zeile) * 14ms);
+}
+
+.stein .logo {
+  position: relative;
+  z-index: 1;
+  width: 20px;
+  height: 20px;
+  padding: 2px;
+  border-radius: 5px;
+}
+
+.stein.gross {
+  font-size: 16px;
+}
+
+.stein.gross .logo {
+  width: 26px;
+  height: 26px;
+}
+
+/* In den größten Steinen steht das Logo über dem Namen, damit der Name die ganze Breite hat. */
+.stein.riesig {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  font-size: 22px;
+  letter-spacing: -0.015em;
+}
+
+.stein.riesig span:last-child {
+  width: 100%;
+}
+
+.stein.riesig .logo {
+  width: 34px;
+  height: 34px;
+  padding: 3px;
+  border-radius: 7px;
+}
+
+.stein.leise {
+  opacity: 0.2;
+  filter: saturate(0.4);
+}
+
+.mosaik.gewaehlt .stein {
+  opacity: 0.16;
+  filter: saturate(0.5);
+}
+
+.mosaik.gewaehlt .stein.aktiv {
+  opacity: 1;
+  filter: none;
+}
+
+.mosaik.gewaehlt .stein.mitte {
+  z-index: 4;
+  opacity: 1;
+  filter: none;
+  box-shadow: 0 0 0 2px var(--tinte), 0 0 26px color-mix(in srgb, var(--f) 70%, transparent);
+}
+
+/* Bänder: nur für die Auswahl. Sie laufen hinter den Steinen und zeigen sich in den Fugen
+   und durch die zurückgetretenen Steine. */
+.baender {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.band-linie {
+  fill: none;
+  stroke-linecap: round;
+  opacity: 0.85;
+  stroke-dasharray: var(--laenge);
+  stroke-dashoffset: var(--laenge);
+  animation: ziehen 620ms var(--kurve) forwards;
+  animation-delay: calc(var(--nr) * 26ms);
+}
+
+@keyframes ziehen {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.band-linie.geld {
+  stroke-dasharray: 9 7;
+  stroke-dashoffset: 0;
+  animation: none;
+}
+
+/* Helle Punkte wandern in Lieferrichtung. */
+.fluss {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.75);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-dasharray: 2 16;
+  opacity: 0;
+  animation: fliessen 1.4s linear infinite;
+  transition: opacity 300ms 500ms;
+}
+
+.baender.bereit .fluss {
+  opacity: 1;
+}
+
+@keyframes fliessen {
+  to {
+    stroke-dashoffset: -18;
+  }
+}
+
+/* Ohne Bewegung stehen die Bänder sofort ganz da, und die wandernden Punkte entfallen. */
+.ruhig .fluss {
+  display: none;
+}
+
+.ruhig .band-linie {
+  stroke-dashoffset: 0;
+}
+
+.ruhig .band-linie:not(.geld) {
+  stroke-dasharray: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fluss {
+    display: none;
+  }
+
+  .band-linie {
+    stroke-dashoffset: 0;
+  }
+
+  .band-linie:not(.geld) {
+    stroke-dasharray: none;
+  }
+}
+
+/* Auswahl-Leiste: bleibt am unteren Rand stehen, solange eine Firma gewählt ist */
+.auswahl-leiste {
+  position: sticky;
+  bottom: 14px;
+  z-index: 6;
+  display: none;
+  align-items: center;
+  gap: 14px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 10px 14px 10px 16px;
+  border: 1px solid var(--rand-stark);
+  border-radius: 14px;
+  background: var(--glas);
+  backdrop-filter: blur(14px);
+  box-shadow: var(--schatten);
+  font-size: 14.5px;
+}
+
+.auswahl-leiste.da {
+  display: flex;
+}
+
+.auswahl-leiste i {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+  background: var(--f);
+}
+
+.auswahl-leiste b {
+  font-size: 17px;
+}
+
+.auswahl-leiste span {
+  color: var(--tinte-2);
+}
+
+.fussnote {
+  max-width: 96ch;
+  font-size: var(--g-klein);
+  color: var(--tinte-3);
+}
+
+/* Einzelheiten unter dem Bild: links woher, Mitte die Firma, rechts wohin */
+.einzelheiten {
+  margin-top: var(--a3);
+  padding: var(--a5);
+  border: 1px solid var(--rand);
+  border-radius: var(--rund-3);
+  background: var(--flaeche);
+  scroll-margin-top: var(--a4);
+}
+
+.einzelheiten-text {
+  max-width: 70ch;
+  font-size: 14px;
+  color: var(--tinte-2);
+}
+
+.dreiteiler {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 320px) minmax(0, 1fr);
+  align-items: start;
+  gap: 28px;
+}
+
+.mitte-karte {
+  position: sticky;
+  top: var(--a3);
+  display: grid;
+  justify-items: start;
+  gap: var(--a3);
+  padding: var(--a4);
+  border-radius: 14px;
+  background: var(--flaeche-2);
+  box-shadow: inset 0 4px 0 var(--f);
+}
+
+.mitte-karte h2 {
+  margin: 0;
+  font-size: 26px;
+}
+
+.zahlenpaar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--a2);
+  width: 100%;
+}
+
+.zahlenpaar div {
+  padding: 10px var(--a3);
+  border-radius: var(--rund-2);
+  background: var(--flaeche);
+}
+
+.zahlenpaar b {
+  display: block;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.zahlenpaar span {
+  font-size: var(--g-klein);
+  color: var(--tinte-2);
+}
+
+/* Rangliste: an wem am meisten hängt */
+.rangliste {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 0 28px;
+  margin: var(--a3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rangliste li {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--rand);
+}
+
+.rangliste i {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--f);
+}
+
+.rangliste button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: 600;
+  text-align: left;
+}
+
+.rangliste button:hover {
+  text-decoration: underline;
+}
+
+.rangliste span {
+  font-size: 13px;
+  color: var(--tinte-2);
+}
+
+/* Eine Verbindung: Zeile mit Balken, aufgeklappt mit ihren Belegen */
+.messdetail > summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.messdetail > summary::-webkit-details-marker {
+  display: none;
+}
+
+.messdetail > summary:hover b {
+  text-decoration: underline;
+}
+
+.messzeile small {
+  grid-column: 2 / 4;
+  font-size: 12px;
+  color: var(--tinte-3);
+}
+
+.messdetail[open] {
+  padding-bottom: var(--a3);
+  border-bottom: 1px solid var(--rand);
+}
+
+.messdetail[open] > summary {
+  border-bottom: 0;
+}
+
+.messdetail-fuss {
+  margin: var(--a3) 0 0 19px;
+}
+
+/* Beleg einer Verbindung (js/netz.js) */
+div.beleg {
+  margin: var(--a2) 0 0 19px;
+  padding: var(--a2) var(--a3);
+  border-left: 3px solid var(--rand);
+  font-size: 14px;
+  color: var(--tinte-2);
+}
+
+div.beleg b {
+  color: var(--tinte);
+}
+
+.beleg-abweichung {
+  margin-top: var(--a1);
+  color: var(--tinte);
+}
+
+.beleg-angaben {
+  margin-top: var(--a1);
+  font-size: var(--g-klein);
+  color: var(--tinte-3);
+}
+
+.beleg-quellen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px var(--a3);
+  margin-top: var(--a1);
+  font-size: var(--g-klein);
+}
+
+.beleg-quellen a {
+  color: var(--tinte);
+  text-decoration-color: var(--tinte-3);
+  text-underline-offset: 3px;
+}
+
+/* Meldungen, Firmen, Daten */
+.abschnitt-kopf {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--a2) var(--a4);
+  margin-bottom: var(--a3);
+}
+
+.abschnitt-kopf h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--a3);
+  margin: 0;
+}
+
+/* Kennmarke vor dem Titel eines Abschnitts, in der Farbe des Bereichs */
+.abschnitt-kopf h2::before {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 0.9em;
+  border-radius: 3px;
+  background: var(--f, var(--tinte));
+}
+
+a.tafel time {
+  display: block;
+  margin-bottom: var(--a2);
+}
+
+/* Alle Firmen: je Schicht eine Reihe, links der Kopfstein, rechts die Firmen als Kacheln */
+.schichtreihen {
+  display: grid;
+  gap: var(--a3);
+  margin-top: var(--a4);
+}
+
+.schichtreihe {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  gap: var(--a3);
+  padding: var(--a3);
+  border: 1px solid var(--rand);
+  border-radius: var(--rund-3);
+  background: var(--flaeche);
+}
+
+.schichtkopf {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: var(--a1);
+  min-height: 92px;
+  padding: var(--a3);
+  border-radius: var(--rund-2);
+  font-size: var(--g-text);
+}
+
+.schichtkopf b {
+  position: relative;
+  z-index: 1;
+  font-size: 34px;
+  font-weight: 750;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.kachelraster {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  align-content: start;
+  gap: var(--a2);
+}
+
+.firmenkachel {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: var(--a2) var(--a3);
+  border: 1px solid var(--rand);
+  border-radius: var(--rund-2);
+  background: var(--flaeche-2);
+  text-decoration: none;
+  transition: transform var(--dauer-1) var(--kurve), border-color var(--dauer-1), background var(--dauer-1);
+}
+
+.firmenkachel:hover {
+  transform: translateY(-2px);
+  border-color: var(--f);
+  background: color-mix(in srgb, var(--f) 14%, var(--flaeche-2));
+}
+
+.firmenkachel .logo {
+  width: 28px;
+  height: 28px;
+  padding: 3px;
+  border-radius: 7px;
+}
+
+/* Firmen ohne Logo tragen einen Punkt in der Farbe ihrer Schicht. */
+.firmenkachel .punkt {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--f) 26%, transparent);
+  box-shadow: inset 0 0 0 9px var(--flaeche-2), inset 0 0 0 20px var(--f);
+}
+
+.firmenkachel span {
+  display: grid;
+  min-width: 0;
+}
+
+.firmenkachel b {
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.firmenkachel small {
+  font-size: 12px;
+  color: var(--tinte-3);
+}
+
+.abschnitt > .kennzahlen {
+  margin-top: var(--a3);
+}
+
+.netz-nennung {
+  max-width: 86ch;
+  margin-top: var(--a4);
+  font-size: 14px;
+  color: var(--tinte-2);
+}
+
+.netz-nennung a {
+  color: var(--tinte);
+  text-decoration-color: var(--tinte-3);
+  text-underline-offset: 3px;
+}
+
+/* ---------- 15. Firmenseite ---------- */
+
+/* Der Name der Firma steht in der Überschrift ohne Farbverlauf. */
+h1 .firmenname {
+  background: none;
+  color: var(--tinte);
+}
+
+.vorspann-klein {
+  max-width: 78ch;
+  color: var(--tinte-2);
+}
+
+.firmenkopf {
+  display: grid;
+  gap: var(--a4);
+  padding: var(--a5);
+  border: 1px solid var(--rand);
+  border-radius: var(--rund-3);
+  background: var(--flaeche);
+  box-shadow: inset 0 4px 0 var(--f);
+}
+
+.firmenkopf .kennzahlen {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+/* Die acht Schichten in ihrer Reihenfolge; die Schicht der Firma tritt hervor. */
+.schichtleiste {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.schichtleiste .stein {
+  min-height: 52px;
+  font-size: 13px;
+  opacity: 0.3;
+  filter: saturate(0.6);
+}
+
+.schichtleiste .stein.hier {
+  opacity: 1;
+  filter: none;
+  box-shadow: 0 0 0 2px var(--tinte), 0 0 22px color-mix(in srgb, var(--f) 60%, transparent);
+}
+
+.zweiteiler {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--a6);
+}
+
+.zweiteiler h2 {
+  margin: 0;
+}
+
+.fern-titel {
+  margin-top: var(--a5);
+}
+
+.fernliste {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+a.schild {
+  text-decoration: none;
+  transition: background var(--dauer-1);
+}
+
+a.schild:hover {
+  background: color-mix(in srgb, var(--f) 40%, transparent);
+}
+
+/* ---------- 16. Anbieterseite: Verzeichnis links, Profil rechts ---------- */
+
+.zweispalter {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  align-items: start;
+  gap: var(--a6);
+}
+
+/* Das Verzeichnis bleibt stehen und rollt für sich. */
+.verzeichnis {
+  position: sticky;
+  top: 0;
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  gap: var(--a2);
+  max-height: calc(100dvh - 150px);
+}
+
+.verz-kopf {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.verz-kopf .etikett {
+  margin: 0;
+}
+
+.verz-kopf small {
+  font-size: 12px;
+  color: var(--tinte-3);
+}
+
+.verz-liste {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  padding-right: var(--a1);
+  overflow: auto;
+}
+
+.verz-gruppe {
+  display: flex;
+  align-items: center;
+  gap: var(--a2);
+  margin: var(--a3) 0 var(--a1);
+  padding: 0 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--tinte-2);
+}
+
+.verz-gruppe i {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--f);
+}
+
+.verz-gruppe em {
+  margin-left: auto;
+  font: 12px var(--zahl);
+  color: var(--tinte-3);
+}
+
+.verz-eintrag {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: var(--rund-1);
+  background: none;
+  text-align: left;
+  transition: background var(--dauer-1);
+}
+
+.verz-eintrag .logo {
+  width: 30px;
+  height: 30px;
+  padding: 3px;
+  border-radius: 7px;
+}
+
+.verz-eintrag span:last-child {
+  display: grid;
+  min-width: 0;
+}
+
+.verz-eintrag b {
+  overflow: hidden;
+  font-size: 14.5px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.verz-eintrag small {
+  overflow: hidden;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--tinte-3);
+}
+
+.verz-eintrag:hover {
+  background: var(--flaeche);
+}
+
+.verz-eintrag[aria-pressed="true"] {
+  background: var(--flaeche-2);
+  box-shadow: inset 3px 0 0 var(--f);
+}
+
+.verz-leer {
+  padding: var(--a3) 10px;
+  color: var(--tinte-2);
+}
+
+.profil {
+  display: grid;
+  gap: var(--a5);
+  min-width: 0;
+  scroll-margin-top: var(--a3);
+}
+
+.profil-kopf {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--a4);
+  padding: var(--a5);
+  border: 1px solid var(--rand);
+  border-radius: var(--rund-3);
+  background: var(--flaeche);
+  box-shadow: inset 0 4px 0 var(--f);
+}
+
+.profil-kopf > div {
+  display: grid;
+  gap: var(--a3);
+  min-width: 0;
+}
+
+.profil-kopf .logo {
+  width: 72px;
+  height: 72px;
+  padding: 9px;
+  border-radius: var(--rund-2);
+}
+
+.profil-kopf h2 {
+  margin: 0;
+  font-size: 34px;
+}
+
+.profil .kennzahlen {
+  grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr));
+}
+
+.profil-teil {
+  min-width: 0;
+}
+
+.profil-teil > h3 {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--a3);
+  margin: 0 0 var(--a3);
+  padding-bottom: var(--a2);
+  border-bottom: 1px solid var(--rand);
+}
+
+.profil-teil > h3 small {
+  font-size: var(--g-klein);
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--tinte-3);
+}
+
+.profil-notiz {
+  max-width: 86ch;
+  margin-bottom: var(--a3);
+  font-size: 14px;
+  color: var(--tinte-2);
+}
+
+.profil a:not(.knopf) {
+  text-decoration-color: var(--tinte-3);
+  text-underline-offset: 3px;
+}
+
+/* Stammdaten: Bezeichnung und Wert in zwei Paaren nebeneinander */
+.profil .werte {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr) max-content minmax(0, 1fr);
+  gap: 10px var(--a4);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 14.5px;
+}
+
+.profil .werte dt {
+  font-size: 13px;
+  color: var(--tinte-3);
+}
+
+.profil .werte dd {
+  margin: 0;
+  overflow: visible;
+  white-space: normal;
+}
+
+/* Die Modelltabelle bleibt einzeilig; passt sie nicht, rollt sie in ihrer Hülle. */
+.profil .tabelle td {
+  white-space: nowrap;
+}
+
+.profil .tabelle td:first-child .merkmal:first-child {
+  margin-left: 0;
+}
+
+/* Belegte Verbindungen zwischen Anbietern */
+.bezugsliste {
+  display: grid;
+  gap: var(--a2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bezugsliste li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--a1) var(--a3);
+  padding: var(--a3) var(--a4);
+  border: 1px solid var(--rand);
+  border-left: 4px solid var(--f);
+  border-radius: var(--rund-2);
+  background: var(--flaeche);
+}
+
+.bezugsliste b a {
+  text-decoration: none;
+}
+
+.bezugsliste b a:hover {
+  text-decoration: underline;
+}
+
+.bezugsliste p {
+  grid-column: 1 / 3;
+  font-size: 14px;
+  color: var(--tinte-2);
+}
+
+.bezugsliste li > a {
+  grid-column: 1 / 3;
+  font-size: var(--g-klein);
+  color: var(--tinte-2);
+}
+
+/* ---------- 17. Modellseite: Katalog, Vergleich, Schaubilder ---------- */
+
+/* Der Katalog rollt in seiner Hülle; die Kopfzeile bleibt stehen. */
+.kataloghuelle {
+  max-height: 640px;
+  margin-top: var(--a3);
+  overflow: auto;
+  border: 1px solid var(--rand);
+  border-radius: var(--rund-2);
+}
+
+.kataloghuelle td {
+  white-space: nowrap;
+}
+
+/* Lange Modellnamen dürfen umbrechen, damit alle Spalten in die Breite passen. */
+.kataloghuelle td:nth-child(3) {
+  min-width: 170px;
+  max-width: 250px;
+  white-space: normal;
+}
+
+.tabelle input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--f);
+  cursor: pointer;
+}
+
+.tabelle td.firma .logo {
+  margin-right: var(--a2);
+  vertical-align: middle;
+}
+
+.tabelle td a {
+  text-decoration: none;
+}
+
+.tabelle td a:hover {
+  text-decoration: underline;
+}
+
+/* Spaltenkopf, der die Tabelle sortiert */
+.sortierknopf {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: inherit;
+}
+
+.sortierknopf:hover,
+.sortierknopf[aria-pressed="true"] {
+  color: var(--tinte);
+}
+
+.sortierknopf i {
+  font-style: normal;
+  color: var(--f);
+}
+
+/* Direktvergleich: je Modell eine Spalte, der beste Wert einer Zeile in der Farbe des Bereichs */
+.vergleich thead th {
+  letter-spacing: 0;
+  text-transform: none;
+  vertical-align: top;
+}
+
+.vergleich th[scope="row"] {
+  position: static;
+  border-bottom: 1px solid var(--rand);
+  background: none;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: nowrap;
+  color: var(--tinte-2);
+}
+
+.vergleich tr:last-child th[scope="row"] {
+  border-bottom: 0;
+}
+
+.vergleich-kopf {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 170px;
+}
+
+.vergleich-kopf .logo {
+  width: 30px;
+  height: 30px;
+  padding: 3px;
+  border-radius: 7px;
+}
+
+.vergleich-kopf span {
+  display: grid;
+  min-width: 0;
+}
+
+.vergleich-kopf b {
+  font-size: 15px;
+  font-weight: 650;
+  color: var(--tinte);
+}
+
+.vergleich-kopf small {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--tinte-3);
+}
+
+.vergleich-kopf .sortierknopf {
+  margin-left: auto;
+  padding: 0 6px;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.bestwert {
+  font-weight: 700;
+  color: var(--f);
+}
+
+/* Schaubild: Rahmen, Zeichenerklärung darüber, Hinweisfähnchen an der Marke */
+.legende {
+  gap: 6px;
+  margin-bottom: var(--a3);
+}
+
+.schaubild-huelle {
+  position: relative;
+  padding: var(--a4);
+  border: 1px solid var(--rand);
+  border-radius: var(--rund-3);
+  background: var(--flaeche);
+}
+
+.schaubild {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.schaubild text {
+  fill: var(--tinte-2);
+  font-family: var(--schrift);
+  font-size: 12.5px;
+}
+
+.schaubild .matt {
+  fill: var(--tinte-3);
+}
+
+.schaubild .betont {
+  fill: var(--tinte);
+  font-weight: 600;
+}
+
+.schaubild .gitter {
+  stroke: var(--rand);
+  stroke-width: 1;
+}
+
+/* Marken ohne eigenen Rand bekommen einen in der Farbe der Fläche, damit sie sich voneinander lösen. */
+.schaubild .punkt {
+  cursor: pointer;
+}
+
+.schaubild .punkt:not([stroke]) {
+  stroke: var(--flaeche);
+  stroke-width: 1.5;
+}
+
+.schaubild .punkt:hover,
+.schaubild .punkt:focus-visible {
+  stroke: var(--tinte);
+  outline: 0;
+}
+
+.schaubild .punkt.gewaehlt {
+  stroke: var(--dunkel);
+  stroke-width: 2;
+}
+
+.schaubild-tipp {
+  position: absolute;
+  z-index: 5;
+  display: grid;
+  gap: 2px;
+  max-width: 280px;
+  margin: var(--a4) 0 0 var(--a4);
+  padding: var(--a2) var(--a3);
+  border: 1px solid var(--rand-stark);
+  border-radius: var(--rund-1);
+  background: var(--flaeche-2);
+  box-shadow: var(--schatten);
+  font-size: 13px;
+  pointer-events: none;
+  transform: translate(-50%, calc(-100% - 10px));
+}
+
+.schaubild-tipp[hidden] {
+  display: none;
+}
+
+.schaubild-tipp span {
+  color: var(--tinte-2);
+}
+
+/* ---------- 18. Bausteine mit Schaubild: gemeinsame Teile ---------- */
+
+/* Technik, Wissen, Finanzen, Neuigkeiten und Methodik bauen ihre Bausteine aus diesen Teilen:
+   links bedienen und erklären, rechts das Ergebnis mit Zahlen. */
+.schaubild-rumpf {
+  min-width: 0;
+}
+
+.zwei {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--a4) var(--a6);
+}
+
+.zwei > * {
+  min-width: 0;
+}
+
+/* Zwischentitel eines Bausteins: Punkt in der Farbe des Bereichs, darunter der Inhalt */
+.schaubild-rumpf h3 {
+  display: flex;
+  align-items: center;
+  gap: var(--a2);
+  margin: var(--a5) 0 var(--a2);
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: 0;
+}
+
+.schaubild-rumpf h3::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 3px;
+  background: var(--f);
+}
+
+.schaubild-rumpf h3:first-child {
+  margin-top: 0;
+}
+
+.schaubild-rumpf h3 small {
+  margin-left: auto;
+  font-size: var(--g-klein);
+  font-weight: 400;
+  color: var(--tinte-3);
+}
+
+.erklaerung {
+  max-width: 68ch;
+  color: var(--tinte-2);
+}
+
+.erklaerung + .erklaerung {
+  margin-top: var(--a2);
+}
+
+/* Großes Textfeld eines Schaubilds */
+.eingabe {
+  display: block;
+  width: 100%;
+  min-height: 150px;
+  margin-bottom: var(--a2);
+  padding: var(--a3);
+  border: 1px solid var(--rand-stark);
+  border-radius: var(--rund-2);
+  background: var(--flaeche-2);
+  font: inherit;
+  line-height: 1.55;
+  color: var(--tinte);
+  resize: vertical;
+}
+
+.eingabe:focus {
+  border-color: var(--tinte);
+  outline: 0;
+}
+
+.filterzeile {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--a2) var(--a3);
+  margin: var(--a2) 0;
+}
+
+.filterzeile.schlicht select {
+  width: min(420px, 100%);
+}
+
+/* Zahlenkacheln: wenige Ergebnisse nebeneinander */
+.zahlen {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: var(--a2);
+  margin: var(--a3) 0;
+}
+
+.zahlen div {
+  min-width: 0;
+  padding: 10px var(--a3);
+  border: 1px solid var(--rand);
+  border-radius: var(--rund-2);
+  background: var(--flaeche-2);
+}
+
+.zahlen b {
+  display: block;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.zahlen span {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--g-klein);
+  line-height: 1.3;
+  color: var(--tinte-2);
+}
+
+/* Werte: Bezeichnung und Angabe in zwei Paaren; als Rechnung untereinander mit der Zahl rechts */
+.werte {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr) max-content minmax(0, 1fr);
+  gap: var(--a2) var(--a4);
+  margin: var(--a3) 0;
+  font-size: 14.5px;
+}
+
+.werte dt {
+  font-size: 13px;
+  color: var(--tinte-3);
+}
+
+.werte dd {
+  margin: 0;
+}
+
+.werte.rechnung {
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0;
+}
+
+.werte.rechnung dt,
+.werte.rechnung dd {
+  padding: 9px 0;
+  border-bottom: 1px solid var(--rand);
+}
+
+.werte.rechnung dt {
+  font-size: 14.5px;
+  color: var(--tinte-2);
+}
+
+.werte.rechnung dd {
+  font-family: var(--zahl);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+/* Strecken: Verbindungen als Liste mit fünf Spalten (von, Art, nach, Angabe, Quelle) */
+.strecken {
+  display: grid;
+  grid-template-columns: max-content max-content max-content minmax(0, 1fr) max-content;
+  font-size: 14px;
+}
+
+.strecken span {
+  padding: var(--a2) var(--a4) var(--a2) 0;
+  border-bottom: 1px solid var(--rand);
+}
+
+.strecken .kopfzeile {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tinte-3);
+}
+
+.strecken .art {
+  font-weight: 600;
+  color: var(--f);
+}
+
+.strecken .angabe {
+  color: var(--tinte-2);
+}
+
+.strecken a {
+  text-decoration-color: var(--tinte-3);
+  text-underline-offset: 3px;
+}
+
+/* Balken: Bezeichnung, Bahn mit Füllung, Wert */
+.balken {
+  display: grid;
+  grid-template-columns: max-content minmax(60px, 1fr) max-content;
+  align-items: center;
+  gap: 7px var(--a3);
+  font-size: 13.5px;
+}
+
+.balken span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.balken i {
+  display: block;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--flaeche-2);
+}
+
+.balken i u {
+  display: block;
+  width: var(--w);
+  height: 100%;
+  border-radius: 4px;
+  background: var(--f, var(--tinte));
+  transition: width var(--dauer-3) var(--kurve);
+}
+
+.balken em {
+  font: 13px var(--zahl);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--tinte-2);
+}
+
+/* ---------- 19. Schmale Ansichten: Leiste unten, eine Zeile, zum Wischen ---------- */
+
+@media (max-width: 900px) {
+  :root {
+    --g-titel-1: 30px;
+    --g-titel-2: 24px;
+  }
+
+  .seite {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+
+  .leiste {
+    order: 2;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--a1);
+    padding: 6px var(--a2);
+    overflow-x: auto;
+    border-top: 1px solid var(--rand);
+    border-right: 0;
+  }
+
+  .marke,
+  .gruppe-titel,
+  .unter,
+  .leiste-fuss,
+  .gruppe a em {
+    display: none;
+  }
+
+  .gruppe {
+    display: flex;
+    gap: var(--a1);
+  }
+
+  .gruppe a {
+    min-height: 40px;
+    white-space: nowrap;
+  }
+
+  .gruppe a[aria-current] {
+    box-shadow: inset 0 -3px 0 var(--f);
+  }
+
+  .kopf {
+    flex-wrap: wrap;
+    min-height: 0;
+    padding: var(--a2) var(--a3);
+  }
+
+  .inhalt {
+    padding: var(--a2) var(--a3) var(--a6);
+  }
+
+  /* Reiter und Fußzeile bleiben einzeilig und lassen sich wischen. */
+  .reiter {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+
+  .reiter button {
+    white-space: nowrap;
+  }
+
+  .fuss {
+    flex-wrap: nowrap;
+    padding: var(--a2) var(--a3);
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .fuss nav {
+    flex-wrap: nowrap;
+  }
+
+  .tafel {
+    padding: var(--a4);
+  }
+
+  /* Startseite: Kennzahlen unter der Überschrift, Schichten untereinander, keine Bänder. */
+  [data-bereich="start"] .titel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  [data-bereich="start"] .titel .kennzahlen {
+    grid-column: 1;
+    grid-row: auto;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+    margin-top: var(--a4);
+  }
+
+  /* Am Handy steht die Zahl links neben ihrem Satz, damit drei Kennzahlen nicht den ganzen Bildschirm füllen. */
+  [data-bereich="start"] .titel .kennzahl {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr);
+    align-items: center;
+    gap: var(--a3);
+    padding: 10px var(--a3);
+  }
+
+  [data-bereich="start"] .titel .kennzahl b {
+    font-size: 30px;
+  }
+
+  [data-bereich="start"] .titel .kennzahl b::after {
+    margin-top: 6px;
+  }
+
+  [data-bereich="start"] .titel .kennzahl span {
+    margin-top: 0;
+  }
+
+  .mosaik {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .schicht header {
+    display: flex;
+    align-items: baseline;
+    gap: var(--a2);
+    height: auto;
+  }
+
+  .lesehilfe {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .schicht header b {
+    font-size: 22px;
+  }
+
+  .steine {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .mosaik .stein {
+    flex: 1 1 auto !important;
+    width: auto;
+  }
+
+  .baender {
+    display: none;
+  }
+
+  .auswahl-leiste {
+    flex-wrap: wrap;
+  }
+
+  .dreiteiler {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mitte-karte {
+    position: static;
+    order: -1;
+  }
+
+  .einzelheiten {
+    padding: var(--a4);
+  }
+
+  .schichtreihe {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .schichtkopf {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: flex-start;
+    gap: var(--a2);
+    min-height: 0;
+  }
+
+  .schichtkopf b {
+    font-size: 24px;
+  }
+
+  .kachelraster {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .zwei {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .werte {
+    grid-template-columns: max-content minmax(0, 1fr);
+  }
+
+  /* Firmenseite */
+  .firmenkopf {
+    padding: var(--a4);
+  }
+
+  .firmenkopf .kennzahlen {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .schichtleiste {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  /* Lange Schichtnamen (Türkisch) dürfen im schmalen Stein umbrechen. */
+  .schichtleiste .stein {
+    padding: 6px;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+  }
+
+  .zweiteiler {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Mittlere Breite: Das Verzeichnis der Anbieter steht über dem Profil. */
+@media (max-width: 1100px) {
+  .zweispalter {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--a5);
+  }
+
+  .verzeichnis {
+    position: static;
+    max-height: 340px;
+  }
+
+  .profil .kennzahlen {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .profil .werte {
+    grid-template-columns: max-content minmax(0, 1fr);
+  }
+
+  .profil-kopf {
+    flex-wrap: wrap;
+    padding: var(--a4);
+  }
+}
+
+/* ==========  Eigenheiten der einzelnen Schaubilder und Seiten  ========== */
+
+/* Kurzes Einblenden in Stufen, für Token und Schritte der Agenten */
+@keyframes einschalten {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Hülle für breite Schaubilder: gerollt wird in der Hülle, nicht auf der Seite. */
+.planhuelle {
+  overflow-x: auto;
+}
+
+/* ---------- 20. Technikseite: Reiter und Schaubild „Token“ ---------- */
+
+.tokenfeld {
+  min-height: 150px;
+  max-height: 260px;
+  padding: 10px 10px 6px;
+  border: 1px solid var(--rand);
+  background: var(--grund);
+  overflow: auto;
+  border-radius: var(--rund-1);
+}
+
+.tok {
+  display: inline-block;
+  margin: 0 3px 5px 0;
+  padding: 0 4px;
+  border: 1px solid var(--rand);
+  background: var(--flaeche-2);
+  white-space: pre;
+  animation: einschalten 0.2s steps(2) both;
+  animation-delay: calc(var(--nummer, 0) * 14ms);
+  border-radius: var(--rund-1);
+}
+
+.tok:nth-child(even) {
+  border-color: color-mix(in srgb, var(--f) 32%, var(--grund));
+  background: color-mix(in srgb, var(--f) 14%, var(--grund));
+}
+
+.tok i {
+  margin-right: 1px;
+  font-style: normal;
+  color: var(--tinte-2);
+}
+
+.ruhig .tok {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tok {
+    animation: none;
+  }
+}
+
+/* ---------- 21. Technikseite: Schaubild „Kontextfenster“ ---------- */
+
+.fensterbalken {
+  position: relative;
+  display: flex;
+  height: 44px;
+  border: 1px solid var(--rand);
+  background: var(--flaeche-2);
+  overflow: hidden;
+  border-radius: var(--rund-1);
+}
+
+.fensterbalken i {
+  display: block;
+  height: 100%;
+  transition: width 0.25s steps(8);
+}
+
+.fensterbalken i + i {
+  box-shadow: -1px 0 0 0 var(--grund);
+}
+
+.fensterbalken u {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--rot);
+}
+
+.fensterbalken.voll {
+  border-color: var(--rot);
+}
+
+.fenstermeldung {
+  margin: 8px 0 0;
+  font-size: 14px;
+  color: var(--gruen);
+}
+
+.fenstermeldung.voll {
+  color: var(--rot);
+}
+
+.farbfeld {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 8px;
+}
+
+.ruhig .fensterbalken i {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fensterbalken i {
+    transition: none;
+  }
+}
+
+/* ---------- 22. Technikseite: Schaubild „Attention“ ---------- */
+
+.att-zeile {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  gap: 4px;
+  overflow-x: auto;
+}
+
+.att-zeile button,
+.att-zeile span {
+  flex: 0 0 auto;
+  padding: 4px 8px;
+  border: 1px solid var(--rand);
+  background: var(--flaeche);
+  font-size: 13px;
+  white-space: nowrap;
+  border-radius: var(--rund-1);
+}
+
+.att-zeile button:hover {
+  border-color: var(--tinte);
+}
+
+.att-zeile button[aria-pressed="true"] {
+  border-color: var(--f);
+  background: var(--f);
+  color: var(--grund);
+}
+
+/* Je stärker das gewählte Wort auf ein Wort achtet, desto kräftiger dessen Rahmen und Grund. */
+.att-zeile.unten span {
+  border-color: color-mix(in srgb, var(--f) calc(var(--staerke, 0) * 100%), var(--rand));
+  background: color-mix(in srgb, color-mix(in srgb, var(--f) 32%, var(--grund)) calc(var(--staerke, 0) * 100%), var(--flaeche));
+}
+
+.att-raum {
+  display: block;
+  width: 100%;
+  height: 110px;
+  background: var(--grund);
+}
+
+.att-raum line {
+  stroke: var(--f);
+  stroke-linecap: butt;
+}
+
+.att-warnung {
+  margin: 8px 0 0;
+  padding: 5px 9px;
+  border-left: 3px solid var(--f);
+  background: var(--flaeche-2);
+  font-size: 13.5px;
+  border-radius: 0 var(--rund-1) var(--rund-1) 0;
+}
+
+.att-kopf {
+  margin: 0 0 8px;
+  font-size: 14px;
+}
+
+.att-kopf b {
+  color: var(--f);
+}
+
+.balken.att-balken {
+  grid-template-columns: max-content minmax(36px, 1fr) 5ch;
+}
+
+/* ---------- 23. Technikseite: Schaubild „Agenten und Werkzeuge“ ---------- */
+
+.kreislauf {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.kreislauf div {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 54px;
+  padding: 6px;
+  border: 1px solid var(--rand);
+  background: var(--flaeche);
+  font-size: 13px;
+  line-height: 1.3;
+  text-align: center;
+  color: var(--tinte-2);
+  border-radius: var(--rund-1);
+}
+
+.kreislauf div + div::before {
+  content: "▶";
+  position: absolute;
+  left: -15px;
+  font-size: 12px;
+  color: var(--tinte-2);
+}
+
+.kreislauf div.aktiv {
+  border-color: var(--f);
+  background: var(--f);
+  color: var(--grund);
+}
+
+.ablauf {
+  display: grid;
+  gap: 6px;
+  max-height: 330px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow: auto;
+}
+
+.ablauf li {
+  padding: 6px 10px;
+  border-left: 3px solid var(--rand);
+  background: var(--grund);
+  font-size: 14px;
+  line-height: 1.45;
+  border-radius: 0 var(--rund-1) var(--rund-1) 0;
+}
+
+.ablauf li.neu {
+  animation: einschalten 0.3s steps(3) both;
+}
+
+.ablauf li b {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--tinte-2);
+}
+
+.ablauf li code {
+  font: inherit;
+  overflow-wrap: anywhere;
+  color: var(--blau);
+}
+
+.ablauf li.nutzer {
+  border-left-color: var(--tinte);
+}
+
+.ablauf li.modell {
+  border-left-color: var(--f);
+}
+
+.ablauf li.aufruf {
+  border-left-color: var(--blau);
+}
+
+.ablauf li.werkzeug {
+  border-left-color: var(--gruen);
+}
+
+.ablauf li.werkzeug code {
+  color: var(--gruen);
+}
+
+.ruhig .ablauf li.neu {
+  animation: none;
+}
+
+/* ---------- 24. Technikseite: Schaubild „RAG“ ---------- */
+
+.frage {
+  display: block;
+  width: 100%;
+  height: 34px;
+  margin-bottom: 8px;
+  padding: 0 10px;
+  border: 1px solid var(--rand);
+  background: var(--grund);
+  color: var(--tinte);
+  border-radius: var(--rund-1);
+}
+
+.frage:focus {
+  border-color: var(--f);
+  outline: 0;
+}
+
+.umschalter.spalte {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.umschalter.spalte button {
+  text-align: left;
+  text-transform: none;
+}
+
+.fundstellen {
+  display: grid;
+  gap: 8px;
+}
+
+.fundstelle {
+  padding: 8px 10px;
+  border: 1px solid var(--rand);
+  background: var(--grund);
+  border-radius: var(--rund-1);
+}
+
+.fundkopf {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.fundkopf b {
+  font-weight: 400;
+  color: var(--f);
+}
+
+.fundkopf strong {
+  font-size: 14px;
+}
+
+.fundkopf i {
+  flex: 1;
+  height: 7px;
+  background: var(--flaeche-2);
+}
+
+.fundkopf i u {
+  display: block;
+  height: 100%;
+  background: var(--f);
+}
+
+.fundstelle p {
+  margin: 6px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--tinte-2);
+}
+
+.fundstelle mark {
+  background: color-mix(in srgb, var(--f) 32%, var(--grund));
+  color: var(--tinte);
+}
+
+.sicht {
+  max-height: 240px;
+  margin: 0 0 8px;
+  padding: 10px;
+  border: 1px solid var(--rand);
+  background: var(--grund);
+  font: inherit;
+  font-size: 13.5px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow: auto;
+  border-radius: var(--rund-1);
+}
+
+/* ---------- 25. Technikseite: Schaubild „MCP“ ---------- */
+
+.ablauf li code.block {
+  display: block;
+  margin-top: 3px;
+  font-size: 13px;
+}
+
+/* ---------- 26. Technikseite: Schaubilder „Diffusion“ und „Embeddings“ ---------- */
+
+.diffusionsbild {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--rand);
+  background: var(--grund);
+  image-rendering: pixelated;
+  border-radius: var(--rund-1);
+}
+
+.schaubild.karte {
+  border: 1px solid var(--rand);
+  border-radius: var(--rund-1);
+}
+
+.schaubild.karte .wort {
+  cursor: pointer;
+}
+
+.schaubild.karte .wort text {
+  font-size: 13px;
+}
+
+.schaubild.karte .wort:hover text,
+.schaubild.karte .wort.gewaehlt text {
+  fill: var(--f);
+  font-weight: 700;
+}
+
+.schaubild.karte .wort.gewaehlt rect {
+  stroke: var(--tinte);
+}
+
+.schaubild.karte .wort:focus-visible {
+  outline: 1px solid var(--tinte);
+}
+
+/* ---------- 27. Wissensseite: Baustein „Limits“ ---------- */
+
+.behaelter {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 18px;
+}
+
+.mass-name {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 12.5px;
+  color: var(--tinte-2);
+}
+
+.mass-rohr {
+  position: relative;
+  height: 200px;
+  border: 1px solid var(--rand);
+  background: repeating-linear-gradient(to top, var(--grund) 0, var(--grund) 19px, var(--flaeche-2) 19px, var(--flaeche-2) 20px);
+  border-radius: var(--rund-1);
+}
+
+.mass-rohr i {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 0;
+  background: var(--f);
+  transition: height 0.3s steps(6);
+}
+
+.mass b {
+  display: block;
+  margin-top: 6px;
+  font-size: 24px;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.mass-wert {
+  display: block;
+  font-size: 13px;
+  color: var(--tinte-2);
+}
+
+.mass.voll .mass-rohr {
+  border-color: var(--rot);
+}
+
+.mass.voll .mass-rohr i {
+  background: var(--rot);
+}
+
+.mass.voll b {
+  color: var(--rot);
+}
+
+.mass.aus .mass-rohr {
+  opacity: 0.35;
+}
+
+.schaubild-rumpf .umschalter button:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
+.breit {
+  margin-top: 6px;
+}
+
+.anbieterzeile {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 6px;
+  font-size: 14px;
+}
+
+.vergleich {
+  width: 100%;
+  min-width: 720px;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.vergleich th {
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--rand);
+  font-size: 12px;
+  font-weight: 400;
+  text-align: left;
+  color: var(--tinte-2);
+}
+
+.vergleich td {
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--flaeche-2);
+  vertical-align: top;
+}
+
+.vergleich tr:last-child td {
+  border-bottom: 0;
+}
+
+.vergleich td:first-child {
+  color: var(--f);
+}
+
+.vergleich th:first-child {
+  width: 22%;
+}
+
+.vergleich.abos th:nth-child(1) {
+  width: 9%;
+}
+
+.vergleich.abos th:nth-child(2) {
+  width: 13%;
+}
+
+.vergleich.abos th:nth-child(3) {
+  width: 31%;
+}
+
+.vergleich.abos th:nth-child(4) {
+  width: 22%;
+}
+
+.vergleich.abos td:first-child {
+  white-space: nowrap;
+}
+
+.vergleich.abos td:nth-child(2) {
+  font-variant-numeric: tabular-nums;
+}
+
+.vergleich tr.gewaehlt td {
+  background: var(--flaeche-2);
+}
+
+.ruhig .mass-rohr i {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mass-rohr i {
+    transition: none;
+  }
+}
+
+/* ---------- 28. Wissensseite: Abrechnung, API, Kostenrechner, Glossar ---------- */
+
+.balken.geld {
+  grid-template-columns: max-content minmax(36px, 1fr) max-content;
+  font-size: 13.5px;
+  line-height: 26px;
+}
+
+.ablauf.offen {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  max-height: none;
+  overflow: visible;
+}
+
+.ablauf.offen li span {
+  display: block;
+  margin-top: 2px;
+}
+
+.eingabe.niedrig {
+  height: 84px;
+}
+
+.sicht.ganz {
+  max-height: none;
+}
+
+.zahlen.vier.drei {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.regler .frage {
+  margin: 4px 0 0;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+}
+
+.kostenliste {
+  margin-top: 8px;
+}
+
+.kostenliste .tabellenhuelle {
+  max-height: 620px;
+  overflow: auto;
+}
+
+.vergleich.kosten {
+  min-width: 560px;
+  font-variant-numeric: tabular-nums;
+}
+
+.vergleich.kosten th {
+  position: sticky;
+  top: 0;
+  background: var(--flaeche);
+}
+
+.vergleich.kosten th:nth-child(1) {
+  width: 8%;
+}
+
+.vergleich.kosten th:nth-child(2) {
+  width: 36%;
+}
+
+.vergleich.kosten th:nth-child(3),
+.vergleich.kosten th:nth-child(4) {
+  width: 14%;
+}
+
+.vergleich.kosten th:nth-child(5) {
+  width: 16%;
+}
+
+.vergleich.kosten td {
+  padding: 4px 10px;
+  vertical-align: middle;
+}
+
+.modellname {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.modellname b {
+  overflow: hidden;
+  font-weight: 400;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.glossarkopf {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  align-items: center;
+  gap: 12px;
+  padding-top: 12px;
+}
+
+.glossarkopf .frage,
+.glossarkopf .att-kopf {
+  margin: 0;
+}
+
+.glossar {
+  display: grid;
+  grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
+  margin: 12px 0 0;
+  border: 1px solid var(--rand);
+  border-radius: var(--rund-1);
+}
+
+.glossar dt,
+.glossar dd {
+  margin: 0;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--flaeche-2);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.glossar dt b {
+  display: block;
+  color: var(--f);
+}
+
+.glossar dt span {
+  display: block;
+  font-size: 12.5px;
+  color: var(--tinte-2);
+}
+
+.glossar dd a {
+  white-space: nowrap;
+  color: var(--tinte);
+  text-decoration-color: var(--tinte-3);
+  text-underline-offset: 3px;
+}
+
+.glossar .leer {
+  grid-column: 1 / -1;
+  color: var(--tinte-2);
+}
+
+@media (max-width: 1180px) {
+  .ablauf.offen {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .ablauf.offen,
+  .glossar {
+    grid-template-columns: 1fr;
+  }
+
+  .glossar dt {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+}
+
+/* ---------- 29. Finanzseite ---------- */
+
+.finanzhinweis {
+  margin: 12px 0 0;
+}
+
+/* Quellenzeile der Finanz- und Neuigkeitenseite */
+p.beleg,
+span.beleg {
+  display: block;
+  font-size: 13px;
+  color: var(--tinte-2);
+}
+
+.belege {
+  display: grid;
+  gap: 3px;
+}
+
+div.belege {
+  margin-top: 8px;
+}
+
+.balken.geld .modellname {
+  display: inline-flex;
+  margin-right: 8px;
+  vertical-align: middle;
+}
+
+.vergleich.boerse th:nth-child(1) {
+  width: 5%;
+}
+
+.vergleich.boerse th:nth-child(2) {
+  width: 14%;
+}
+
+.vergleich.boerse th:nth-child(3) {
+  width: 15%;
+}
+
+.vergleich.boerse th:nth-child(4),
+.vergleich.boerse th:nth-child(5),
+.vergleich.boerse th:nth-child(6) {
+  width: 12%;
+}
+
+.vergleich.runden th:nth-child(1) {
+  width: 9%;
+}
+
+.vergleich.runden th:nth-child(2) {
+  width: 12%;
+}
+
+.vergleich.runden th:nth-child(3) {
+  width: 14%;
+}
+
+.vergleich.runden th:nth-child(4),
+.vergleich.runden th:nth-child(5) {
+  width: 12%;
+}
+
+.vergleich.runden th:nth-child(6) {
+  width: 24%;
+}
+
+.vergleich.kennzahlen th:nth-child(1) {
+  width: 13%;
+}
+
+.vergleich.kennzahlen th:nth-child(2) {
+  width: 17%;
+}
+
+.vergleich.kennzahlen th:nth-child(3) {
+  width: 19%;
+}
+
+.vergleich.kennzahlen th:nth-child(4) {
+  width: 14%;
+}
+
+.vergleich.kennzahlen th:nth-child(5) {
+  width: 20%;
+}
+
+.vergleich.geldgeber th:nth-child(1) {
+  width: 9%;
+}
+
+.vergleich.geldgeber th:nth-child(2) {
+  width: 12%;
+}
+
+.vergleich.geldgeber th:nth-child(3) {
+  width: 17%;
+}
+
+.vergleich.geldgeber th:nth-child(4) {
+  width: 40%;
+}
+
+.vergleich.boerse td:first-child,
+.vergleich.runden td:first-child,
+.vergleich.geldgeber td:first-child {
+  white-space: nowrap;
+}
+
+.vergleich.kennzahlen td:first-child {
+  color: inherit;
+}
+
+.geldraster {
+  display: grid;
+  grid-template-columns: minmax(104px, 1.4fr) repeat(var(--spalten), minmax(0, 1fr));
+  gap: 4px;
+}
+
+.rasterecke {
+  align-self: end;
+  font-size: 12px;
+  color: var(--tinte-2);
+}
+
+.rasterkopf {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  min-height: 30px;
+  font-size: 13px;
+}
+
+.rasterkopf b {
+  overflow: hidden;
+  font-weight: 400;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rasterkopf.oben {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding-bottom: 3px;
+  font-size: 12px;
+}
+
+.rasterkopf.oben b {
+  max-width: 100%;
+}
+
+.rasterfeld {
+  min-height: 30px;
+  border: 1px solid var(--flaeche-2);
+  background: var(--grund);
+  border-radius: var(--rund-1);
+}
+
+button.rasterfeld {
+  border-color: var(--f);
+  background: var(--f);
+  cursor: pointer;
+}
+
+button.rasterfeld.offen {
+  background: var(--grund);
+}
+
+button.rasterfeld:hover,
+button.rasterfeld.gewaehlt {
+  outline: 2px solid var(--tinte);
+  outline-offset: -2px;
+}
+
+.geldauswahl .anbieterzeile {
+  margin-top: 0;
+  flex-wrap: wrap;
+}
+
+/* ---------- 30. Neuigkeiten und Methodik ---------- */
+
+/* Auf schmalen Bildschirmen behält die Zeitachse ihre Breite und rollt waagerecht. */
+.zeitkarte {
+  min-width: 760px;
+}
+
+.meldungskopf {
+  display: grid;
+  gap: 4px;
+  padding-top: 12px;
+}
+
+.meldungskopf .glossarkopf {
+  padding-top: 0;
+}
+
+.meldungsliste {
+  margin: 8px 0 4px;
+}
+
+.erklaerung.einleitung {
+  margin-top: 12px;
+}
+
+.vergleich.meldungen th:nth-child(1) {
+  width: 9%;
+}
+
+.vergleich.meldungen th:nth-child(2) {
+  width: 12%;
+}
+
+.vergleich.meldungen th:nth-child(3) {
+  width: 14%;
+}
+
+.vergleich.meldungen th:nth-child(4) {
+  width: 40%;
+}
+
+.vergleich.protokoll th:nth-child(1) {
+  width: 11%;
+}
+
+.vergleich.protokoll th:nth-child(2) {
+  width: 9%;
+}
+
+.vergleich.herkunft th:nth-child(1) {
+  width: 18%;
+}
+
+.vergleich.herkunft th:nth-child(2) {
+  width: 17%;
+}
+
+.vergleich.herkunft th:nth-child(3) {
+  width: 52%;
+}
+
+.vergleich.datenstand th:nth-child(1) {
+  width: 22%;
+}
+
+.vergleich.datenstand th:nth-child(2) {
+  width: 11%;
+}
+
+.vergleich.datenstand th:nth-child(3) {
+  width: 21%;
+}
+
+.vergleich.datenstand th:nth-child(4) {
+  width: 19%;
+}
+
+.vergleich.datenstand td:first-child {
+  color: inherit;
+}
+
+.vergleich.datenstand td {
+  padding: 5px 10px;
+  vertical-align: middle;
+}
+
+.vergleich.staende,
+.vergleich.pflege {
+  min-width: 0;
+}
+
+.vergleich.staende th:nth-child(1) {
+  width: 62%;
+}
+
+.vergleich.pflege th:nth-child(1) {
+  width: 30%;
+}
+
+.vergleich.pflege th:nth-child(2) {
+  width: 42%;
+}
+
+.vergleich.meldungen td:first-child,
+.vergleich.protokoll td:first-child {
+  white-space: nowrap;
+}
+
+/* ---------- 31. Datenschutzseite ---------- */
+
+.rechtstext .erklaerung {
+  max-width: 96ch;
+  margin-bottom: 8px;
+}
+
+.rechtstext .umschalter {
+  flex-wrap: wrap;
+}
+
+.rechtstext .listentitel {
+  margin: 8px 0 2px;
+  font-size: 12.5px;
+  color: var(--tinte-2);
+}
+
+.rechtstext .punkte {
+  max-width: 96ch;
+  margin: 0 0 8px;
+  padding-left: 20px;
+  line-height: 1.55;
+}
+
+.rechtstext .quellenliste {
+  margin-bottom: 4px;
+}
+
+.rechtstext .profil-abschnitt:focus {
+  outline: 0;
+  color: var(--tinte);
+}
+
+.rechtstext .schluss {
+  margin-top: 16px;
+  padding-top: 10px;
+  border-top: 1px solid var(--rand);
+}

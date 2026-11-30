@@ -94,7 +94,7 @@ window.KI_SCHAUBILDER.zeitachse = (() => {
           const farbe = Meldungen.farben[zeile.art];
           const punkt = svgKnoten("rect", {
             x: marke.x - 4, y: unten - 15 - marke.stufe * 11, width: 8, height: 8,
-            fill: marke.meldung.offen ? window.Rahmen.farbe("schwarz") : farbe, stroke: farbe,
+            fill: marke.meldung.offen ? window.Rahmen.farbe("grund") : farbe, stroke: farbe,
             class: "punkt" + (marke.nummer === stand.gewaehlt ? " gewaehlt" : ""), tabindex: "0", role: "button",
             "aria-label": datumText(marke.meldung.datum) + " · " + marke.meldung.text
           });

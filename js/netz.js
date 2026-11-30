@@ -1,5 +1,5 @@
 // Gemeinsame Grundlage für den Abhängigkeitsgraphen: liest daten/abhaengigkeiten.js, folgt den
-// Lieferwegen, baut die Karten der Verbindungen mit ihren Belegen und zeichnet den Schichtenplan.
+// Lieferwegen, wiegt die Firmen für das Mosaik und baut die Zeilen der Verbindungen mit ihren Belegen.
 // Startseite (js/start.js) und Firmenseite (js/firma.js) nutzen diese Datei.
 // Braucht js/rahmen.js, js/hilfen.js, daten/anbieter.js und daten/abhaengigkeiten.js.
 window.Netz = (() => {
@@ -12,13 +12,9 @@ window.Netz = (() => {
   const firmen = new Map(daten.firmen.map(f => [f.id, f]));
   const anbieter = new Map((window.KI_ANBIETER || []).map(a => [a.id, a]));
   const arten = ["energie", "chips", "rechner", "geld"];
-  const svgNetz = "http://www.w3.org/2000/svg";
-
-  const svg = (marke, werte) => {
-    const knoten = document.createElementNS(svgNetz, marke);
-    for (const [schluessel, wert] of Object.entries(werte || {})) knoten.setAttribute(schluessel, wert);
-    return knoten;
-  };
+  // Jede Schicht hat eine der acht Farben aus css/mosaik.css, in fester Reihenfolge.
+  const farbnamen = ["blau", "orange", "tuerkis", "gelb", "pink", "gruen", "violett", "rot"];
+  const schichtfarbe = nummer => "var(--" + farbnamen[nummer % farbnamen.length] + ")";
 
   // Schreibt einen Betrag in US-Dollar als Milliarden oder Millionen in der gewählten Sprache.
   function betrag(wert) {
@@ -142,107 +138,58 @@ window.Netz = (() => {
     return kasten;
   }
 
-  // Karte einer Verbindung: Gegenüber, Art, Kreislauf, Summe und aufklappbar die Belege.
-  function karte(kante, gegenueber, offen) {
-    const kasten = el("details", "verbindung");
+  // Eine Verbindung als Zeile mit Balken; aufgeklappt zeigt sie ihre Belege mit den Quellen.
+  // groesster: höchste Summe der Liste, an ihr misst sich der Balken. fuss: Knöpfe und Verweise unter den Belegen.
+  function zeile(kante, gegenueber, groesster, fuss, offen) {
+    const firma = firmen.get(gegenueber);
+    const kasten = el("details", "messdetail");
     if (offen) kasten.open = true;
-    const kopf = el("summary");
+    kasten.style.setProperty("--f", schichtfarbe(firma.schicht));
+    const kopf = el("summary", "messzeile");
     const betragSumme = summe(kante);
-    const zahl = el("span", "verbindung-summe", betragSumme !== null ? betrag(betragSumme) + " " + T("netz.bindend") : kante.belege.length + " " + T(kante.belege.length === 1 ? "netz.beleg" : "netz.belege"));
-    kopf.append(firmaLink(gegenueber, "verbindung-wer"), el("span", "netz-art " + kante.art, T("netzArt." + kante.art)));
-    if (kante.kreis) kopf.append(el("span", "netz-kreis", T("netz.kreislauf")));
-    kopf.append(zahl);
-    kasten.append(kopf, ...kante.belege.map(belegKnoten));
+    const belege = kante.belege.length + " " + T(kante.belege.length === 1 ? "netz.beleg" : "netz.belege");
+    const balken = el("u");
+    balken.style.setProperty("--w", betragSumme && groesster ? Math.max(4, betragSumme / groesster * 100) + "%" : "0%");
+    kopf.append(el("i"), eigenname("b", firma.name), el("em", "", betragSumme !== null ? betrag(betragSumme) + " " + T("netz.bindend") : belege), balken,
+      el("small", "", [T("netzArt." + kante.art), kante.kreis ? T("netz.kreislauf") : "", L(daten.schichten[firma.schicht].name), betragSumme !== null ? belege : ""].filter(Boolean).join(" · ")));
+    const unten = el("div", "reihe messdetail-fuss");
+    unten.append(...fuss);
+    kasten.append(kopf, ...kante.belege.map(belegKnoten), unten);
     return kasten;
   }
 
-  // Zeichnet den Schichtenplan. auswahl: { mitte, firmen: Map, benutzt: Set, ausfall: Boolean, gedimmt: Set }.
-  const ART_VERSATZ = { energie: -5, chips: -2, rechner: 2, geld: 6 };
-  function pfad(k) {
-    const a = firmen.get(k.von);
-    const b = firmen.get(k.nach);
-    const m = daten.masse;
-    const ay = a.y + m.kh / 2 + ART_VERSATZ[k.art];
-    const by = b.y + m.kh / 2 + ART_VERSATZ[k.art];
-    if (a.schicht < b.schicht) {
-      const x1 = a.x + m.kw;
-      const halb = (b.x - x1) / 2;
-      return "M" + x1 + "," + ay + " C" + (x1 + halb) + "," + ay + " " + (b.x - halb) + "," + by + " " + b.x + "," + by;
-    }
-    if (a.schicht > b.schicht) {
-      const x2 = b.x + m.kw;
-      const halb = (a.x - x2) / 2;
-      return "M" + a.x + "," + ay + " C" + (a.x - halb) + "," + ay + " " + (x2 + halb) + "," + by + " " + x2 + "," + by;
-    }
-    const x = a.x + m.kw;
-    const bauch = 22 + Math.min(14, Math.abs(by - ay) / 8);
-    return "M" + x + "," + ay + " C" + (x + bauch) + "," + ay + " " + (x + bauch) + "," + by + " " + x + "," + by;
-  }
-
-  function dicke(k) {
-    const betragSumme = summe(k);
-    return betragSumme === null ? 1.3 : Math.min(6.5, 1.3 + Math.log10(betragSumme / 1e9 + 1) * 2);
-  }
-
-  function planZeichnen(kanten, auswahl, beimWaehlen) {
-    const m = daten.masse;
-    const bild = svg("svg", { class: "netzplan", viewBox: "0 0 " + m.b + " " + m.h, width: m.b, height: m.h, role: "group", "aria-label": T("netz.planName") });
-    if (auswahl.mitte) bild.classList.add("gewaehlt");
-    if (auswahl.mitte && auswahl.ausfall) bild.classList.add("ausfall");
+  // Alle Firmen als Kacheln, je Schicht eine Reihe: links der Kopfstein der Schicht, rechts jede
+  // Firma mit Logo und der Zahl ihrer Verbindungen. Jede Kachel führt zur Seite der Firma.
+  function firmenkacheln() {
+    const reihen = el("div", "schichtreihen");
     daten.schichten.forEach((schicht, nummer) => {
-      const x = m.randX + nummer * m.spalte;
-      const zahl = svg("text", { class: "netz-kopfzahl", x, y: 18 });
-      zahl.textContent = String(nummer + 1).padStart(2, "0") + " · " + daten.firmen.filter(f => f.schicht === nummer).length;
-      const titel = svg("text", { class: "netz-kopfzeile", x, y: 36 });
-      titel.textContent = L(schicht.name);
-      bild.append(zahl, titel);
-    });
-    for (const k of kanten) {
-      const linie = svg("path", { d: pfad(k), class: "netz-kante " + k.art + (k.kreis ? " kreis" : "") + (auswahl.benutzt.has(k) ? " aktiv" : ""), "stroke-width": dicke(k).toFixed(1) });
-      const titel = svg("title");
-      titel.textContent = firmen.get(k.von).name + " → " + firmen.get(k.nach).name + " · " + T("netzArt." + k.art);
-      linie.append(titel);
-      bild.append(linie);
-    }
-    for (const f of daten.firmen) {
-      const mitte = f.id === auswahl.mitte;
-      const klassen = ["netz-knoten"];
-      if (mitte) klassen.push("mitte", "aktiv");
-      else if (auswahl.firmen.has(f.id)) klassen.push("aktiv");
-      if (auswahl.gedimmt && auswahl.gedimmt.has(f.id)) klassen.push("gedimmt");
-      const gruppe = svg("g", { class: klassen.join(" "), transform: "translate(" + f.x + "," + f.y + ")", tabindex: "0", role: "button", "aria-pressed": String(mitte), "aria-label": f.name + ", " + L(daten.schichten[f.schicht].name) });
-      gruppe.dataset.firma = f.id;
-      gruppe.append(svg("rect", { width: m.kw, height: m.kh, rx: 2 }));
-      const eintrag = f.anbieter ? anbieter.get(f.anbieter) : null;
-      let textX = 8;
-      if (eintrag && eintrag.logo) {
-        gruppe.append(svg("rect", { class: "netz-logogrund", x: 4, y: 4, width: 18, height: 18, rx: 2 }), svg("image", { href: window.Rahmen.wurzel + "assets/anbieter/" + eintrag.logo, x: 5, y: 5, width: 16, height: 16, preserveAspectRatio: "xMidYMid meet" }));
-        textX = 27;
+      const mitglieder = daten.firmen.filter(f => f.schicht === nummer).sort((a, b) => a.name.localeCompare(b.name));
+      const reihe = el("section", "schichtreihe");
+      reihe.style.setProperty("--f", schichtfarbe(nummer));
+      reihe.setAttribute("aria-label", L(schicht.name));
+      const kopf = el("div", "stein schichtkopf");
+      kopf.append(el("b", "", String(mitglieder.length)), el("span", "", L(schicht.name)));
+      const raster = el("div", "kachelraster");
+      for (const firma of mitglieder) {
+        const zahl = daten.kanten.filter(k => k.von === firma.id || k.nach === firma.id).length;
+        const kachel = el("a", "firmenkachel");
+        kachel.href = window.Rahmen.firmaAdresse(firma.id);
+        const zeichen = logoVon(firma, false) || el("i", "punkt");
+        const text = el("span");
+        text.append(eigenname("b", firma.name), el("small", "", zahl + " " + T(zahl === 1 ? "firma.verbindung" : "netz.zVerbindungen")));
+        kachel.append(zeichen, text);
+        raster.append(kachel);
       }
-      const platz = Math.floor((m.kw - textX - 6) / 6.6);
-      const schrift = svg("text", { x: textX, y: m.kh / 2 + 4, lang: "en" });
-      schrift.textContent = f.name.length > platz ? f.name.slice(0, platz - 1) + "…" : f.name;
-      const titel = svg("title");
-      titel.textContent = f.name;
-      gruppe.append(schrift, titel);
-      const waehlen = () => beimWaehlen(mitte ? null : f.id);
-      gruppe.addEventListener("click", waehlen);
-      gruppe.addEventListener("keydown", ereignis => {
-        if (ereignis.key === "Enter" || ereignis.key === " ") {
-          ereignis.preventDefault();
-          waehlen();
-        }
-      });
-      bild.append(gruppe);
-    }
-    return bild;
+      reihe.append(kopf, raster);
+      reihen.append(reihe);
+    });
+    return reihen;
   }
 
-  // Zeichenerklärung der vier Arten mit Farbe und Strichmuster.
-  function strich(art) {
-    const zeichen = el("i", "netz-strich " + art);
-    zeichen.setAttribute("aria-hidden", "true");
-    return zeichen;
+  // Gewicht einer Firma für die Größe ihres Steins: wie viele Firmen an ihr hängen und wie viele
+  // Verbindungen sie hat. Gerechnet wird mit allen Verbindungen, damit das Bild beim Filtern ruhig bleibt.
+  function gewichte() {
+    return new Map(daten.firmen.map(f => [f.id, 1 + folgen(f.id, true, daten.kanten).firmen.size * 0.9 + daten.kanten.filter(k => k.von === f.id || k.nach === f.id).length * 0.5]));
   }
 
   // Hinweis auf die fremden Datensätze mit der verlangten Nennung.
@@ -267,5 +214,5 @@ window.Netz = (() => {
     return absatz;
   }
 
-  return { daten, stand, firmen, anbieter, arten, betrag, summe, monate, sichtbar, folgen, engpaesse, logoVon, firmaLink, belegKnoten, karte, planZeichnen, strich, nennung };
+  return { daten, stand, firmen, anbieter, arten, betrag, summe, monate, sichtbar, folgen, engpaesse, logoVon, firmaLink, belegKnoten, zeile, firmenkacheln, gewichte, schichtfarbe, nennung };
 })();

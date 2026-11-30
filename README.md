@@ -11,7 +11,7 @@
 ![Offline](https://img.shields.io/badge/Offline-per%20Doppelklick-3fb950)
 
 Die Website zeigt, welche Firma der KI-Branche von welcher abhängt: Kapital, Maschinen, Fertigung,
-Chips, Strom, Rechenzentren, Cloud-Konzerne und Labore in einem Schichtenplan, jede Verbindung mit
+Chips, Strom, Rechenzentren, Cloud-Konzerne und Labore als Mosaik in acht Schichten, jede Verbindung mit
 Quelle und Datum. Dazu ein Nachschlagewerk zu Anbietern, Modellen, Technik, Wissen und Finanzen,
 **in Englisch, Deutsch und Türkisch**. Ein Projekt von **MikaTec**.
 
@@ -21,11 +21,11 @@ Quelle und Datum. Dazu ein Nachschlagewerk zu Anbietern, Modellen, Technik, Wiss
 
 ## Ansichten
 
-![Startseite: Schichtenplan der Abhängigkeiten in acht Schichten](assets/ansichten/01-start.jpg)
+![Startseite: jede Firma ein farbiger Stein in ihrer Schicht, Größe nach Bedeutung](assets/ansichten/01-start.jpg)
 
 <table>
   <tr>
-    <td width="50%" valign="top"><img src="assets/ansichten/14-start-ausfall.jpg" alt="Ausfall: alle Firmen, die an einer gewählten Firma hängen"><br><sub>Ausfall: alle Firmen, die an einer gewählten Firma hängen</sub></td>
+    <td width="50%" valign="top"><img src="assets/ansichten/14-start-ausfall.jpg" alt="Wer daran hängt: alle Firmen, die an einer gewählten Firma hängen"><br><sub>Wer daran hängt: alle Firmen, die an einer gewählten Firma hängen</sub></td>
     <td width="50%" valign="top"><img src="assets/ansichten/15-firma.jpg" alt="Firmenseite: von wem eine Firma etwas bekommt und an wen sie etwas gibt"><br><sub>Firmenseite: von wem eine Firma etwas bekommt und an wen sie etwas gibt</sub></td>
   </tr>
 </table>
@@ -63,7 +63,7 @@ Die Bilder zeigen den Stand vom 30.11.2026. `node werkzeuge/seiten-pruefen.mjs -
 
 | Nr. | Bereich | Inhalt |
 |---|---|---|
-| 01 | Start | Schichtenplan der Abhängigkeiten (Strom, Chips und Maschinen, Rechenleistung, Geld) mit Nachbarn, Lieferkette und Ausfall, geführter Einstieg, Zeitregler, Lage in Zahlen |
+| 01 | Abhängigkeiten | Mosaik der Abhängigkeiten (Strom, Chips und Maschinen, Rechenleistung, Geld): direkt, woher es kommt, wer daran hängt; Einstieg in vier Schritten, Zeitregler, Einzelheiten mit Belegen, alle Firmen, offene Daten |
 | 02 | Anbieter | Verzeichnis mit Profil: Kurzporträt, Spitzenmodell, Quellen, offene Angaben |
 | 03 | Modelle | Katalog mit Filtern, Direktvergleich von bis zu vier Modellen, Preis und Kontextfenster, Zeitachse |
 | 04 | Technik | Acht bedienbare Schaubilder: Token, Kontextfenster, Attention, Diffusion, Embeddings, RAG, Agenten und Werkzeuge, MCP |
@@ -121,7 +121,7 @@ ki-ai-netz/
 │   wissen.html, finanzen.html, neuigkeiten.html, methodik.html   ← die acht Bereiche
 ├── firma.html           ← Seite einer Firma des Graphen (firma.html?id=nvidia)
 ├── datenschutz.html     ← Datenschutzhinweise
-├── css/leitstand.css    ← das Erscheinungsbild
+├── css/mosaik.css       ← das Erscheinungsbild „Mosaik“
 ├── js/                  ← Rahmen, Texte und je Seite eigene Skripte
 ├── daten/               ← die Datendateien
 ├── werkzeuge/           ← Prüf-, Pflege- und Bauskripte für Node
@@ -140,8 +140,8 @@ ki-ai-netz/
 - Texte werden nie als HTML eingesetzt, sondern über `textContent`.
 - Im Browser gespeichert werden nur drei Einstellungen: Sprache, Klang und Bewegung. Das helle oder
   dunkle Thema folgt der Einstellung des Geräts und wird nicht gespeichert.
-- `js/netz.js` liest den Abhängigkeitsgraphen, folgt den Lieferwegen und zeichnet den Plan;
-  die Lage der Firmen berechnet das Datenwerkzeug vorab.
+- `js/netz.js` liest den Abhängigkeitsgraphen, folgt den Lieferwegen und wiegt die Firmen;
+  `js/start.js` baut daraus das Mosaik, die Bänder entstehen erst bei einer Auswahl.
 
 ## Lokal ansehen
 

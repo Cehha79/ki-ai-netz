@@ -3,8 +3,8 @@
 (() => {
   "use strict";
 
-  const { T, L, el, tafel } = window.Rahmen;
-  const { logo, verweis, hostname, datumText, zahlText, eigenname, offeneFelder, strecken, sprachkennung } = window.Hilfen;
+  const { T, L, el } = window.Rahmen;
+  const { logo, verweis, hostname, datumText, zahlText, eigenname, offeneFelder, linien, sprachkennung } = window.Hilfen;
   const Klang = window.Klang;
   const anbieter = window.KI_ANBIETER || [];
   const gruppen = window.KI_GRUPPEN || [];
@@ -25,7 +25,10 @@
   let liste = null;
   let trefferZeile = null;
   let profil = null;
-  let profilKennung = null;
+  // Jede der fünf Gruppen hat eine Farbe aus css/mosaik.css, in fester Reihenfolge.
+  const gruppenfarben = ["blau", "orange", "tuerkis", "gelb", "pink"];
+  const gruppenfarbe = gruppe => "var(--" + gruppenfarben[gruppen.indexOf(gruppe) % gruppenfarben.length] + ")";
+  const schmal = () => window.matchMedia("(max-width: 1100px)").matches;
 
   function passt(eintrag) {
     if (!frage) return true;
@@ -42,13 +45,15 @@
       const mitglieder = anbieter.filter(eintrag => eintrag.gruppe === gruppe.id && passt(eintrag));
       if (!mitglieder.length) continue;
       const kopf = el("h3", "verz-gruppe");
-      kopf.append(el("b", "", gruppe.nr), document.createTextNode(L(gruppe.name)), el("em", "", String(mitglieder.length)));
+      kopf.style.setProperty("--f", gruppenfarbe(gruppe));
+      kopf.append(el("i"), document.createTextNode(L(gruppe.name)), el("em", "", String(mitglieder.length)));
       teile.push(kopf);
       for (const eintrag of mitglieder) {
         treffer++;
         const knopf = el("button", "verz-eintrag");
         knopf.type = "button";
         knopf.dataset.id = eintrag.id;
+        knopf.style.setProperty("--f", gruppenfarbe(gruppe));
         knopf.setAttribute("aria-pressed", String(eintrag.id === aktiv));
         const text = el("span");
         text.append(eigenname("b", eintrag.name), el("small", "", L(laender[eintrag.land]) + " · " + eintrag.spitzenmodell.name));
@@ -63,12 +68,10 @@
   }
 
   function verzeichnisBauen() {
-    const kasten = tafel(T("verz.titel"));
-    kasten.classList.add("verzeichnis");
-    trefferZeile = el("small");
-    kasten.firstChild.append(trefferZeile);
-    const befehl = el("label", "befehl");
-    const eingabe = el("input");
+    const kasten = el("aside", "verzeichnis");
+    kasten.setAttribute("aria-label", T("verz.titel"));
+    trefferZeile = el("small", "zahl");
+    const eingabe = el("input", "feld");
     eingabe.type = "search";
     eingabe.id = "suche";
     eingabe.autocomplete = "off";
@@ -90,23 +93,27 @@
         listeFuellen();
       }
     });
-    befehl.append(el("span", "", "> " + T("start.suche")), eingabe, el("kbd", "", "/"));
+    const kopf = el("div", "verz-kopf");
+    kopf.append(el("p", "etikett", T("verz.titel")), trefferZeile);
     liste = el("div", "verz-liste");
-    kasten.append(befehl, liste);
+    kasten.append(kopf, eingabe, liste);
     listeFuellen();
     return kasten;
   }
 
-  function abschnitt(titel, zusatz) {
-    const kopf = el("h3", "profil-abschnitt", titel);
+  // Abschnitt des Profils: Titel, Zusatz rechts und der Inhalt.
+  function abschnitt(titel, zusatz, ...inhalt) {
+    const block = el("section", "profil-teil");
+    const kopf = el("h3", "", titel);
     if (zusatz) kopf.append(el("small", "", zusatz));
-    return kopf;
+    block.append(kopf, ...inhalt);
+    return block;
   }
 
   function modellTabelle(eigene) {
     const tabelle = el("table", "tabelle");
     const kopfzeile = el("tr");
-    for (const [schluessel, rechts] of [["mod.modell", false], ["mod.datum", false], ["mod.kontext", true], ["mod.maxAusgabe", true], ["mod.preisEin", true], ["mod.preisAus", true], ["mod.arten", false], ["mod.merkmale", false]]) {
+    for (const [schluessel, rechts] of [["mod.modell", false], ["mod.datum", false], ["mod.kontext", true], ["mod.maxAusgabe", true], ["mod.preisEin", true], ["mod.preisAus", true], ["mod.arten", false]]) {
       const zelle = el("th", rechts ? "rechts" : "", T(schluessel));
       zelle.scope = "col";
       kopfzeile.append(zelle);
@@ -120,7 +127,8 @@
       const name = el("td");
       name.append(eigenname("b", modell.name));
       if (modell.status) name.append(el("em", "merkmal", T("mod." + modell.status)));
-      const merkmale = el("td");
+      // Die Merkmale stehen unter dem Namen, damit die Tabelle schmal bleibt.
+      const merkmale = el("div");
       for (const [vorhanden, schluessel] of [[modell.denken, "mod.denken"], [modell.werkzeuge, "mod.werkzeuge"], [modell.offeneGewichte, "mod.offeneGewichte"]]) {
         if (vorhanden) merkmale.append(el("em", "merkmal", T(schluessel)));
       }
@@ -131,9 +139,9 @@
         el("td", "rechts", zahlText(modell.ausgabe)),
         el("td", "rechts", modell.preis ? zahlText(modell.preis.ein, 4) : "–"),
         el("td", "rechts", modell.preis ? zahlText(modell.preis.aus, 4) : "–"),
-        el("td", "", arten(modell.eingabeArten) + " → " + arten(modell.ausgabeArten)),
-        merkmale
+        el("td", "", arten(modell.eingabeArten) + " → " + arten(modell.ausgabeArten))
       );
+      if (merkmale.childElementCount) name.append(merkmale);
       rumpf.append(zeile);
     }
     tabelle.append(kopf, rumpf);
@@ -142,23 +150,68 @@
     return huelle;
   }
 
+  // Belegte Verbindungen zu anderen Anbietern: wer, was, wann und die Quelle.
+  function verbindungsliste(eigene) {
+    const rumpf = el("ul", "bezugsliste");
+    const name = id => {
+      const link = eigenname("a", nachKennung.get(id).kurz);
+      link.href = "anbieter.html#" + id;
+      return link;
+    };
+    for (const b of eigene) {
+      const punkt = el("li");
+      punkt.style.setProperty("--f", linien[b.art].farbe);
+      const wer = el("b");
+      wer.append(name(b.von), document.createTextNode(" → "), name(b.nach));
+      const art = el("span", "schild");
+      art.append(el("i"), document.createTextNode(T("beziehung." + b.art)));
+      const quelle = verweis(b.quelle.url, hostname(b.quelle.url));
+      quelle.title = b.quelle.name;
+      punkt.append(wer, art, el("p", "", L(b.text) + " · " + datumText(b.datum) + (b.gesichert ? "" : " · " + T("start.ungesichert"))), quelle);
+      rumpf.append(punkt);
+    }
+    return rumpf;
+  }
+
   function profilZeigen() {
     const eintrag = nachKennung.get(aktiv);
     const gruppe = gruppen.find(g => g.id === eintrag.gruppe);
     const modell = eintrag.spitzenmodell;
-    profilKennung.textContent = gruppe.nr + " · " + L(gruppe.name);
+    const eigeneModelle = modelle.filter(m => m.anbieter === aktiv);
+    const eigene = beziehungen.filter(b => b.von === aktiv || b.nach === aktiv);
 
-    const kopf = el("div", "profil-kopf");
+    // Kopf: Logo, Name, Gruppe und Land als Schilder, Kurzporträt, Wege weiter.
+    const kopf = el("header", "profil-kopf");
     const titel = el("div");
-    const marken = el("p", "profil-marken");
-    marken.append(el("span", "", L(laender[eintrag.land])));
-    if (eintrag.status !== "unveraendert") marken.append(el("span", "betont", T("status." + eintrag.status)));
-    titel.append(eigenname("h2", eintrag.name), marken, el("p", "profil-text", L(eintrag.portraet)));
+    const marken = el("div", "reihe");
+    const gruppenSchild = el("span", "schild");
+    gruppenSchild.style.setProperty("--f", gruppenfarbe(gruppe));
+    gruppenSchild.append(el("i"), document.createTextNode(L(gruppe.name)));
+    marken.append(gruppenSchild, el("span", "schild leise", L(laender[eintrag.land])));
+    if (eintrag.status !== "unveraendert") marken.append(el("span", "schild leise", T("status." + eintrag.status)));
+    const wege = el("div", "reihe");
+    const website = verweis(eintrag.web, hostname(eintrag.web) + " ↗");
+    website.className = "knopf klein leise";
+    const zumBild = el("a", "knopf klein", T("profil.imPlan") + " →");
+    zumBild.href = "index.html#firma=" + eintrag.id;
+    wege.append(zumBild, website);
+    titel.append(eigenname("h2", eintrag.name), marken, el("p", "vorspann-klein", L(eintrag.portraet)), wege);
     kopf.append(logo(eintrag, true), titel);
     const teile = [kopf];
-    if (eintrag.hinweis) teile.push(el("p", "auswahl-hinweis", L(eintrag.hinweis)));
+    if (eintrag.hinweis) teile.push(el("p", "hinweis", L(eintrag.hinweis)));
 
-    teile.push(abschnitt(T("profil.stammdaten"), T("profil.geprueft") + " " + datumText(eintrag.geprueftAm)));
+    // Vier Kennzahlen.
+    const zahlen = el("div", "kennzahlen");
+    const spitze = el("div", "kennzahl text");
+    spitze.append(eigenname("b", modell.name), el("span", "", T("feld.spitzenmodell") + " · " + T("art." + modell.art)));
+    const feld = (wert, text) => {
+      const kachel = el("div", "kennzahl");
+      kachel.append(el("b", "", wert), el("span", "", text));
+      return kachel;
+    };
+    zahlen.append(spitze, feld(String(eigeneModelle.length), T("profil.modelle")), feld(String(eigene.length), T("profil.verbindungen")), feld(eintrag.gruendung ? String(eintrag.gruendung) : "–", T("feld.gruendung")));
+    teile.push(zahlen);
+
     const werte = el("dl", "werte");
     const modellText = modell.name + " · " + T("art." + modell.art) + (modell.datum ? " · " + datumText(modell.datum) + (modell.datumBelegt ? "" : " (" + T("start.datumUnsicher") + ")") : "");
     for (const [schluessel, wert] of [
@@ -168,34 +221,24 @@
       ["feld.gruendung", eintrag.gruendung ? String(eintrag.gruendung) : "–"],
       ["feld.produkt", eintrag.produkt || "–"],
       ["feld.spitzenmodell", modellText]
-    ]) {
-      const inhalt = el("dd", "", wert);
-      inhalt.title = wert;
-      werte.append(el("dt", "", T(schluessel)), inhalt);
-    }
+    ]) werte.append(el("dt", "", T(schluessel)), el("dd", "", wert));
     const seite = el("dd");
     seite.append(verweis(eintrag.web, hostname(eintrag.web)));
     const beleg = el("dd");
     beleg.append(verweis(modell.quelle.url, hostname(modell.quelle.url)));
     beleg.title = modell.quelle.name;
     werte.append(el("dt", "", T("feld.website")), seite, el("dt", "", T("feld.modellQuelle")), beleg);
-    teile.push(werte);
+    const stammdaten = [werte];
     const offen = offeneFelder(eintrag);
-    if (offen) teile.push(el("p", "auswahl-offen", offen));
+    if (offen) stammdaten.push(el("p", "profil-notiz", offen));
+    teile.push(abschnitt(T("profil.stammdaten"), T("profil.geprueft") + " " + datumText(eintrag.geprueftAm), ...stammdaten));
 
-    const eigeneModelle = modelle.filter(m => m.anbieter === aktiv);
-    teile.push(abschnitt(T("profil.modelle"), String(eigeneModelle.length)));
-    if (eigeneModelle.length) {
-      teile.push(el("p", "profil-notiz", T("profil.modellHinweis") + " " + datumText(modellStand.abgerufenAm) + ". " + T("profil.modellGrenze")), modellTabelle(eigeneModelle));
-    } else {
-      teile.push(el("p", "profil-notiz", T("profil.keineModelle")));
-    }
+    teile.push(eigeneModelle.length
+      ? abschnitt(T("profil.modelle"), String(eigeneModelle.length), el("p", "profil-notiz", T("profil.modellHinweis") + " " + datumText(modellStand.abgerufenAm) + ". " + T("profil.modellGrenze")), modellTabelle(eigeneModelle))
+      : abschnitt(T("profil.modelle"), "0", el("p", "profil-notiz", T("profil.keineModelle"))));
 
-    const eigene = beziehungen.filter(b => b.von === aktiv || b.nach === aktiv);
-    teile.push(abschnitt(T("profil.verbindungen"), String(eigene.length)));
-    teile.push(eigene.length ? strecken(eigene, nachKennung, true) : el("p", "profil-notiz", T("start.keineLeitung")));
+    teile.push(abschnitt(T("profil.verbindungen"), String(eigene.length), eigene.length ? verbindungsliste(eigene) : el("p", "profil-notiz", T("start.keineLeitung"))));
 
-    teile.push(abschnitt(T("profil.quellen"), String(eintrag.quellen.length)));
     const quellen = el("ul", "quellenliste");
     for (const quelle of eintrag.quellen) {
       const punkt = el("li");
@@ -204,11 +247,7 @@
       if (window.Rahmen.sprache() === "de") punkt.append(document.createTextNode(" · " + quelle.name));
       quellen.append(punkt);
     }
-    teile.push(quellen);
-
-    const zumPlan = el("a", "profil-verweis", T("profil.imPlan") + " →");
-    zumPlan.href = "index.html#firma=" + eintrag.id;
-    teile.push(zumPlan);
+    teile.push(abschnitt(T("profil.quellen"), String(eintrag.quellen.length), quellen));
     profil.replaceChildren(...teile);
   }
 
@@ -218,7 +257,7 @@
     for (const knopf of liste.querySelectorAll(".verz-eintrag")) knopf.setAttribute("aria-pressed", String(knopf.dataset.id === id));
     profilZeigen();
     // In der breiten Ansicht steht das Profil neben dem Verzeichnis, in der schmalen darunter.
-    if (window.innerWidth <= 1180) profil.scrollIntoView({ block: "start" });
+    if (schmal()) profil.scrollIntoView({ block: "start" });
     else document.getElementById("inhalt").scrollTop = 0;
     if (!vonHand) return;
     Klang.doppelton();
@@ -230,13 +269,10 @@
   }
 
   function bauen() {
-    const kasten = tafel(T("profil.titel"));
-    profilKennung = el("small");
-    kasten.firstChild.append(profilKennung);
-    profil = el("div", "profil");
-    kasten.append(profil);
+    profil = el("article", "profil");
+    profil.setAttribute("aria-label", T("profil.titel"));
     const spalten = el("div", "zweispalter");
-    spalten.append(verzeichnisBauen(), kasten);
+    spalten.append(verzeichnisBauen(), profil);
     ziel.replaceChildren(spalten);
     profilZeigen();
   }

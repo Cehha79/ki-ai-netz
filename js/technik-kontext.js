@@ -13,7 +13,7 @@ window.KI_SCHAUBILDER.kontext = (() => {
   const modelle = (window.KI_MODELLE || []).filter(modell => modell.preis && modell.preis.ein > 0 && modell.kontext > 0 && modell.status !== "deprecated");
   const jeSeite = 650;
   const jeNachricht = 300;
-  const farben = { system: window.Rahmen.farbe("bernstein"), dokumente: window.Rahmen.farbe("blau"), verlauf: window.Rahmen.farbe("text"), antwort: window.Rahmen.farbe("gruen") };
+  const farben = { system: window.Rahmen.farbe("f"), dokumente: window.Rahmen.farbe("blau"), verlauf: window.Rahmen.farbe("tinte"), antwort: window.Rahmen.farbe("gruen") };
 
   // Bleibt beim Sprachwechsel erhalten.
   const stand = {

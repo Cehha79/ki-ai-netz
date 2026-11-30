@@ -42,7 +42,7 @@ window.KI_SCHAUBILDER.bewertungen = (() => {
         name.append(Finanz.firma(runde.anbieter), document.createTextNode(datumText(runde.datum)));
         const bahn = el("i");
         const fuellung = el("u");
-        fuellung.style.setProperty("--f", runde.bewertungBis ? window.Rahmen.farbe("blau") : window.Rahmen.farbe("bernstein"));
+        fuellung.style.setProperty("--f", runde.bewertungBis ? window.Rahmen.farbe("blau") : window.Rahmen.farbe("f"));
         fuellung.style.setProperty("--w", (runde.waehrung === "USD" ? runde.bewertung / groesste * 100 : 0) + "%");
         bahn.append(fuellung);
         zeilen.push(name, bahn, el("em", "", Finanz.betrag(runde.bewertung, runde.waehrung, zeichen(runde, "bewertung"))));

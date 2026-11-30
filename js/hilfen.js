@@ -10,10 +10,10 @@ window.Hilfen = (() => {
   const kennungen = { de: "de-DE", en: "en-GB", tr: "tr-TR" };
   const sprachkennung = () => kennungen[window.Rahmen.sprache()];
 
-  const farben = { spitze: window.Rahmen.farbe("bernstein"), weitere: window.Rahmen.farbe("text"), labore: window.Rahmen.farbe("rot"), medien: window.Rahmen.farbe("blau"), chips: window.Rahmen.farbe("gruen") };
+  const farben = { spitze: window.Rahmen.farbe("blau"), weitere: window.Rahmen.farbe("orange"), labore: window.Rahmen.farbe("tuerkis"), medien: window.Rahmen.farbe("gelb"), chips: window.Rahmen.farbe("pink") };
   const linien = {
-    geld: { farbe: window.Rahmen.farbe("bernstein"), strich: "", rand: "solid" },
-    rechner: { farbe: window.Rahmen.farbe("blau"), strich: "6 4", rand: "dashed" },
+    geld: { farbe: window.Rahmen.farbe("gelb"), strich: "", rand: "solid" },
+    rechner: { farbe: window.Rahmen.farbe("violett"), strich: "6 4", rand: "dashed" },
     uebernahme: { farbe: window.Rahmen.farbe("rot"), strich: "2 4", rand: "dotted" }
   };
   // Felder aus „offen“ in den Daten und der Text, unter dem sie angezeigt werden.

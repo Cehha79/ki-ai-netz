@@ -1,14 +1,16 @@
-// Modellseite: Katalog mit Filtern, Direktvergleich, Diagramm aus Preis und Kontext, Zeitachse.
+// Modellseite: vier Kennzahlen, Katalog mit Filtern, Direktvergleich, Diagramm aus Preis und Kontext, Zeitachse.
 // Braucht js/rahmen.js und js/hilfen.js sowie daten/anbieter.js und daten/modelle.js.
 (() => {
   "use strict";
 
-  const { T, el, tafel } = window.Rahmen;
+  const { T, L, el } = window.Rahmen;
   const { logo, datumText, zahlText, eigenname, farben, sprachkennung } = window.Hilfen;
   const Klang = window.Klang;
   const anbieter = window.KI_ANBIETER || [];
   const modelle = window.KI_MODELLE || [];
   const stand = window.KI_MODELLE_STAND || {};
+  const gruppen = window.KI_GRUPPEN || [];
+  const anker = ["katalog", "vergleich", "diagramm", "zeitachse"];
   const ziel = document.getElementById("modelle");
   if (!ziel || !modelle.length) return;
 
@@ -77,8 +79,9 @@
     });
   }
 
+  // Die Merkmale stehen unter dem Namen, damit der Katalog in die Breite passt.
   function merkmale(modell) {
-    const feld = el("td");
+    const feld = el("div");
     for (const [vorhanden, text] of [[modell.denken, "mod.denken"], [modell.werkzeuge, "mod.werkzeuge"], [modell.offeneGewichte, "mod.offeneGewichte"]]) {
       if (vorhanden) feld.append(el("em", "merkmal", T(text)));
     }
@@ -110,15 +113,16 @@
         el("td", "rechts", zahlText(modell.kontext)),
         el("td", "rechts", zahlText(modell.ausgabe)),
         el("td", "rechts", zahlText(preis(modell, "ein"), 4)),
-        el("td", "rechts", zahlText(preis(modell, "aus"), 4)),
-        merkmale(modell)
+        el("td", "rechts", zahlText(preis(modell, "aus"), 4))
       );
+      const kennzeichen = merkmale(modell);
+      if (kennzeichen.childElementCount) name.append(kennzeichen);
       return zeile;
     });
     if (!zeilen.length) {
       const leer = el("tr");
       const feld = el("td", "", T("kat.keinTreffer"));
-      feld.colSpan = 9;
+      feld.colSpan = 8;
       leer.append(feld);
       zeilen.push(leer);
     }
@@ -131,14 +135,52 @@
     }
   }
 
-  function katalogBauen() {
-    const kasten = tafel(T("kat.titel"));
-    zaehler = el("small");
-    kasten.firstChild.append(zaehler);
+  // Abschnitt der Seite: Sprungziel der Seitenleiste mit Titel und Zusatz rechts.
+  function abschnitt(kennung, titel, zusatz) {
+    const block = el("section", "abschnitt");
+    block.id = kennung;
+    const kopf = el("div", "abschnitt-kopf");
+    kopf.append(el("h2", "", titel));
+    if (zusatz) kopf.append(zusatz);
+    block.append(kopf);
+    return block;
+  }
 
-    const zeile = el("div", "filterzeile");
-    const befehl = el("label", "befehl");
-    const eingabe = el("input");
+  // Vier Kennzahlen über dem Katalog; zwei davon sortieren ihn auf Druck.
+  function kennzahlenBauen() {
+    const reihe = el("div", "kennzahlen");
+    const feld = (wert, text, klasse, beimDruck) => {
+      const kachel = el(beimDruck ? "button" : "div", "kennzahl" + (klasse ? " " + klasse : ""));
+      if (beimDruck) {
+        kachel.type = "button";
+        kachel.addEventListener("click", beimDruck);
+      }
+      kachel.append(wert, el("span", "", text));
+      return kachel;
+    };
+    const sortieren = feldname => () => {
+      sortierung = { feld: feldname, absteigend: true };
+      Klang.doppelton();
+      aktualisieren();
+      document.getElementById("katalog").scrollIntoView({ block: "start", behavior: window.Rahmen.bewegung() ? "smooth" : "auto" });
+    };
+    const groesstes = modelle.reduce((a, b) => (b.kontext || 0) > (a.kontext || 0) ? b : a);
+    const neuestes = modelle.filter(modell => modell.datum).reduce((a, b) => b.datum > a.datum ? b : a);
+    reihe.append(
+      feld(el("b", "", zahlText(modelle.length)), T("modKz.modelle")),
+      feld(el("b", "", String(new Set(modelle.map(modell => modell.anbieter)).size)), T("modKz.anbieter")),
+      feld(el("b", "", zahlText(groesstes.kontext)), T("modKz.kontext").replace("{name}", groesstes.name), "", sortieren("kontext")),
+      feld(eigenname("b", neuestes.name), T("modKz.neu").replace("{datum}", datumText(neuestes.datum)), "text", sortieren("datum"))
+    );
+    return reihe;
+  }
+
+  function katalogBauen() {
+    zaehler = el("small", "zahl");
+    const kasten = abschnitt("katalog", T("kat.titel"), zaehler);
+
+    const zeile = el("div", "reihe");
+    const eingabe = el("input", "feld");
     eingabe.type = "search";
     eingabe.id = "suche";
     eingabe.autocomplete = "off";
@@ -149,12 +191,11 @@
       filter.frage = eingabe.value.trim();
       aktualisieren();
     });
-    befehl.append(el("span", "", "> " + T("start.suche")), eingabe, el("kbd", "", "/"));
 
     // Mit „eigennamen“ enthält das Feld Firmennamen; die Kennzeichnung verhindert, dass die
     // türkische Großschreibung aus i ein İ macht.
     const auswahl = (bezeichnung, eintraege, feld, eigennamen) => {
-      const liste = el("select");
+      const liste = el("select", "feld");
       liste.setAttribute("aria-label", bezeichnung);
       if (eigennamen) liste.lang = "en";
       for (const [wert, text] of eintraege) {
@@ -172,7 +213,7 @@
     };
     const mitModellen = anbieter.filter(eintrag => modelle.some(modell => modell.anbieter === eintrag.id));
     const schalter = (text, feld) => {
-      const knopf = el("button", "", T(text));
+      const knopf = el("button", "knopf klein leise", T(text));
       knopf.type = "button";
       knopf.setAttribute("aria-pressed", String(filter[feld]));
       knopf.addEventListener("click", () => {
@@ -183,19 +224,18 @@
       });
       return knopf;
     };
-    const knoepfe = el("span", "umschalter");
-    knoepfe.append(schalter("kat.aktuell", "aktuell"), schalter("kat.offen", "offen"));
     zeile.append(
-      befehl,
+      eingabe,
       auswahl(T("kat.anbieter"), [["", T("kat.alleAnbieter")], ...mitModellen.map(eintrag => [eintrag.id, eintrag.name])], "anbieter", true),
       auswahl(T("kat.art"), [["", T("kat.alleArten")], ...["text", "image", "audio", "video"].map(wert => [wert, T("kat.art") + ": " + T(artTexte[wert])])], "art"),
-      knoepfe
+      schalter("kat.aktuell", "aktuell"),
+      schalter("kat.offen", "offen")
     );
 
     const tabelle = el("table", "tabelle");
     const kopfzeile = el("tr");
     kopfKnoepfe = [];
-    const spalten = [["", "kat.vergleichen", false], ["anbieter", "kat.anbieter", false], ["name", "mod.modell", false], ["datum", "mod.datum", false], ["kontext", "mod.kontext", true], ["ausgabe", "mod.maxAusgabe", true], ["preisEin", "mod.preisEin", true], ["preisAus", "mod.preisAus", true], ["", "mod.merkmale", false]];
+    const spalten = [["", "kat.vergleichen", false], ["anbieter", "kat.anbieter", false], ["name", "mod.modell", false], ["datum", "mod.datum", false], ["kontext", "mod.kontext", true], ["ausgabe", "mod.maxAusgabe", true], ["preisEin", "mod.preisEin", true], ["preisAus", "mod.preisAus", true]];
     for (const [feld, text, rechts] of spalten) {
       const zelle = el("th", rechts ? "rechts" : "");
       zelle.scope = "col";
@@ -222,7 +262,7 @@
     tabelle.append(kopf, rumpf);
     const huelle = el("div", "kataloghuelle");
     huelle.append(tabelle);
-    kasten.append(zeile, huelle, el("p", "tafel-notiz", T("profil.modellHinweis") + " " + datumText(stand.abgerufenAm) + ". " + T("profil.modellGrenze")));
+    kasten.append(zeile, huelle, el("p", "notiz", T("profil.modellHinweis") + " " + datumText(stand.abgerufenAm) + ". " + T("profil.modellGrenze")));
     return kasten;
   }
 
@@ -252,7 +292,7 @@
     const gewaehlt = vergleich.map(k => nachSchluessel.get(k));
     vergleichZaehler.textContent = gewaehlt.length + " / " + hoechstens;
     if (!gewaehlt.length) {
-      vergleichKasten.replaceChildren(el("p", "tafel-notiz", T("vgl.leer")));
+      vergleichKasten.replaceChildren(el("p", "notiz", T("vgl.leer")));
       return;
     }
     const tabelle = el("table", "tabelle vergleich");
@@ -317,7 +357,7 @@
     tabelle.append(kopf, rumpfVergleich);
     const huelle = el("div", "tabellenhuelle");
     huelle.append(tabelle);
-    vergleichKasten.replaceChildren(huelle, el("p", "tafel-notiz", T("vgl.bestwert")));
+    vergleichKasten.replaceChildren(huelle, el("p", "notiz", T("vgl.bestwert")));
   }
 
   // Teilung einer Achse in Zehnerschritten: gleiche Abstände bedeuten gleiche Vielfache.
@@ -326,13 +366,36 @@
     return { von, bis: bis === von ? von + 1 : bis };
   }
 
+  // Hinweisfähnchen eines Schaubilds: zeigt Name, Anbieter und Werte der Marke unter dem Zeiger.
+  function tippZeigen(marke, x, y, titel, text) {
+    const tipp = marke.closest(".schaubild-huelle").querySelector(".schaubild-tipp");
+    tipp.replaceChildren(eigenname("b", titel), el("span", "", text));
+    tipp.style.left = x + "px";
+    tipp.style.top = y + "px";
+    tipp.hidden = false;
+  }
+
+  // Marke eines Modells: Farbe der Gruppe seines Anbieters; im Vergleich hell und größer.
   function punktMarke(modell, x, y, angabe) {
     const gewaehlt = vergleich.includes(schluessel(modell));
     const eintrag = nachKennung.get(modell.anbieter);
-    const halb = gewaehlt ? 5.5 : 3;
-    const marke = svgKnoten("rect", { x: x - halb, y: y - halb, width: halb * 2, height: halb * 2, fill: gewaehlt ? window.Rahmen.farbe("bernstein") : farben[eintrag.gruppe], class: "punkt" + (gewaehlt ? " gewaehlt" : "") });
-    marke.append(svgKnoten("title", {}, modell.name + " · " + eintrag.name + " · " + angabe));
+    const halb = gewaehlt ? 6.5 : 4;
+    const marke = svgKnoten("rect", { x: x - halb, y: y - halb, width: halb * 2, height: halb * 2, rx: 2, fill: gewaehlt ? window.Rahmen.farbe("tinte") : farben[eintrag.gruppe], class: "punkt" + (gewaehlt ? " gewaehlt" : ""), tabindex: "0", role: "button", "aria-pressed": String(gewaehlt), "aria-label": modell.name + " · " + eintrag.name + " · " + angabe });
+    const zeigen = () => tippZeigen(marke, x, y - halb, modell.name, eintrag.name + " · " + angabe);
+    const verbergen = () => {
+      marke.closest(".schaubild-huelle").querySelector(".schaubild-tipp").hidden = true;
+    };
+    marke.addEventListener("pointerenter", zeigen);
+    marke.addEventListener("focus", zeigen);
+    marke.addEventListener("pointerleave", verbergen);
+    marke.addEventListener("blur", verbergen);
     marke.addEventListener("click", () => vergleichUmschalten(schluessel(modell)));
+    marke.addEventListener("keydown", ereignis => {
+      if (ereignis.key === "Enter" || ereignis.key === " ") {
+        ereignis.preventDefault();
+        vergleichUmschalten(schluessel(modell));
+      }
+    });
     return marke;
   }
 
@@ -340,7 +403,7 @@
     diagramm.replaceChildren();
     const breite = diagramm.getBoundingClientRect().width;
     if (breite < 80) return;
-    const hoehe = 330, links = 78, rechts = breite - 18, oben = 66, unten = hoehe - 44;
+    const hoehe = 420, links = 86, rechts = breite - 18, oben = 70, unten = hoehe - 52;
     const punkte = liste.filter(modell => preis(modell, "aus") > 0 && modell.kontext > 0);
     if (!punkte.length) return;
     const xTeil = zehner(Math.min(...punkte.map(m => preis(m, "aus"))), Math.max(...punkte.map(m => preis(m, "aus"))));
@@ -349,11 +412,11 @@
     const yLage = wert => Math.round(unten - (Math.log10(wert) - yTeil.von) / (yTeil.bis - yTeil.von) * (unten - oben)) + 0.5;
     for (let stufe = xTeil.von; stufe <= xTeil.bis; stufe++) {
       const x = xLage(10 ** stufe);
-      diagramm.append(svgKnoten("line", { x1: x, y1: oben, x2: x, y2: unten, class: "gitter" }), svgKnoten("text", { x, y: unten + 16, "text-anchor": "middle", class: "matt" }, zahlText(10 ** stufe, 3)));
+      diagramm.append(svgKnoten("line", { x1: x, y1: oben, x2: x, y2: unten, class: "gitter" }), svgKnoten("text", { x, y: unten + 20, "text-anchor": "middle", class: "matt" }, zahlText(10 ** stufe, 3)));
     }
     for (let stufe = yTeil.von; stufe <= yTeil.bis; stufe++) {
       const y = yLage(10 ** stufe);
-      diagramm.append(svgKnoten("line", { x1: links, y1: y, x2: rechts, y2: y, class: "gitter" }), svgKnoten("text", { x: links - 8, y: y + 3.5, "text-anchor": "end", class: "matt" }, zahlText(10 ** stufe)));
+      diagramm.append(svgKnoten("line", { x1: links, y1: y, x2: rechts, y2: y, class: "gitter" }), svgKnoten("text", { x: links - 10, y: y + 4, "text-anchor": "end", class: "matt" }, zahlText(10 ** stufe)));
     }
     diagramm.append(svgKnoten("text", { x: (links + rechts) / 2, y: hoehe - 8, "text-anchor": "middle" }, T("dia.x")));
     // Gewählte Modelle zuletzt zeichnen, damit sie oben liegen. Ihre Namen stehen gestaffelt
@@ -363,10 +426,10 @@
       const x = xLage(preis(modell, "aus")), y = yLage(modell.kontext);
       if (vergleich.includes(schluessel(modell))) {
         const nachLinks = x > rechts - 150;
-        const hoch = y - 12 - stufe * 13;
+        const hoch = y - 14 - stufe * 16;
         stufe++;
         diagramm.append(
-          svgKnoten("line", { x1: x, y1: y, x2: x, y2: hoch + 3, stroke: window.Rahmen.farbe("bernstein") }),
+          svgKnoten("line", { x1: x, y1: y, x2: x, y2: hoch + 3, stroke: window.Rahmen.farbe("tinte-3") }),
           svgKnoten("text", { x: nachLinks ? x - 5 : x + 5, y: hoch, "text-anchor": nachLinks ? "end" : "start", class: "betont", lang: "en" }, modell.name)
         );
       }
@@ -384,7 +447,7 @@
     const zeit = modell => new Date(modell.datum + "T00:00:00").getTime();
     const sichtbar = liste.filter(modell => modell.datum && zeit(modell) >= beginn && zeit(modell) <= ende);
     const reihen = anbieter.filter(eintrag => sichtbar.some(modell => modell.anbieter === eintrag.id));
-    const links = 104, rechts = breite - 18, oben = 22, zeile = 18;
+    const links = 150, rechts = breite - 18, oben = 28, zeile = 26;
     const hoehe = oben + reihen.length * zeile + 10;
     zeitachse.setAttribute("height", String(Math.max(hoehe, 60)));
     const xLage = wert => Math.round(links + (wert - beginn) / (ende - beginn) * (rechts - links)) + 0.5;
@@ -394,12 +457,12 @@
     lauf.setMonth(lauf.getMonth() + 1);
     while (lauf.getTime() <= ende) {
       const x = xLage(lauf.getTime());
-      zeitachse.append(svgKnoten("line", { x1: x, y1: oben - 4, x2: x, y2: hoehe - 6, class: "gitter" }), svgKnoten("text", { x: x + 3, y: 12, class: "matt" }, monat.format(lauf)));
+      zeitachse.append(svgKnoten("line", { x1: x, y1: oben - 4, x2: x, y2: hoehe - 6, class: "gitter" }), svgKnoten("text", { x: x + 4, y: 14, class: "matt" }, monat.format(lauf)));
       lauf.setMonth(lauf.getMonth() + 1);
     }
     reihen.forEach((eintrag, nummer) => {
       const y = oben + nummer * zeile + zeile / 2;
-      zeitachse.append(svgKnoten("line", { x1: links, y1: Math.round(y) + 0.5, x2: rechts, y2: Math.round(y) + 0.5, class: "gitter" }), svgKnoten("text", { x: links - 8, y: y + 3.5, "text-anchor": "end", lang: "en" }, eintrag.kurz));
+      zeitachse.append(svgKnoten("line", { x1: links, y1: Math.round(y) + 0.5, x2: rechts, y2: Math.round(y) + 0.5, class: "gitter" }), svgKnoten("text", { x: links - 10, y: y + 4, "text-anchor": "end", lang: "en" }, eintrag.kurz));
       for (const modell of sichtbar.filter(m => m.anbieter === eintrag.id)) zeitachse.append(punktMarke(modell, xLage(zeit(modell)), y, datumText(modell.datum)));
     });
   }
@@ -411,22 +474,46 @@
     zeitachseZeichnen(liste);
   }
 
+  // Hülle eines Schaubilds mit dem Platz für das Hinweisfähnchen.
+  function schaubildHuelle(bild) {
+    const huelle = el("div", "schaubild-huelle");
+    const tipp = el("div", "schaubild-tipp");
+    tipp.hidden = true;
+    huelle.append(bild, tipp);
+    return huelle;
+  }
+
+  // Zeichenerklärung: die fünf Gruppen der Anbieter und die Marke der verglichenen Modelle.
+  function legende() {
+    const reihe = el("div", "reihe legende");
+    for (const gruppe of gruppen) {
+      const schild = el("span", "schild leise");
+      schild.style.setProperty("--f", farben[gruppe.id]);
+      schild.append(el("i"), document.createTextNode(L(gruppe.name)));
+      reihe.append(schild);
+    }
+    const gewaehlt = el("span", "schild leise");
+    gewaehlt.style.setProperty("--f", "var(--tinte)");
+    gewaehlt.append(el("i"), document.createTextNode(T("dia.gewaehlt")));
+    reihe.append(gewaehlt);
+    return reihe;
+  }
+
   function bauen() {
-    const vergleichTafel = tafel(T("vgl.titel"));
-    vergleichZaehler = el("small");
-    vergleichTafel.firstChild.append(vergleichZaehler);
-    vergleichKasten = el("div", "tafel-rumpf");
-    vergleichTafel.append(vergleichKasten);
+    vergleichZaehler = el("small", "zahl");
+    const vergleichTeil = abschnitt("vergleich", T("vgl.titel"), vergleichZaehler);
+    vergleichKasten = el("div");
+    vergleichTeil.append(vergleichKasten);
 
-    const diagrammTafel = tafel(T("dia.titel"), T("dia.y"));
-    diagramm = svgKnoten("svg", { class: "schaubild", height: "330", role: "img", "aria-label": T("dia.titel") });
-    diagrammTafel.append(diagramm, el("p", "tafel-notiz", T("dia.hinweis") + " " + T("dia.ohne")));
+    const diagrammTeil = abschnitt("diagramm", T("dia.titel"), el("small", "", T("dia.y")));
+    diagramm = svgKnoten("svg", { class: "schaubild", height: "420", role: "group", "aria-label": T("dia.titel") });
+    diagrammTeil.append(legende(), schaubildHuelle(diagramm), el("p", "notiz", T("dia.hinweis") + " " + T("dia.ohne")));
 
-    const zeitTafel = tafel(T("zeit.titel"));
-    zeitachse = svgKnoten("svg", { class: "schaubild", height: "60", role: "img", "aria-label": T("zeit.titel") });
-    zeitTafel.append(zeitachse, el("p", "tafel-notiz", T("zeit.hinweis")));
+    const zeitTeil = abschnitt("zeitachse", T("zeit.titel"));
+    zeitachse = svgKnoten("svg", { class: "schaubild", height: "60", role: "group", "aria-label": T("zeit.titel") });
+    zeitTeil.append(legende(), schaubildHuelle(zeitachse), el("p", "notiz", T("zeit.hinweis")));
 
-    ziel.replaceChildren(katalogBauen(), vergleichTafel, diagrammTafel, zeitTafel);
+    ziel.replaceChildren(kennzahlenBauen(), katalogBauen(), vergleichTeil, diagrammTeil, zeitTeil);
     vergleichZeigen();
     aktualisieren();
     new ResizeObserver(() => {
@@ -434,6 +521,13 @@
       diagrammZeichnen(liste);
       zeitachseZeichnen(liste);
     }).observe(diagramm);
+  }
+
+  // Sprungziele der Seitenleiste: Die Adresse trägt sonst den Vergleich.
+  function zumAnker(kennung) {
+    const platz = anker.includes(kennung) ? document.getElementById(kennung) : null;
+    if (platz) platz.scrollIntoView({ block: "start" });
+    return Boolean(platz);
   }
 
   document.addEventListener("sprachwechsel", bauen);
@@ -444,5 +538,10 @@
       feld.focus();
     }
   });
+  window.addEventListener("hashchange", () => {
+    if (zumAnker(decodeURIComponent(window.location.hash.slice(1)))) adresseSetzen();
+  });
+  const sprungziel = decodeURIComponent(window.location.hash.slice(1));
   bauen();
+  if (zumAnker(sprungziel)) adresseSetzen();
 })();

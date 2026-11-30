@@ -1,12 +1,18 @@
 // Die acht Bereiche der Website mit ihren Bausteinen, in Deutsch, Englisch und Türkisch.
-// Aus dieser einen Liste entstehen die Navigation, die Seitentitel und die Übersichten.
-// stand: "geplant" oder "fertig". Die Bausteine der Technikseite tragen zusätzlich eine id für ihr Schaubild.
+// Aus dieser einen Liste entstehen die Navigation, die Seitentitel und die Reiter.
+// gruppe: Abschnitt der Seitenleiste (Reihenfolge in KI_LEISTENGRUPPEN). umfang: Zahl in der Leiste, wo sie nicht die
+// Zahl der Bausteine ist (Firmen, Anbieter, Modelle); werkzeuge/pruefen.js gleicht sie mit den Daten ab.
+// stand: "geplant" oder "fertig". Bausteine mit id haben ein eigenes Schaubild und in der gebauten Fassung eine eigene Datei;
+// Bausteine mit anker sind Sprungziele auf der Seite des Bereichs. Beide erscheinen als Unterpunkte der Seitenleiste.
+window.KI_LEISTENGRUPPEN = ["ueberblick", "nachschlagen", "verstehen"];
+
 window.KI_BEREICHE = [
   {
     id: "start",
     datei: "index.html",
-    nr: "01",
-    name: { de: "Start", en: "Start", tr: "Başlangıç" },
+    gruppe: "ueberblick",
+    umfang: 80,
+    name: { de: "Abhängigkeiten", en: "Dependencies", tr: "Bağımlılıklar" },
     titel: { de: "Wer hängt in der KI-Branche", en: "Who depends on whom", tr: "Yapay zekâda kim" },
     akzent: { de: "von wem ab?", en: "in AI?", tr: "kime bağımlı?" },
     text: {
@@ -16,28 +22,32 @@ window.KI_BEREICHE = [
     },
     bausteine: [
       {
-        name: { de: "Schichtenplan", en: "Layer plan", tr: "Katman planı" },
-        text: { de: "Firmen in acht Schichten von Kapital bis Labor, Verbindungen mit Belegen", en: "Companies in eight layers from capital to lab, connections with evidence", tr: "Sermayeden laboratuvara sekiz katmanda şirketler, kanıtlı bağlantılar" },
+        name: { de: "Mosaik", en: "Mosaic", tr: "Mozaik" },
+        text: { de: "Firmen als Steine in acht Schichten von Kapital bis Labor, Verbindungen mit Belegen", en: "Companies as stones in eight layers from capital to lab, connections with evidence", tr: "Sermayeden laboratuvara sekiz katmanda taş olarak şirketler, kanıtlı bağlantılar" },
         stand: "fertig"
       },
       {
-        name: { de: "Einstieg", en: "Introduction", tr: "Giriş" },
-        text: { de: "Vier Schritte durch den Plan", en: "Four steps through the plan", tr: "Planda dört adım" },
+        anker: "einstieg",
+        name: { de: "Einstieg in vier Schritten", en: "Introduction in four steps", tr: "Dört adımda giriş" },
+        text: { de: "Vier Schritte durch das Mosaik", en: "Four steps through the mosaic", tr: "Mozaikte dört adım" },
         stand: "fertig"
       },
       {
-        name: { de: "Lage", en: "Status", tr: "Durum" },
-        text: { de: "Kennzahlen nach Schicht und Art der Verbindung", en: "Key figures by layer and type of connection", tr: "Katmana ve bağlantı türüne göre temel sayılar" },
+        anker: "meldungen",
+        name: { de: "Meldungen", en: "News", tr: "Haberler" },
+        text: { de: "Die drei jüngsten Meldungen", en: "The three latest news items", tr: "Son üç haber" },
         stand: "fertig"
       },
       {
-        name: { de: "Meldungsband", en: "News ticker", tr: "Haber bandı" },
-        text: { de: "Die letzten Meldungen als laufende Zeile", en: "The latest news as a running line", tr: "Son haberler kayan satır olarak" },
+        anker: "firmen",
+        name: { de: "Alle Firmen", en: "All companies", tr: "Tüm şirketler" },
+        text: { de: "Jede Firma mit ihrer eigenen Seite, nach Schicht", en: "Every company with its own page, by layer", tr: "Her şirket kendi sayfasıyla, katmana göre" },
         stand: "fertig"
       },
       {
-        name: { de: "Suche", en: "Search", tr: "Arama" },
-        text: { de: "Firma im Plan finden", en: "Find a company in the plan", tr: "Planda şirket bul" },
+        anker: "daten",
+        name: { de: "Offene Daten", en: "Open data", tr: "Açık veri" },
+        text: { de: "Der ganze Graph zum Herunterladen, Herkunft und Lizenz", en: "The whole graph for download, origin and licence", tr: "Tüm grafik indirilebilir, köken ve lisans" },
         stand: "fertig"
       }
     ]
@@ -45,7 +55,8 @@ window.KI_BEREICHE = [
   {
     id: "anbieter",
     datei: "anbieter.html",
-    nr: "02",
+    gruppe: "nachschlagen",
+    umfang: 40,
     name: { de: "Anbieter", en: "Providers", tr: "Sağlayıcılar" },
     titel: { de: "Anbieter", en: "Providers", tr: "Sağlayıcılar" },
     akzent: { de: "und ihre Verbindungen", en: "and their connections", tr: "ve bağlantıları" },
@@ -80,7 +91,8 @@ window.KI_BEREICHE = [
   {
     id: "modelle",
     datei: "modelle.html",
-    nr: "03",
+    gruppe: "nachschlagen",
+    umfang: 305,
     name: { de: "Modelle", en: "Models", tr: "Modeller" },
     titel: { de: "Modelle", en: "Models", tr: "Modeller" },
     akzent: { de: "im Vergleich", en: "compared", tr: "karşılaştırmalı" },
@@ -91,21 +103,25 @@ window.KI_BEREICHE = [
     },
     bausteine: [
       {
+        anker: "katalog",
         name: { de: "Katalog", en: "Catalogue", tr: "Katalog" },
         text: { de: "Alle Modelle mit Filter nach Anbieter, Art und Status", en: "All models, filtered by provider, type and status", tr: "Tüm modeller; sağlayıcı, tür ve duruma göre filtre" },
         stand: "fertig"
       },
       {
+        anker: "vergleich",
         name: { de: "Direktvergleich", en: "Side-by-side comparison", tr: "Yan yana karşılaştırma" },
         text: { de: "Mehrere Modelle nebeneinander", en: "Several models side by side", tr: "Birkaç model yan yana" },
         stand: "fertig"
       },
       {
+        anker: "diagramm",
         name: { de: "Preis und Leistung", en: "Price and performance", tr: "Fiyat ve performans" },
         text: { de: "Diagramm aus Preis und Kontextfenster", en: "Chart of price and context window", tr: "Fiyat ve bağlam penceresi grafiği" },
         stand: "fertig"
       },
       {
+        anker: "zeitachse",
         name: { de: "Zeitachse", en: "Timeline", tr: "Zaman çizelgesi" },
         text: { de: "Veröffentlichungen in zeitlicher Folge", en: "Releases in chronological order", tr: "Yayınlar zaman sırasıyla" },
         stand: "fertig"
@@ -115,7 +131,7 @@ window.KI_BEREICHE = [
   {
     id: "technik",
     datei: "technik.html",
-    nr: "04",
+    gruppe: "verstehen",
     name: { de: "Technik", en: "Technology", tr: "Teknoloji" },
     titel: { de: "Technik", en: "Technology", tr: "Teknoloji" },
     akzent: { de: "zum Anfassen", en: "hands-on", tr: "uygulamalı" },
@@ -178,7 +194,7 @@ window.KI_BEREICHE = [
   {
     id: "wissen",
     datei: "wissen.html",
-    nr: "05",
+    gruppe: "verstehen",
     name: { de: "Wissen", en: "Knowledge", tr: "Bilgi" },
     titel: { de: "Wissen", en: "Knowledge", tr: "Bilgi" },
     akzent: { de: "für die Praxis", en: "for practice", tr: "pratik için" },
@@ -223,7 +239,7 @@ window.KI_BEREICHE = [
   {
     id: "finanzen",
     datei: "finanzen.html",
-    nr: "06",
+    gruppe: "nachschlagen",
     name: { de: "Finanzen", en: "Finance", tr: "Finans" },
     titel: { de: "Finanzen", en: "Finance", tr: "Finans" },
     akzent: { de: "mit Quelle und Datum", en: "with source and date", tr: "kaynak ve tarihle" },
@@ -262,7 +278,7 @@ window.KI_BEREICHE = [
   {
     id: "neuigkeiten",
     datei: "neuigkeiten.html",
-    nr: "07",
+    gruppe: "ueberblick",
     name: { de: "Neuigkeiten", en: "News", tr: "Haberler" },
     titel: { de: "Neuigkeiten", en: "News", tr: "Haberler" },
     akzent: { de: "mit Quelle", en: "with sources", tr: "kaynağıyla" },
@@ -295,7 +311,7 @@ window.KI_BEREICHE = [
   {
     id: "methodik",
     datei: "methodik.html",
-    nr: "08",
+    gruppe: "verstehen",
     name: { de: "Methodik", en: "Method", tr: "Yöntem" },
     titel: { de: "Methodik", en: "Method", tr: "Yöntem" },
     akzent: { de: "und Datenherkunft", en: "and data sources", tr: "ve veri kaynakları" },
@@ -335,11 +351,12 @@ window.KI_BEREICHE = [
 
 // Seiten außerhalb der acht Bereiche. Sie stehen nicht in der Seitenleiste und haben keine
 // Bausteine; Titel, Akzent und Vorspann sind aufgebaut wie bei einem Bereich.
+// eltern: Bereich, zu dem die Seite gehört; die Leiste kennzeichnet ihn, der Pfad nennt ihn.
 window.KI_NEBENSEITEN = [
   {
     id: "firma",
     datei: "firma.html",
-    nr: "",
+    eltern: "start",
     name: { de: "Firma", en: "Company", tr: "Şirket" },
     titel: { de: "Firmen", en: "Companies", tr: "Şirketler" },
     akzent: { de: "und ihre Abhängigkeiten", en: "and their dependencies", tr: "ve bağımlılıkları" },
@@ -353,7 +370,6 @@ window.KI_NEBENSEITEN = [
   {
     id: "datenschutz",
     datei: "datenschutz.html",
-    nr: "",
     name: { de: "Datenschutz", en: "Privacy", tr: "Gizlilik" },
     titel: { de: "Datenschutz", en: "Privacy", tr: "Gizlilik" },
     akzent: { de: "dieser Website", en: "on this website", tr: "bu sitede" },

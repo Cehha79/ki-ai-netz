@@ -101,7 +101,7 @@ for (const [datei, seiten] of versionen) {
   const werte = new Set(seiten.values());
   if (werte.size > 1) melden("Versionsnummer von " + datei + " ist nicht auf allen Seiten gleich: " + [...werte].join(", "));
   // Die Dateien des Rahmens gehören auf jede Seite, alle anderen nur dorthin, wo sie gebraucht werden.
-  const rahmenDateien = ["css/leitstand.css", "js/texte.js", "js/bereiche.js", "js/klang.js", "js/rahmen.js"];
+  const rahmenDateien = ["css/mosaik.css", "js/texte.js", "js/bereiche.js", "js/klang.js", "js/rahmen.js"];
   if (rahmenDateien.includes(datei) && seiten.size !== alleSeiten.length) melden(datei + " ist nicht auf allen Seiten eingebunden");
 }
 
@@ -486,6 +486,15 @@ else if (netz) {
   const juengste = quellen.reduce((a, b) => alter(a) > alter(b) ? a : b);
   if (gibtEs("docs/en/index.html") && alter(juengste) > alter("docs/en/index.html")) melden("docs/ ist älter als " + juengste + ": node werkzeuge/bauen.mjs laufen lassen");
 }
+
+// 14. Seitenleiste: jeder Bereich gehört zu einer Gruppe, und sein Umfang stimmt mit den Daten überein.
+const leistengruppen = laden("js/bereiche.js", "KI_LEISTENGRUPPEN") || [];
+const umfangLautDaten = { start: netz ? netz.firmen.length : 0, anbieter: anbieter.length, modelle: modelle.length };
+for (const bereich of bereiche) {
+  if (!leistengruppen.includes(bereich.gruppe)) melden("bereiche." + bereich.id + ": Gruppe der Seitenleiste fehlt oder ist unbekannt");
+  if (bereich.id in umfangLautDaten && bereich.umfang !== umfangLautDaten[bereich.id]) melden("bereiche." + bereich.id + ": umfang " + bereich.umfang + " weicht von den Daten ab (" + umfangLautDaten[bereich.id] + ")");
+}
+for (const gruppe of leistengruppen) if (!texte["nav." + gruppe]) melden("Text fehlt: nav." + gruppe);
 
 const bausteine = bereiche.reduce((summe, bereich) => summe + bereich.bausteine.length, 0);
 console.log("Geprüft: " + bereiche.length + " Bereiche, " + nebenseiten.length + " Nebenseite, " + bausteine + " Bausteine, " + Object.keys(texte).length + " Texte der Oberfläche, " + anbieter.length + " Anbieter, " + beziehungen.length + " Beziehungen, " + modelle.length + " Modelle, " + abos.length + " Abos, " + glossar.length + " Begriffe, " + finanzQuellen + " Finanzquellen, drei Sprachen.");

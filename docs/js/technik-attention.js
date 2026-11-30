@@ -133,7 +133,7 @@ window.KI_SCHAUBILDER.attention = (() => {
       liste.forEach((eintrag, nummer) => {
         const bahn = el("i");
         const fuellung = el("u");
-        fuellung.style.setProperty("--f", window.Rahmen.farbe("bernstein"));
+        fuellung.style.setProperty("--f", window.Rahmen.farbe("f"));
         fuellung.style.setProperty("--w", (werte[nummer] / groesstes * 100) + "%");
         bahn.append(fuellung);
         zeilen.push(el("span", "", eintrag.wort), bahn, el("em", "", zahlText(werte[nummer] * 100) + " %"));
