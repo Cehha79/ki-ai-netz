@@ -97,7 +97,8 @@ await cdp("Page.enable");
 await cdp("Runtime.enable");
 await cdp("Log.enable");
 // Geprüft wird im dunklen Thema; mit --hell im hellen.
-await cdp("Emulation.setEmulatedMedia", { features: [{ name: "prefers-color-scheme", value: process.argv.includes("--hell") ? "light" : "dark" }] });
+// Ohne Bewegung: Fotos zeigen den Endstand, nicht hochzählende Zahlen oder einsetzende Steine.
+await cdp("Emulation.setEmulatedMedia", { features: [{ name: "prefers-color-scheme", value: process.argv.includes("--hell") ? "light" : "dark" }, { name: "prefers-reduced-motion", value: "reduce" }] });
 
 async function aufnehmen(name, datei, zusatz, breite, hoehe, handy) {
   meldungen = [];
