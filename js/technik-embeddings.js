@@ -8,7 +8,7 @@ window.KI_SCHAUBILDER.embeddings = (() => {
   const { T, L, el } = window.Rahmen;
   const { zahlText } = window.Hilfen;
   const Klang = window.Klang;
-  const farben = { tiere: "#86f58f", essen: "#ffb000", technik: "#7fb4d6", orte: "#d8dbc9", beides: "#ff5a3c" };
+  const farben = { tiere: window.Rahmen.farbe("gruen"), essen: window.Rahmen.farbe("bernstein"), technik: window.Rahmen.farbe("blau"), orte: window.Rahmen.farbe("text"), beides: window.Rahmen.farbe("rot") };
   // Von Hand gesetzt: x und y zwischen 0 und 1.
   const woerter = [
     { id: "hund", gruppe: "tiere", x: 0.18, y: 0.25, name: { de: "Hund", en: "dog", tr: "köpek" } },
@@ -54,7 +54,7 @@ window.KI_SCHAUBILDER.embeddings = (() => {
       for (let i = 1; i < 10; i++) {
         karte.append(svgKnoten("line", { x1: i * 60 + 0.5, y1: 0, x2: i * 60 + 0.5, y2: 400, class: "gitter" }), svgKnoten("line", { x1: 0, y1: i * 40 + 0.5, x2: 600, y2: i * 40 + 0.5, class: "gitter" }));
       }
-      for (const wort of nah) karte.append(svgKnoten("line", { x1: mitte.x * 600, y1: mitte.y * 400, x2: wort.x * 600, y2: wort.y * 400, stroke: "#ffb000", "stroke-width": 1.5 }));
+      for (const wort of nah) karte.append(svgKnoten("line", { x1: mitte.x * 600, y1: mitte.y * 400, x2: wort.x * 600, y2: wort.y * 400, stroke: window.Rahmen.farbe("bernstein"), "stroke-width": 1.5 }));
       for (const wort of woerter) {
         const gruppe = svgKnoten("g", { class: "wort" + (wort === mitte ? " gewaehlt" : ""), tabindex: "0", role: "button", "aria-pressed": String(wort === mitte) });
         const halb = wort === mitte ? 7 : 4.5;

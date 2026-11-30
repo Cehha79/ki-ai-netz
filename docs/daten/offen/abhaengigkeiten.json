@@ -1,0 +1,4071 @@
+{
+ "name": "KI/AI-Netz: dependencies in the AI industry",
+ "licence": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+ "attribution": [
+  "KI/AI-Netz, MikaTec",
+  "AI Compute Deal Ledger, Regards of Wallstreet, https://www.regardsofwallstreet.com/data/ai-deals (CC BY 4.0)",
+  "Epoch AI, Data on AI data centers, https://epoch.ai/data/data-centers (CC BY 4.0)"
+ ],
+ "note": "Records with origin 'ledger' or 'epoch' are shown as stated by their source and were not verified one by one. Chip makers on 'epoch' records are derived from the chip type. Not investment advice.",
+ "generated": "2026-11-30",
+ "sources_as_of": {
+  "ledger": "2026-11-27",
+  "epoch": "2026-11-30",
+  "own": "2026-11-30"
+ },
+ "layers": [
+  "Capital",
+  "Equipment",
+  "Manufacturing",
+  "Chips and servers",
+  "Power",
+  "Data centres",
+  "Cloud groups",
+  "Labs and platforms"
+ ],
+ "companies": [
+  {
+   "id": "aker-asa",
+   "name": "Aker ASA",
+   "layer": "Capital"
+  },
+  {
+   "id": "blue-owl-capital",
+   "name": "Blue Owl Capital",
+   "layer": "Capital"
+  },
+  {
+   "id": "jane-street",
+   "name": "Jane Street",
+   "layer": "Capital"
+  },
+  {
+   "id": "blackstone",
+   "name": "Blackstone",
+   "layer": "Capital"
+  },
+  {
+   "id": "mgx",
+   "name": "MGX",
+   "layer": "Capital"
+  },
+  {
+   "id": "softbank",
+   "name": "SoftBank",
+   "layer": "Capital"
+  },
+  {
+   "id": "asml",
+   "name": "ASML",
+   "layer": "Equipment"
+  },
+  {
+   "id": "micron",
+   "name": "Micron",
+   "layer": "Manufacturing"
+  },
+  {
+   "id": "fabrinet",
+   "name": "Fabrinet",
+   "layer": "Manufacturing"
+  },
+  {
+   "id": "hon-hai",
+   "name": "Hon Hai (Foxconn)",
+   "layer": "Manufacturing"
+  },
+  {
+   "id": "sk-hynix",
+   "name": "SK hynix",
+   "layer": "Manufacturing"
+  },
+  {
+   "id": "wistron",
+   "name": "Wistron",
+   "layer": "Manufacturing"
+  },
+  {
+   "id": "tsmc",
+   "name": "TSMC",
+   "layer": "Manufacturing"
+  },
+  {
+   "id": "samsung",
+   "name": "Samsung Electronics",
+   "layer": "Manufacturing"
+  },
+  {
+   "id": "huawei",
+   "name": "Huawei",
+   "layer": "Chips and servers"
+  },
+  {
+   "id": "broadcom",
+   "name": "Broadcom",
+   "layer": "Chips and servers"
+  },
+  {
+   "id": "dell",
+   "name": "Dell",
+   "layer": "Chips and servers"
+  },
+  {
+   "id": "amd",
+   "name": "AMD",
+   "layer": "Chips and servers"
+  },
+  {
+   "id": "nvidia",
+   "name": "NVIDIA",
+   "layer": "Chips and servers"
+  },
+  {
+   "id": "intel",
+   "name": "Intel",
+   "layer": "Chips and servers"
+  },
+  {
+   "id": "cisco",
+   "name": "Cisco",
+   "layer": "Chips and servers"
+  },
+  {
+   "id": "qualcomm",
+   "name": "Qualcomm",
+   "layer": "Chips and servers"
+  },
+  {
+   "id": "cerebras",
+   "name": "Cerebras",
+   "layer": "Chips and servers"
+  },
+  {
+   "id": "georgia-power",
+   "name": "Georgia Power",
+   "layer": "Power"
+  },
+  {
+   "id": "we-energies",
+   "name": "WE Energies",
+   "layer": "Power"
+  },
+  {
+   "id": "alliant-energy",
+   "name": "Alliant Energy",
+   "layer": "Power"
+  },
+  {
+   "id": "avangrid",
+   "name": "Avangrid",
+   "layer": "Power"
+  },
+  {
+   "id": "first-solar",
+   "name": "First Solar",
+   "layer": "Power"
+  },
+  {
+   "id": "idaho-power-company",
+   "name": "Idaho Power Company",
+   "layer": "Power"
+  },
+  {
+   "id": "nextera-energy-resources",
+   "name": "NextEra Energy Resources",
+   "layer": "Power"
+  },
+  {
+   "id": "portland-general-electric",
+   "name": "Portland General Electric",
+   "layer": "Power"
+  },
+  {
+   "id": "tennessee-valley-authority",
+   "name": "Tennessee Valley Authority",
+   "layer": "Power"
+  },
+  {
+   "id": "williams",
+   "name": "Williams",
+   "layer": "Power"
+  },
+  {
+   "id": "entergy",
+   "name": "Entergy",
+   "layer": "Power"
+  },
+  {
+   "id": "mlgw",
+   "name": "MLGW",
+   "layer": "Power"
+  },
+  {
+   "id": "american-electric-power",
+   "name": "American Electric Power",
+   "layer": "Power"
+  },
+  {
+   "id": "engie",
+   "name": "Engie",
+   "layer": "Power"
+  },
+  {
+   "id": "serena",
+   "name": "Serena",
+   "layer": "Power"
+  },
+  {
+   "id": "shell-energy-europe",
+   "name": "Shell Energy Europe",
+   "layer": "Power"
+  },
+  {
+   "id": "bloom-energy",
+   "name": "Bloom Energy",
+   "layer": "Power"
+  },
+  {
+   "id": "akamai",
+   "name": "Akamai",
+   "layer": "Data centres"
+  },
+  {
+   "id": "cipher-mining",
+   "name": "Cipher Mining",
+   "layer": "Data centres"
+  },
+  {
+   "id": "lambda",
+   "name": "Lambda",
+   "layer": "Data centres"
+  },
+  {
+   "id": "riot",
+   "name": "Riot Platforms",
+   "layer": "Data centres"
+  },
+  {
+   "id": "terawulf",
+   "name": "TeraWulf",
+   "layer": "Data centres"
+  },
+  {
+   "id": "volta",
+   "name": "Volta Infra",
+   "layer": "Data centres"
+  },
+  {
+   "id": "nscale",
+   "name": "Nscale",
+   "layer": "Data centres"
+  },
+  {
+   "id": "iren",
+   "name": "IREN",
+   "layer": "Data centres"
+  },
+  {
+   "id": "nebius",
+   "name": "Nebius",
+   "layer": "Data centres"
+  },
+  {
+   "id": "spacexai",
+   "name": "SpaceX / xAI",
+   "layer": "Data centres"
+  },
+  {
+   "id": "core-scientific",
+   "name": "Core Scientific",
+   "layer": "Data centres"
+  },
+  {
+   "id": "coreweave",
+   "name": "CoreWeave",
+   "layer": "Data centres"
+  },
+  {
+   "id": "ai-xpv-platform",
+   "name": "AI XPV Platform",
+   "layer": "Data centres"
+  },
+  {
+   "id": "firmus",
+   "name": "Firmus",
+   "layer": "Data centres"
+  },
+  {
+   "id": "core42",
+   "name": "Core42",
+   "layer": "Data centres"
+  },
+  {
+   "id": "g42",
+   "name": "G42",
+   "layer": "Data centres"
+  },
+  {
+   "id": "axe-compute",
+   "name": "Axe Compute",
+   "layer": "Data centres"
+  },
+  {
+   "id": "sb-energy",
+   "name": "SB Energy",
+   "layer": "Data centres"
+  },
+  {
+   "id": "bitdeer",
+   "name": "Bitdeer Technologies",
+   "layer": "Data centres"
+  },
+  {
+   "id": "duos-technologies",
+   "name": "Duos Technologies",
+   "layer": "Data centres"
+  },
+  {
+   "id": "galaxy-digital",
+   "name": "Galaxy Digital",
+   "layer": "Data centres"
+  },
+  {
+   "id": "hive-digital",
+   "name": "HIVE Digital Technologies",
+   "layer": "Data centres"
+  },
+  {
+   "id": "digi-power-x",
+   "name": "Digi Power X",
+   "layer": "Data centres"
+  },
+  {
+   "id": "bytedance",
+   "name": "ByteDance",
+   "layer": "Cloud groups"
+  },
+  {
+   "id": "microsoft",
+   "name": "Microsoft",
+   "layer": "Cloud groups"
+  },
+  {
+   "id": "meta",
+   "name": "Meta",
+   "layer": "Cloud groups"
+  },
+  {
+   "id": "amazon",
+   "name": "Amazon",
+   "layer": "Cloud groups"
+  },
+  {
+   "id": "alibaba",
+   "name": "Alibaba",
+   "layer": "Cloud groups"
+  },
+  {
+   "id": "google",
+   "name": "Google",
+   "layer": "Cloud groups"
+  },
+  {
+   "id": "oracle",
+   "name": "Oracle",
+   "layer": "Cloud groups"
+  },
+  {
+   "id": "ibm",
+   "name": "IBM",
+   "layer": "Cloud groups"
+  },
+  {
+   "id": "tencent",
+   "name": "Tencent",
+   "layer": "Cloud groups"
+  },
+  {
+   "id": "anthropic",
+   "name": "Anthropic",
+   "layer": "Labs and platforms"
+  },
+  {
+   "id": "cursor",
+   "name": "Cursor",
+   "layer": "Labs and platforms"
+  },
+  {
+   "id": "reflection",
+   "name": "Reflection AI",
+   "layer": "Labs and platforms"
+  },
+  {
+   "id": "mistral",
+   "name": "Mistral AI",
+   "layer": "Labs and platforms"
+  },
+  {
+   "id": "openai",
+   "name": "OpenAI",
+   "layer": "Labs and platforms"
+  },
+  {
+   "id": "reve",
+   "name": "Reve",
+   "layer": "Labs and platforms"
+  },
+  {
+   "id": "together-ai",
+   "name": "Together AI",
+   "layer": "Labs and platforms"
+  },
+  {
+   "id": "cohere",
+   "name": "Cohere",
+   "layer": "Labs and platforms"
+  }
+ ],
+ "connections": [
+  {
+   "from": "ai-xpv-platform",
+   "to": "anthropic",
+   "type": "compute",
+   "circular": false,
+   "records": [
+    {
+     "origin": "epoch",
+     "role": "user",
+     "data_centre": "Anthropic Lake Mariner",
+     "country": "United States",
+     "mw": 210,
+     "confidence": "likely",
+     "sources": [
+      "https://investors.terawulf.com/news-events/press-releases/detail/132/terawulf-reports-fourth-quarter-and-full-year-2025-results",
+      "https://www.datacenterdynamics.com/en/news/google-offers-its-tpus-to-ai-cloud-providers-report/",
+      "https://www.anthropic.com/news/anthropic-invests-50-billion-in-american-ai-infrastructure"
+     ]
+    },
+    {
+     "origin": "epoch",
+     "role": "user",
+     "data_centre": "Anthropic Abernathy",
+     "country": "United States",
+     "mw": null,
+     "confidence": "likely",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1083301/000110465925102858/tm2529509d1_8k.htm",
+      "https://investors.terawulf.com/news-events/press-releases/detail/121/terawulf-expands-strategic-partnership-with-fluidstack-through-new-168-mw-ai-compute-joint-venture",
+      "https://www.sec.gov/Archives/edgar/data/1083301/000108330126000031/wulf-20251231.htm"
+     ]
+    },
+    {
+     "origin": "epoch",
+     "role": "user",
+     "data_centre": "Anthropic River Bend",
+     "country": "United States",
+     "mw": null,
+     "confidence": "confident",
+     "sources": [
+      "https://www.prnewswire.com/news-releases/hut-8-signs-15-year-245-mw-ai-data-center-lease-at-river-bend-campus-with-total-contract-value-of-7-0-billion-302644600.html",
+      "https://canada.hut8.com/resources/press-releases/hut-8-announces-ai-infrastructure-partnership-with-anthropic-and-fluidstack",
+      "https://www.sec.gov/Archives/edgar/data/0001964789/000110465926053247/tm2613163d1_8k.htm"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "akamai",
+   "to": "anthropic",
+   "type": "compute",
+   "circular": false,
+   "records": [
+    {
+     "origin": "ledger",
+     "deal_type": "cloud_services",
+     "amount_usd": 11600000000,
+     "mw": null,
+     "date": "2026-09-24",
+     "status": "binding",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/0001086222/000119312526401048/d288154dex991.htm",
+      "https://www.bloomberg.com/news/articles/2026-09-24/anthropic-strikes-12-billion-deal-with-akamai-for-ai-computing",
+      "https://techcrunch.com/2026/09/25/anthropic-to-pay-akamai-11-6-billion-over-seven-years-in-cloud-deal/"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "aker-asa",
+   "to": "nscale",
+   "type": "money",
+   "circular": false,
+   "records": [
+    {
+     "origin": "epoch",
+     "role": "investor",
+     "data_centre": "Microsoft Narvik Norway",
+     "country": "Norway",
+     "mw": null,
+     "confidence": "likely",
+     "sources": [
+      "https://www.nscale.com/press-releases/nscale-microsoft-norway",
+      "https://www.nscale.com/blog/stargate-norway-laying-the-foundation-for-the-future-of-ai",
+      "https://time.com/article/2026/06/03/ai-norway-nscale-data-center/"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "alliant-energy",
+   "to": "meta",
+   "type": "power",
+   "circular": false,
+   "records": [
+    {
+     "origin": "epoch",
+     "role": "power",
+     "data_centre": "QTS Cedar Rapids",
+     "country": "United States",
+     "mw": null,
+     "confidence": "speculative",
+     "sources": [
+      "https://cdn.misoenergy.org/NEW%20LOAD%20ANNOUNCEMENTS%20IN%20MISO%20REGIONS%2012062024684954.pdf",
+      "https://www.thegazette.com/business/fast-start-to-cedar-rapids-data-center-projects/",
+      "https://corridorbusiness.com/scope-of-qts-data-project-in-cedar-rapids-continuing-to-grow/"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "amazon",
+   "to": "anthropic",
+   "type": "money",
+   "circular": true,
+   "records": [
+    {
+     "origin": "ledger",
+     "deal_type": "compute_equity",
+     "amount_usd": 25000000000,
+     "mw": null,
+     "date": "2026-04-20",
+     "status": "binding",
+     "sources": [
+      "https://www.cnbc.com/2026/04/20/amazon-invest-up-to-25-billion-in-anthropic-part-of-ai-infrastructure.html",
+      "https://www.anthropic.com/news/anthropic-amazon-compute",
+      "https://www.aboutamazon.com/news/company-news/amazon-invests-additional-5-billion-anthropic-ai"
+     ]
+    },
+    {
+     "origin": "ledger",
+     "deal_type": "compute_equity",
+     "amount_usd": 4000000000,
+     "mw": null,
+     "date": "2024-11-22",
+     "status": "binding",
+     "sources": [
+      "https://www.cnbc.com/2024/11/22/amazon-to-invest-another-4-billion-in-anthropic-openais-biggest-rival.html",
+      "https://techcrunch.com/2024/11/22/anthropic-raises-an-additional-4b-from-amazon-makes-aws-its-primary-cloud-partner/"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "amazon",
+   "to": "anthropic",
+   "type": "compute",
+   "circular": true,
+   "records": [
+    {
+     "origin": "ledger",
+     "deal_type": "cloud_services",
+     "amount_usd": 110000000000,
+     "mw": null,
+     "date": "2026-04-20",
+     "status": "binding",
+     "sources": [
+      "https://www.anthropic.com/news/anthropic-amazon-compute",
+      "https://www.aboutamazon.com/news/company-news/amazon-invests-additional-5-billion-anthropic-ai",
+      "https://www.cnbc.com/2026/04/20/amazon-invest-up-to-25-billion-in-anthropic-part-of-ai-infrastructure.html",
+      "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm"
+     ]
+    },
+    {
+     "origin": "epoch",
+     "role": "user",
+     "data_centre": "Anthropic-Amazon New Carlisle",
+     "country": "United States",
+     "mw": 1037,
+     "confidence": "confident",
+     "sources": [
+      "https://drive.google.com/file/d/1BKiTFNUk2KDaUaiHG7fz0KlkNSBTHzbb/view?usp=sharing",
+      "https://www.cat.com/en_US/products/new/power-systems/electric-power/diesel-generator-sets/117341.html",
+      "https://www.aboutamazon.com/news/aws/aws-project-rainier-ai-trainium-chips-compute-cluster"
+     ]
+    },
+    {
+     "origin": "epoch",
+     "role": "user",
+     "data_centre": "Amazon Madison Mega Site",
+     "country": "United States",
+     "mw": 284,
+     "confidence": "speculative",
+     "sources": [
+      "https://drive.google.com/file/d/1lhSF8TBA7fNWsN4Onj-nfL7X_-BN573r/view?usp=sharing",
+      "https://www.cat.com/en_US/products/new/power-systems/electric-power/diesel-generator-sets/117341.html",
+      "https://www.nytimes.com/2025/06/24/technology/amazon-ai-data-centers.html"
+     ]
+    },
+    {
+     "origin": "epoch",
+     "role": "user",
+     "data_centre": "Amazon Ridgeland",
+     "country": "United States",
+     "mw": 228,
+     "confidence": "speculative",
+     "sources": [
+      "https://drive.google.com/file/d/1dQ5Pxl7rQAHLvHoTYrpOX32WAolo46d7/view?usp=sharing",
+      "https://drive.google.com/file/d/1myQ6BYqqzcfsWwv41tufHobvA8T3qo_d/view?usp=sharing",
+      "https://www.cat.com/en_US/products/new/power-systems/electric-power/diesel-generator-sets/117341.html"
+     ]
+    },
+    {
+     "origin": "epoch",
+     "role": "user",
+     "data_centre": "AWS Berwick",
+     "country": "United States",
+     "mw": 108,
+     "confidence": "speculative",
+     "sources": [
+      "https://www.nytimes.com/2025/06/24/technology/amazon-ai-data-centers.html",
+      "https://www.sec.gov/Archives/edgar/data/1622536/000162828024036935/tln-20240630.htm",
+      "https://www.puc.pa.gov/pcdocs/1861638.pdf"
+     ]
+    },
+    {
+     "origin": "own",
+     "text": "Computing capacity of up to 5 gigawatts",
+     "date": "2026-05-28",
+     "checked_at_source": true,
+     "sources": [
+      "https://www.anthropic.com/news/series-h"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "amazon",
+   "to": "openai",
+   "type": "money",
+   "circular": false,
+   "records": [
+    {
+     "origin": "own",
+     "text": "Funding round of March 2026",
+     "date": "2026-03-31",
+     "checked_at_source": false,
+     "sources": [
+      "https://openai.com/index/accelerating-the-next-phase-ai/"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "amd",
+   "to": "anthropic",
+   "type": "chips",
+   "circular": true,
+   "records": [
+    {
+     "origin": "ledger",
+     "deal_type": "chip_purchase",
+     "amount_usd": null,
+     "mw": 2000,
+     "date": "2026-07-22",
+     "status": "binding",
+     "sources": [
+      "https://ir.amd.com/news-events/press-releases/detail/1292/amd-and-anthropic-announce-strategic-partnership-to-deploy-up-to-2-gigawatts-of-amd-instinct-mi450-series-gpus",
+      "https://www.globenewswire.com/news-release/2026/07/22/3331418/0/en/amd-and-anthropic-announce-strategic-partnership-to-deploy-up-to-2-gigawatts-of-amd-instinct-mi450-series-gpus.html",
+      "https://www.cnbc.com/2026/07/22/amd-anthropic-ai-chip-investment.html",
+      "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "amd",
+   "to": "anthropic",
+   "type": "money",
+   "circular": true,
+   "records": [
+    {
+     "origin": "ledger",
+     "deal_type": "compute_equity",
+     "amount_usd": 5000000000,
+     "mw": null,
+     "date": "2026-07-22",
+     "status": "binding",
+     "sources": [
+      "https://ir.amd.com/news-events/press-releases/detail/1292/amd-and-anthropic-announce-strategic-partnership-to-deploy-up-to-2-gigawatts-of-amd-instinct-mi450-series-gpus",
+      "https://www.cnbc.com/2026/07/22/amd-anthropic-ai-chip-investment.html"
+     ]
+    },
+    {
+     "origin": "own",
+     "text": "Private placement alongside the IPO",
+     "date": "2026-11-20",
+     "checked_at_source": true,
+     "sources": [
+      "https://www.anthropic.com/news/ipo-close"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "american-electric-power",
+   "to": "meta",
+   "type": "power",
+   "circular": false,
+   "records": [
+    {
+     "origin": "epoch",
+     "role": "power",
+     "data_centre": "Meta Prometheus",
+     "country": "United States",
+     "mw": 676,
+     "confidence": "confident",
+     "sources": [
+      "https://engineering.fb.com/2025/09/29/data-infrastructure/metas-infrastructure-evolution-and-the-advent-of-ai/",
+      "https://drive.google.com/file/d/1Wb_BBVOnhu5UCQ8Q5d6iRIG9K_vigD8A/view?usp=sharing",
+      "https://drive.google.com/file/d/1OMbFbdNGPmfSkwVWqOAK-5pOufiKQBu1/view?usp=sharing"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "american-electric-power",
+   "to": "oracle",
+   "type": "power",
+   "circular": false,
+   "records": [
+    {
+     "origin": "epoch",
+     "role": "power",
+     "data_centre": "OpenAI Stargate Abilene",
+     "country": "United States",
+     "mw": 824,
+     "confidence": "confident",
+     "sources": [
+      "https://drive.google.com/file/d/1oHWA9vmpvFOh-LvDy5fgq_wq5ITuxd1r/view?usp=sharing",
+      "https://drive.google.com/file/d/1FgfX6hqojlBtqNXJHjzJmnwWAMx4_M0b/view?usp=sharing",
+      "https://www.mortenson.com/projects/abilene-data-center-development"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "asml",
+   "to": "intel",
+   "type": "chips",
+   "circular": false,
+   "records": [
+    {
+     "origin": "own",
+     "text": "Sole supplier of EUV lithography tools",
+     "date": "2026-01-23",
+     "checked_at_source": true,
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/50863/000005086326000011/intc-20251227.htm"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "asml",
+   "to": "micron",
+   "type": "chips",
+   "circular": false,
+   "records": [
+    {
+     "origin": "own",
+     "text": "Purchase orders for multiple EUV tools (statement by Micron's CEO, 2021)",
+     "date": "2021-07-01",
+     "checked_at_source": false,
+     "sources": [
+      "https://www.theregister.com/2021/07/01/micron_announces_euv_fabs_by/"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "asml",
+   "to": "samsung",
+   "type": "chips",
+   "circular": false,
+   "records": [
+    {
+     "origin": "own",
+     "text": "EUV lithography; High NA EUV planned for DRAM volume manufacturing by 2028",
+     "date": "2026-09-08",
+     "checked_at_source": true,
+     "sources": [
+      "https://news.samsung.com/global/samsung-electronics-and-asml-expand-strategic-collaboration-for-next-generation-semiconductor-manufacturing"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "asml",
+   "to": "sk-hynix",
+   "type": "chips",
+   "circular": false,
+   "records": [
+    {
+     "origin": "own",
+     "text": "High NA EUV lithography system EXE:5200B at the M16 fab",
+     "date": "2025-09-03",
+     "checked_at_source": true,
+     "sources": [
+      "https://news.skhynix.com/sk-hynix-introduces-industrys-first-commercial-high-na-euv/"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "asml",
+   "to": "tsmc",
+   "type": "chips",
+   "circular": false,
+   "records": [
+    {
+     "origin": "own",
+     "text": "Equipment supplier honoured by TSMC (EUV not named in the quote)",
+     "date": "2026-11-17",
+     "checked_at_source": true,
+     "sources": [
+      "https://pr.tsmc.com/english/news/3355"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "avangrid",
+   "to": "meta",
+   "type": "power",
+   "circular": false,
+   "records": [
+    {
+     "origin": "epoch",
+     "role": "power",
+     "data_centre": "Meta-QTS Hillsboro 2",
+     "country": "United States",
+     "mw": 180,
+     "confidence": "likely",
+     "sources": [
+      "https://q.com/data-centers/hillsboro-2/",
+      "https://q.com/news/avangrid-and-portland-general-electric-collaborate-with-qts-and-meta-to-build-120-mwac-solar-project-in-oregon/"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "bitdeer",
+   "to": "volta",
+   "type": "compute",
+   "circular": false,
+   "records": [
+    {
+     "origin": "ledger",
+     "deal_type": "capacity_lease",
+     "amount_usd": 4700000000,
+     "mw": 121,
+     "date": "2026-08-04",
+     "status": "binding",
+     "sources": [
+      "https://ir.bitdeer.com/news-releases/news-release-details/bitdeer-announces-47-billion-16-year-aihpc-data-center-lease",
+      "https://www.sec.gov/Archives/edgar/data/1899123/000121390026085655/ea030075201ex99-1.htm"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "blackstone",
+   "to": "ai-xpv-platform",
+   "type": "money",
+   "circular": false,
+   "records": [
+    {
+     "origin": "epoch",
+     "role": "investor",
+     "data_centre": "Anthropic Lake Mariner",
+     "country": "United States",
+     "mw": 210,
+     "confidence": "confident",
+     "sources": [
+      "https://investors.terawulf.com/news-events/press-releases/detail/132/terawulf-reports-fourth-quarter-and-full-year-2025-results",
+      "https://www.datacenterdynamics.com/en/news/google-offers-its-tpus-to-ai-cloud-providers-report/",
+      "https://www.anthropic.com/news/anthropic-invests-50-billion-in-american-ai-infrastructure"
+     ]
+    },
+    {
+     "origin": "epoch",
+     "role": "investor",
+     "data_centre": "Anthropic Abernathy",
+     "country": "United States",
+     "mw": null,
+     "confidence": "confident",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1083301/000110465925102858/tm2529509d1_8k.htm",
+      "https://investors.terawulf.com/news-events/press-releases/detail/121/terawulf-expands-strategic-partnership-with-fluidstack-through-new-168-mw-ai-compute-joint-venture",
+      "https://www.sec.gov/Archives/edgar/data/1083301/000108330126000031/wulf-20251231.htm"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "bloom-energy",
+   "to": "oracle",
+   "type": "power",
+   "circular": false,
+   "records": [
+    {
+     "origin": "epoch",
+     "role": "power",
+     "data_centre": "OpenAI Stargate New Mexico",
+     "country": "United States",
+     "mw": null,
+     "confidence": "confident",
+     "sources": [
+      "https://projectjupitertogether.com/",
+      "https://drive.google.com/file/d/1vVKvPogq2TkeFn7ibnp0GNqz8aB4tZXz/view?usp=sharing",
+      "https://www.oracle.com/news/announcement/oracle-borderplex-and-bloom-energy-to-power-project-jupiter-with-fuel-cell-technology-2026-04-27/"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "blue-owl-capital",
+   "to": "coreweave",
+   "type": "money",
+   "circular": false,
+   "records": [
+    {
+     "origin": "epoch",
+     "role": "investor",
+     "data_centre": "CoreWeave Lancaster Greenfield site",
+     "country": "United States",
+     "mw": null,
+     "confidence": "confident",
+     "sources": [
+      "https://investors.coreweave.com/news/news-details/2025/CoreWeave-Announces-Multi-Billion-Dollar-Commitment-to-AI-Infrastructure-in-Pennsylvania/default.aspx",
+      "https://www.datacenterdynamics.com/en/news/machine-investment-acquires-two-printing-press-sites-in-pennsylvania-plans-data-center-redevelopment/?utm_source=datacentermap.com"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "broadcom",
+   "to": "anthropic",
+   "type": "chips",
+   "circular": true,
+   "records": [
+    {
+     "origin": "ledger",
+     "deal_type": "chip_purchase",
+     "amount_usd": 161200000000,
+     "mw": null,
+     "date": "2026-10-26",
+     "status": "binding",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+      "https://www.ibtimes.co.uk/anthropic-518bn-infrastructure-commitments-ipo-1822730"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "broadcom",
+   "to": "anthropic",
+   "type": "money",
+   "circular": true,
+   "records": [
+    {
+     "origin": "own",
+     "text": "Private placement alongside the IPO",
+     "date": "2026-11-20",
+     "checked_at_source": true,
+     "sources": [
+      "https://www.anthropic.com/news/ipo-close"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "broadcom",
+   "to": "anthropic",
+   "type": "compute",
+   "circular": true,
+   "records": [
+    {
+     "origin": "own",
+     "text": "Chips for the TPU capacity, together with Google",
+     "date": "2026-05-28",
+     "checked_at_source": true,
+     "sources": [
+      "https://www.anthropic.com/news/series-h"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "cipher-mining",
+   "to": "anthropic",
+   "type": "compute",
+   "circular": false,
+   "records": [
+    {
+     "origin": "epoch",
+     "role": "user",
+     "data_centre": "Anthropic Barber Lake",
+     "country": "United States",
+     "mw": null,
+     "confidence": "confident",
+     "sources": [
+      "https://www.globenewswire.com/news-release/2025/09/25/3156107/0/en/Cipher-Mining-Signs-168-MW-10-Year-AI-Hosting-Agreement-with-Fluidstack.html",
+      "https://www.globenewswire.com/news-release/2025/11/20/3191801/0/en/Cipher-Mining-Signs-Additional-56-MW-10-Year-AI-Hosting-Agreement-with-Fluidstack.html",
+      "https://www.sec.gov/Archives/edgar/data/1819989/000095010325015073/dp237633_ex9901.htm"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "cisco",
+   "to": "g42",
+   "type": "money",
+   "circular": false,
+   "records": [
+    {
+     "origin": "epoch",
+     "role": "investor",
+     "data_centre": "OpenAI Stargate UAE",
+     "country": "United Arab Emirates",
+     "mw": null,
+     "confidence": "likely",
+     "sources": [
+      "https://www.khaleejtimes.com/uae/stargate-uae-phase-1-in-two-years",
+      "https://khaznadatacenters.com/press-release/khazna-announces-the-uaes-first-ai-optimized-data-center-and-the-largest-in-its-portfolio-powering-the-nations-drive-toward-ai-leadership/",
+      "https://www.bloomberg.com/news/articles/2025-10-09/us-approves-several-billion-dollars-of-nvidia-nvda-ai-chip-sales-to-uae"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "core-scientific",
+   "to": "amd",
+   "type": "compute",
+   "circular": false,
+   "records": [
+    {
+     "origin": "ledger",
+     "deal_type": "capacity_lease",
+     "amount_usd": 14000000000,
+     "mw": 530,
+     "date": "2026-07-28",
+     "status": "binding",
+     "sources": [
+      "https://investors.corescientific.com/news-events/press-releases/detail/138/core-scientific-and-amd-announce-infrastructure-partnership",
+      "https://www.datacenterknowledge.com/deals/core-scientific-doubles-ai-capacity-to-1-1-gw-in-14b-amd-deal"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "core42",
+   "to": "g42",
+   "type": "compute",
+   "circular": false,
+   "records": [
+    {
+     "origin": "epoch",
+     "role": "user",
+     "data_centre": "Core42 Lake Mariner",
+     "country": "United States",
+     "mw": 58,
+     "confidence": "likely",
+     "sources": [
+      "https://investors.terawulf.com/news-events/press-releases/detail/99/terawulf-to-deliver-over-70-mw-of-data-center",
+      "https://investors.terawulf.com/news-events/press-releases/detail/132/terawulf-reports-fourth-quarter-and-full-year-2025-results",
+      "https://www.datacenterdynamics.com/en/news/google-offers-its-tpus-to-ai-cloud-providers-report/"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "coreweave",
+   "to": "jane-street",
+   "type": "compute",
+   "circular": true,
+   "records": [
+    {
+     "origin": "ledger",
+     "deal_type": "cloud_services",
+     "amount_usd": 6000000000,
+     "mw": null,
+     "date": "2026-04-15",
+     "status": "binding",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/0001769628/000176962826000167/ex991.htm",
+      "https://www.coreweave.com/news/jane-street-signs-6-billion-ai-cloud-agreement-with-coreweave",
+      "https://www.businesswire.com/news/home/20260415280149/en/Jane-Street-Signs-%246-Billion-AI-Cloud-Agreement-With-CoreWeave"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "coreweave",
+   "to": "meta",
+   "type": "compute",
+   "circular": false,
+   "records": [
+    {
+     "origin": "ledger",
+     "deal_type": "cloud_services",
+     "amount_usd": 21000000000,
+     "mw": null,
+     "date": "2026-04-09",
+     "status": "binding",
+     "sources": [
+      "https://www.cnbc.com/2026/04/09/meta-commits-to-spending-additional-21-billion-with-coreweave-.html",
+      "https://thenextweb.com/news/meta-coreweave-21-billion-ai-cloud-deal"
+     ]
+    },
+    {
+     "origin": "ledger",
+     "deal_type": "cloud_services",
+     "amount_usd": 14200000000,
+     "mw": null,
+     "date": "2025-09-30",
+     "status": "binding",
+     "sources": [
+      "https://www.cnbc.com/2025/09/30/coreweave-meta-deal-ai.html",
+      "https://www.forbes.com/sites/kirkogunrinde/2025/09/30/coreweave-strikes-142-billion-deal-with-meta-to-boost-ai-capability/",
+      "https://siliconangle.com/2025/09/30/meta-strikes-expanded-14-2b-ai-infrastructure-deal-coreweave/"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "coreweave",
+   "to": "openai",
+   "type": "compute",
+   "circular": true,
+   "records": [
+    {
+     "origin": "ledger",
+     "deal_type": "cloud_services",
+     "amount_usd": 6500000000,
+     "mw": null,
+     "date": "2025-09-25",
+     "status": "binding",
+     "sources": [
+      "https://investors.coreweave.com/news/news-details/2025/CoreWeave-Expands-Agreement-with-OpenAI-by-up-to-6-5B/default.aspx",
+      "https://www.cnbc.com/2025/09/25/coreweave-openai-6point5-billion-deal.html"
+     ]
+    },
+    {
+     "origin": "ledger",
+     "deal_type": "cloud_services",
+     "amount_usd": 4000000000,
+     "mw": null,
+     "date": "2025-05-14",
+     "status": "binding",
+     "sources": [
+      "https://www.bloomberg.com/news/articles/2025-05-15/openai-expands-coreweave-tie-up-with-new-4-billion-cloud-deal",
+      "https://finance.yahoo.com/news/coreweave-signs-4-billion-deal-151429404.html"
+     ]
+    },
+    {
+     "origin": "ledger",
+     "deal_type": "cloud_services",
+     "amount_usd": 11900000000,
+     "mw": null,
+     "date": "2025-03-10",
+     "status": "binding",
+     "sources": [
+      "https://investors.coreweave.com/news/news-details/2025/CoreWeave-Announces-Agreement-with-OpenAI-to-Deliver-AI-Infrastructure/default.aspx",
+      "https://www.cnbc.com/2025/03/10/openai-to-pay-coreweave-11point9-billion-over-five-years-for-ai-tech.html"
+     ]
+    },
+    {
+     "origin": "epoch",
+     "role": "user",
+     "data_centre": "CoreWeave Denton TX",
+     "country": "United States",
+     "mw": 262,
+     "confidence": "likely",
+     "sources": [
+      "https://investors.corescientific.com/news-events/press-releases/detail/110/core-scientific-and-coreweave-announce-1-2-billion-expansion-at-denton-tx-site",
+      "https://corescientific.com/high-density-data-centers/denton-texas/",
+      "https://www.fool.com/earnings/call-transcripts/2026/03/02/core-scientific-corz-q4-2025-earnings-transcript/"
+     ]
+    },
+    {
+     "origin": "epoch",
+     "role": "user",
+     "data_centre": "Coreweave Helios",
+     "country": "United States",
+     "mw": 132,
+     "confidence": "speculative",
+     "sources": [
+      "https://investor.galaxy.com/news/news-details/2025/Galaxy-Announces-Third-Quarter-2025-Financial-Results/default.aspx",
+      "https://records.tceq.texas.gov/cs/idcplg?IdcService=TCEQ_EXTERNAL_SEARCH_GET_FILE&dID=8711478&Rendition=Web#:~:text=Galaxy%20Helios%20I%20LLC%20owns,are%20the%20basis%20of%20the",
+      "https://www.galaxy.com/data-centers"
+     ]
+    },
+    {
+     "origin": "epoch",
+     "role": "user",
+     "data_centre": "CoreWeave Ellendale ND",
+     "country": "United States",
+     "mw": 68,
+     "confidence": "speculative",
+     "sources": [
+      "https://ir.applieddigital.com/news-events/press-releases/detail/123/applied-digital-announces-250mw-ai-data-center-lease-with",
+      "https://ir.applieddigital.com/sec-filings/all-sec-filings/content/0001641172-25-013199/form8-k.htm",
+      "https://ir.applieddigital.com/news-events/press-releases/detail/157/applied-digital-delivers-second-building-at-polaris-forge-1"
+     ]
+    },
+    {
+     "origin": "epoch",
+     "role": "user",
+     "data_centre": "CoreWeave Chester VA",
+     "country": "United States",
+     "mw": 82,
+     "confidence": "speculative",
+     "sources": [
+      "https://www.datacenterdynamics.com/en/news/chirisa-secures-200-million-loan-to-fit-out-virginia-data-center-for-coreweave/",
+      "https://www.datacenterdynamics.com/en/news/blue-owl-led-jv-secures-750m-to-build-out-data-centers-for-coreweave/",
+      "https://www.datacenterdynamics.com/en/news/chirisa-offers-former-capital-one-data-center-in-virginia-to-hyperscalers/"
+     ]
+    },
+    {
+     "origin": "epoch",
+     "role": "user",
+     "data_centre": "CoreWeave Marble NC",
+     "country": "United States",
+     "mw": 65,
+     "confidence": "speculative",
+     "sources": [
+      "https://investors.corescientific.com/sec-filings/all-sec-filings/content/0001628280-26-031246/q1fy26earningsdeck.htm",
+      "https://corescientific.com/high-density-data-centers/marble-nc/",
+      "https://investors.corescientific.com/sec-filings/all-sec-filings/content/0001628280-25-023161/exhibit992-q12025earning.htm"
+     ]
+    },
+    {
+     "origin": "epoch",
+     "role": "user",
+     "data_centre": "CoreWeave Norway",
+     "country": "Norway",
+     "mw": 42,
+     "confidence": "speculative",
+     "sources": [
+      "https://bulkinfrastructure.com/newsroom/coreweave-partners-with-bulk-infrastructure",
+      "https://bulkinfrastructure.com/newsroom/bulk-data-centers-unveils-plan-for-data-center-expansion-following-unprecedented-demand",
+      "https://bulkinfrastructure.com/uploads/N01-Campus_Brochure_May24.pdf"
+     ]
+    },
+    {
+     "origin": "epoch",
+     "role": "user",
+     "data_centre": "CoreWeave Dalton 1 & 2",
+     "country": "United States",
+     "mw": 28,
+     "confidence": "speculative",
+     "sources": [
+      "https://corescientific.com/high-density-data-centers/dalton-ga-dnn1-2/",
+      "https://investors.corescientific.com/sec-filings/all-sec-filings/content/0001140361-25-039864/0001140361-25-039864.pdf",
+      "https://www.datacenterdynamics.com/en/news/core-scientific-plans-new-ai-data-centers-in-dalton-georgia/"
+     ]
+    },
+    {
+     "origin": "epoch",
+     "role": "user",
+     "data_centre": "CoreWeave Lancaster Greenfield site",
+     "country": "United States",
+     "mw": null,
+     "confidence": "speculative",
+     "sources": [
+      "https://investors.coreweave.com/news/news-details/2025/CoreWeave-Announces-Multi-Billion-Dollar-Commitment-to-AI-Infrastructure-in-Pennsylvania/default.aspx",
+      "https://www.datacenterdynamics.com/en/news/machine-investment-acquires-two-printing-press-sites-in-pennsylvania-plans-data-center-redevelopment/?utm_source=datacentermap.com"
+     ]
+    },
+    {
+     "origin": "epoch",
+     "role": "user",
+     "data_centre": "CoreWeave Muskogee OK",
+     "country": "United States",
+     "mw": null,
+     "confidence": "speculative",
+     "sources": [
+      "https://investors.corescientific.com/news-events/press-releases/detail/99/core-scientific-and-port-muskogee-break-ground-on-100-mw-hpc-data-center",
+      "https://www.portmuskogee.com/core-scientific-and-port-muskogee-break-ground-on-100-mw-hpc-data-center/",
+      "https://applications.deq.ok.gov/permitspublic/storedpermits/9138.pdf"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "dell",
+   "to": "iren",
+   "type": "chips",
+   "circular": false,
+   "records": [
+    {
+     "origin": "ledger",
+     "deal_type": "chip_purchase",
+     "amount_usd": 5800000000,
+     "mw": null,
+     "date": "2025-11-03",
+     "status": "binding",
+     "sources": [
+      "https://iren.gcs-web.com/news-releases/news-release-details/iren-secures-97bn-ai-cloud-contract-microsoft",
+      "https://www.datacenterdynamics.com/en/news/microsoft-signs-97bn-cloud-capacity-deal-with-iren/",
+      "https://techinformed.com/microsoft-signs-9-7-billion-iren-deal-for-nvidia-gb300-capacity/"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "digi-power-x",
+   "to": "cerebras",
+   "type": "compute",
+   "circular": false,
+   "records": [
+    {
+     "origin": "ledger",
+     "deal_type": "capacity_lease",
+     "amount_usd": 1100000000,
+     "mw": 40,
+     "date": "2026-05-08",
+     "status": "binding",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1854368/000121390026053566/ea0289585-8k_digi.htm",
+      "https://www.datacenterdynamics.com/en/news/cerebras-signs-on-for-40mw-of-capacity-at-digi-power-x-data-center-in-alabama/"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "duos-technologies",
+   "to": "axe-compute",
+   "type": "compute",
+   "circular": false,
+   "records": [
+    {
+     "origin": "ledger",
+     "deal_type": "capacity_lease",
+     "amount_usd": 500000000,
+     "mw": 55,
+     "date": "2026-08-17",
+     "status": "binding",
+     "sources": [
+      "https://www.globenewswire.com/news-release/2026/08/17/3346084/12618/en/duos-technologies-signs-five-year-55-mw-hosting-agreements-with-axe-compute-valued-at-over-500-million.html",
+      "https://www.globenewswire.com/news-release/2026/08/17/3346088/37244/en/axe-compute-and-duos-technologies-enter-into-agreements-for-55-mw-of-new-ai-data-center-capacity-across-multiple-u-s-locations.html",
+      "https://www.datacenterdynamics.com/en/news/axe-compute-and-duos-technologies-sign-55mw-capacity-agreement/"
+     ]
+    },
+    {
+     "origin": "ledger",
+     "deal_type": "capacity_lease",
+     "amount_usd": 111000000,
+     "mw": 10,
+     "date": "2026-07-16",
+     "status": "binding",
+     "sources": [
+      "https://www.globenewswire.com/news-release/2026/07/16/3328431/0/en/duos-edge-ai-signs-five-year-10-mw-colocation-agreement-with-investment-grade-hyperscaler-valued-at-111-million-in-contracted-revenue.html",
+      "https://www.globenewswire.com/news-release/2026/08/17/3346084/12618/en/duos-technologies-signs-five-year-55-mw-hosting-agreements-with-axe-compute-valued-at-over-500-million.html"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "engie",
+   "to": "google",
+   "type": "power",
+   "circular": false,
+   "records": [
+    {
+     "origin": "epoch",
+     "role": "power",
+     "data_centre": "Google Waltham Cross",
+     "country": "United Kingdom",
+     "mw": 88,
+     "confidence": "confident",
+     "sources": [
+      "https://datacenters.google/locations/waltham-cross/",
+      "https://www.googlecloudpresscorner.com/2025-09-16-Google-Opens-Waltham-Cross-Data-Centre-as-Part-of-Two-year-GBP5-Billion-Investment-in-the-UK-to-Help-Power-its-AI-Economy",
+      "https://www.broxbourne.gov.uk/downloads/file/51/project-saracen-scoping-report-for-submission-full-13-08-18-compressed-v2"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "entergy",
+   "to": "amazon",
+   "type": "power",
+   "circular": false,
+   "records": [
+    {
+     "origin": "epoch",
+     "role": "power",
+     "data_centre": "Amazon Ridgeland",
+     "country": "United States",
+     "mw": 228,
+     "confidence": "confident",
+     "sources": [
+      "https://drive.google.com/file/d/1dQ5Pxl7rQAHLvHoTYrpOX32WAolo46d7/view?usp=sharing",
+      "https://drive.google.com/file/d/1myQ6BYqqzcfsWwv41tufHobvA8T3qo_d/view?usp=sharing",
+      "https://www.cat.com/en_US/products/new/power-systems/electric-power/diesel-generator-sets/117341.html"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "entergy",
+   "to": "meta",
+   "type": "power",
+   "circular": false,
+   "records": [
+    {
+     "origin": "epoch",
+     "role": "power",
+     "data_centre": "Meta Hyperion",
+     "country": "United States",
+     "mw": null,
+     "confidence": "confident",
+     "sources": [
+      "https://datacenters.atmeta.com/richland-parish-data-center/",
+      "https://drive.google.com/file/d/1FLY13apaHy4hI8RNVk9n_nlJpwFHtBrB/view?usp=sharing",
+      "https://drive.google.com/file/d/1D4eUHwEuirNi0g3IU_xGOti3PcC8fcXi/view?usp=sharing"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "fabrinet",
+   "to": "nvidia",
+   "type": "chips",
+   "circular": false,
+   "records": [
+    {
+     "origin": "own",
+     "text": "Assembly, testing and packaging of final products",
+     "date": "2026-02-25",
+     "checked_at_source": true,
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "first-solar",
+   "to": "meta",
+   "type": "power",
+   "circular": false,
+   "records": [
+    {
+     "origin": "epoch",
+     "role": "power",
+     "data_centre": "Meta Huntsville",
+     "country": "United States",
+     "mw": 146,
+     "confidence": "confident",
+     "sources": [
+      "https://plateauexcavation.com/projects/huntsville-meta-data-center-meta-project-ferris/",
+      "https://www.prnewswire.com/news-releases/tva-announces-largest-valley-solar-installations--built-for-facebook-300743255.html"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "g42",
+   "to": "openai",
+   "type": "compute",
+   "circular": false,
+   "records": [
+    {
+     "origin": "epoch",
+     "role": "user",
+     "data_centre": "OpenAI Stargate UAE",
+     "country": "United Arab Emirates",
+     "mw": null,
+     "confidence": "likely",
+     "sources": [
+      "https://www.khaleejtimes.com/uae/stargate-uae-phase-1-in-two-years",
+      "https://khaznadatacenters.com/press-release/khazna-announces-the-uaes-first-ai-optimized-data-center-and-the-largest-in-its-portfolio-powering-the-nations-drive-toward-ai-leadership/",
+      "https://www.bloomberg.com/news/articles/2025-10-09/us-approves-several-billion-dollars-of-nvidia-nvda-ai-chip-sales-to-uae"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "galaxy-digital",
+   "to": "coreweave",
+   "type": "compute",
+   "circular": false,
+   "records": [
+    {
+     "origin": "ledger",
+     "deal_type": "capacity_lease",
+     "amount_usd": 15000000000,
+     "mw": 526,
+     "date": "2025-03-28",
+     "status": "binding",
+     "sources": [
+      "https://www.prnewswire.com/news-releases/galaxy-completes-phase-i-of-its-helios-data-center-campus-delivering-133-megawatts-of-critical-it-load-to-coreweave-302818664.html",
+      "https://www.bloomberg.com/news/articles/2026-07-22/coreweave-backed-data-center-plans-3-5-billion-junk-bond-sale"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "georgia-power",
+   "to": "microsoft",
+   "type": "power",
+   "circular": false,
+   "records": [
+    {
+     "origin": "epoch",
+     "role": "power",
+     "data_centre": "Microsoft Fairwater Atlanta",
+     "country": "United States",
+     "mw": 636,
+     "confidence": "confident",
+     "sources": [
+      "https://drive.google.com/file/d/1p7aY9syz319IcEuyukgIIvzmhTNKRS6p/view?usp=sharing",
+      "https://www.youtube.com/watch?v=44eWesI-174",
+      "https://openai.com/index/mrc-supercomputer-networking/"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "google",
+   "to": "ai-xpv-platform",
+   "type": "money",
+   "circular": false,
+   "records": [
+    {
+     "origin": "epoch",
+     "role": "investor",
+     "data_centre": "Anthropic Lake Mariner",
+     "country": "United States",
+     "mw": 210,
+     "confidence": "confident",
+     "sources": [
+      "https://investors.terawulf.com/news-events/press-releases/detail/132/terawulf-reports-fourth-quarter-and-full-year-2025-results",
+      "https://www.datacenterdynamics.com/en/news/google-offers-its-tpus-to-ai-cloud-providers-report/",
+      "https://www.anthropic.com/news/anthropic-invests-50-billion-in-american-ai-infrastructure"
+     ]
+    },
+    {
+     "origin": "epoch",
+     "role": "investor",
+     "data_centre": "Anthropic Abernathy",
+     "country": "United States",
+     "mw": null,
+     "confidence": "confident",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1083301/000110465925102858/tm2529509d1_8k.htm",
+      "https://investors.terawulf.com/news-events/press-releases/detail/121/terawulf-expands-strategic-partnership-with-fluidstack-through-new-168-mw-ai-compute-joint-venture",
+      "https://www.sec.gov/Archives/edgar/data/1083301/000108330126000031/wulf-20251231.htm"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "google",
+   "to": "anthropic",
+   "type": "money",
+   "circular": true,
+   "records": [
+    {
+     "origin": "own",
+     "text": "Private placement alongside the IPO",
+     "date": "2026-11-20",
+     "checked_at_source": true,
+     "sources": [
+      "https://www.anthropic.com/news/ipo-close"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "google",
+   "to": "anthropic",
+   "type": "compute",
+   "circular": true,
+   "records": [
+    {
+     "origin": "ledger",
+     "deal_type": "cloud_services",
+     "amount_usd": 121300000000,
+     "mw": null,
+     "date": "2026-10-26",
+     "status": "binding",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+      "https://www.thestar.com.my/tech/tech-news/2026/09/29/exclusive-anthropic039s-ipo-prospectus-shows-sweeping-ai-vision-surging-costs",
+      "https://fortune.com/2026/10/26/anthropics-s1-ipo-reveals-the-inner-workings-of-its-fast-evolving-compute-strategy/"
+     ]
+    },
+    {
+     "origin": "ledger",
+     "deal_type": "cloud_services",
+     "amount_usd": null,
+     "mw": 1000,
+     "date": "2025-10-23",
+     "status": "binding",
+     "sources": [
+      "https://www.googlecloudpresscorner.com/2025-10-23-Anthropic-to-Expand-Use-of-Google-Cloud-TPUs-and-Services",
+      "https://www.anthropic.com/news/expanding-our-use-of-google-cloud-tpus-and-services",
+      "https://www.cnbc.com/2025/10/23/anthropic-google-cloud-deal-tpu.html"
+     ]
+    },
+    {
+     "origin": "own",
+     "text": "5 gigawatts of TPU capacity, together with Broadcom",
+     "date": "2026-05-28",
+     "checked_at_source": true,
+     "sources": [
+      "https://www.anthropic.com/news/series-h"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "google",
+   "to": "core42",
+   "type": "money",
+   "circular": false,
+   "records": [
+    {
+     "origin": "epoch",
+     "role": "investor",
+     "data_centre": "Core42 Lake Mariner",
+     "country": "United States",
+     "mw": 58,
+     "confidence": "confident",
+     "sources": [
+      "https://investors.terawulf.com/news-events/press-releases/detail/99/terawulf-to-deliver-over-70-mw-of-data-center",
+      "https://investors.terawulf.com/news-events/press-releases/detail/132/terawulf-reports-fourth-quarter-and-full-year-2025-results",
+      "https://www.datacenterdynamics.com/en/news/google-offers-its-tpus-to-ai-cloud-providers-report/"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "hive-digital",
+   "to": "cohere",
+   "type": "compute",
+   "circular": false,
+   "records": [
+    {
+     "origin": "ledger",
+     "deal_type": "cloud_services",
+     "amount_usd": 220000000,
+     "mw": null,
+     "date": "2026-06-18",
+     "status": "binding",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/0001720424/000106299326003293/exhibit99-1.htm",
+      "https://www.bloomberg.com/news/articles/2026-06-18/bce-teams-with-cohere-on-canada-ai-data-center-to-boost-sovereign-strategy"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "hon-hai",
+   "to": "nvidia",
+   "type": "chips",
+   "circular": false,
+   "records": [
+    {
+     "origin": "own",
+     "text": "Assembly, testing and packaging of final products",
+     "date": "2026-02-25",
+     "checked_at_source": true,
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm"
+     ]
+    },
+    {
+     "origin": "own",
+     "text": "Manufacturing plant for AI supercomputers in Houston, Texas",
+     "date": "2025-04-14",
+     "checked_at_source": true,
+     "sources": [
+      "https://blogs.nvidia.com/blog/nvidia-manufacture-american-made-ai-supercomputers-us/"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "huawei",
+   "to": "bytedance",
+   "type": "chips",
+   "circular": false,
+   "records": [
+    {
+     "origin": "epoch",
+     "role": "chips",
+     "data_centre": "VNET Bayin Ulanqab",
+     "country": "China",
+     "mw": 221,
+     "confidence": "derived from chip type",
+     "sources": []
+    }
+   ]
+  },
+  {
+   "from": "ibm",
+   "to": "together-ai",
+   "type": "compute",
+   "circular": false,
+   "records": [
+    {
+     "origin": "ledger",
+     "deal_type": "cloud_services",
+     "amount_usd": 240000000,
+     "mw": null,
+     "date": "2026-08-11",
+     "status": "binding",
+     "sources": [
+      "https://newsroom.ibm.com/2026-08-11-IBM-and-Together-AI-Sign-Multi-Year-Agreement-to-Scale-Open-Source-AI-Inference-with-NVIDIA-AI-Infrastructure-on-IBM-Cloud",
+      "https://www.theregister.com/off-prem/2026/08/11/together-ai-embraces-the-competition-with-240m-ibm-cloud-deal/5286400"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "idaho-power-company",
+   "to": "meta",
+   "type": "power",
+   "circular": false,
+   "records": [
+    {
+     "origin": "epoch",
+     "role": "power",
+     "data_centre": "Meta Kuna",
+     "country": "United States",
+     "mw": 152,
+     "confidence": "confident",
+     "sources": [
+      "https://datacenters.atmeta.com/wp-content/uploads/2025/02/Meta_s-Kuna-Data-Center.pdf",
+      "https://puc.idaho.gov/Fileroom/PublicFiles/ELEC/IPC/IPCE2229/CaseFiles/20221114Application.pdf",
+      "https://lf-puc.idaho.gov/WebLink/DocView.aspx?dbid=0&id=73294"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "iren",
+   "to": "microsoft",
+   "type": "compute",
+   "circular": false,
+   "records": [
+    {
+     "origin": "ledger",
+     "deal_type": "cloud_services",
+     "amount_usd": 9700000000,
+     "mw": 200,
+     "date": "2025-11-03",
+     "status": "binding",
+     "sources": [
+      "https://iren.gcs-web.com/news-releases/news-release-details/iren-secures-97bn-ai-cloud-contract-microsoft",
+      "https://finance.yahoo.com/news/iren-signs-microsoft-9-7-132523930.html",
+      "https://www.datacenterdynamics.com/en/news/microsoft-signs-97bn-cloud-capacity-deal-with-iren/"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "iren",
+   "to": "nvidia",
+   "type": "compute",
+   "circular": true,
+   "records": [
+    {
+     "origin": "ledger",
+     "deal_type": "cloud_services",
+     "amount_usd": 3400000000,
+     "mw": 60,
+     "date": "2026-05-07",
+     "status": "binding",
+     "sources": [
+      "https://www.globenewswire.com/news-release/2026/05/07/3290760/0/en/iren-secures-3-4bn-ai-cloud-contract-with-nvidia.html",
+      "https://www.cnbc.com/2026/05/07/iren-stock-ai-infrastructure-nvidia.html"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "jane-street",
+   "to": "coreweave",
+   "type": "money",
+   "circular": true,
+   "records": [
+    {
+     "origin": "ledger",
+     "deal_type": "compute_equity",
+     "amount_usd": 1000000000,
+     "mw": null,
+     "date": "2026-04-15",
+     "status": "binding",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/0001769628/000176962826000167/ex991.htm",
+      "https://www.coreweave.com/news/jane-street-signs-6-billion-ai-cloud-agreement-with-coreweave"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "lambda",
+   "to": "anthropic",
+   "type": "compute",
+   "circular": true,
+   "records": [
+    {
+     "origin": "ledger",
+     "deal_type": "cloud_services",
+     "amount_usd": 6400000000,
+     "mw": null,
+     "date": "2026-10-26",
+     "status": "binding",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+      "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074338/"
+     ]
+    },
+    {
+     "origin": "ledger",
+     "deal_type": "cloud_services",
+     "amount_usd": 34900000000,
+     "mw": null,
+     "date": "2026-08-31",
+     "status": "binding",
+     "sources": [
+      "https://www.bloomberg.com/news/articles/2026-08-31/anthropic-seals-35-billion-cloud-deal-with-nvidia-backed-lambda",
+      "https://www.cnbc.com/video/2026/09/01/anthropic-inks-35b-deal-with-nvidia-backed-cloud-provider-lambda-report.html",
+      "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "mgx",
+   "to": "openai",
+   "type": "money",
+   "circular": true,
+   "records": [
+    {
+     "origin": "ledger",
+     "deal_type": "build_contract",
+     "amount_usd": 500000000000,
+     "mw": 10000,
+     "date": "2025-01-21",
+     "status": "framework",
+     "sources": [
+      "https://openai.com/index/announcing-the-stargate-project/",
+      "https://group.softbank/en/news/press/20250122",
+      "https://www.spglobal.com/market-intelligence/en/news-insights/research/softbabnk-openai-oracle-and-mgx-commit-to-100b-for-stargate-ai-infrastructure"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "micron",
+   "to": "anthropic",
+   "type": "money",
+   "circular": false,
+   "records": [
+    {
+     "origin": "own",
+     "text": "Private placement alongside the IPO",
+     "date": "2026-11-20",
+     "checked_at_source": true,
+     "sources": [
+      "https://www.anthropic.com/news/ipo-close"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "micron",
+   "to": "nvidia",
+   "type": "chips",
+   "circular": false,
+   "records": [
+    {
+     "origin": "own",
+     "text": "Supply of memory chips",
+     "date": "2026-02-25",
+     "checked_at_source": true,
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm"
+     ]
+    },
+    {
+     "origin": "own",
+     "text": "HBM4 memory for the NVIDIA Vera Rubin platform",
+     "date": "2026-03-16",
+     "checked_at_source": true,
+     "sources": [
+      "https://investors.micron.com/news/press-release/2026/Micron-in-High-Volume-Production-of-HBM4-Designed-for-NVIDIA-Vera-Rubin-PCIe-Gen6-SSD-and-SOCAMM2-03-16-2026/default.aspx"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "microsoft",
+   "to": "anthropic",
+   "type": "money",
+   "circular": true,
+   "records": [
+    {
+     "origin": "ledger",
+     "deal_type": "compute_equity",
+     "amount_usd": 15000000000,
+     "mw": null,
+     "date": "2025-11-18",
+     "status": "binding",
+     "sources": [
+      "https://blogs.microsoft.com/blog/2025/11/18/microsoft-nvidia-and-anthropic-announce-strategic-partnerships/",
+      "https://www.anthropic.com/news/microsoft-nvidia-anthropic-announce-strategic-partnerships",
+      "https://www.cnbc.com/2025/11/18/anthropic-ai-azure-microsoft-nvidia.html"
+     ]
+    },
+    {
+     "origin": "own",
+     "text": "Private placement alongside the IPO",
+     "date": "2026-11-20",
+     "checked_at_source": true,
+     "sources": [
+      "https://www.anthropic.com/news/ipo-close"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "microsoft",
+   "to": "anthropic",
+   "type": "compute",
+   "circular": true,
+   "records": [
+    {
+     "origin": "ledger",
+     "deal_type": "cloud_services",
+     "amount_usd": 47200000000,
+     "mw": null,
+     "date": "2025-11-18",
+     "status": "binding",
+     "sources": [
+      "https://blogs.microsoft.com/blog/2025/11/18/microsoft-nvidia-and-anthropic-announce-strategic-partnerships/",
+      "https://www.anthropic.com/news/microsoft-nvidia-anthropic-announce-strategic-partnerships",
+      "https://www.cnbc.com/2025/11/18/anthropic-ai-azure-microsoft-nvidia.html",
+      "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "microsoft",
+   "to": "openai",
+   "type": "money",
+   "circular": true,
+   "records": [
+    {
+     "origin": "own",
+     "text": "Funding round of March 2026",
+     "date": "2026-03-31",
+     "checked_at_source": false,
+     "sources": [
+      "https://openai.com/index/accelerating-the-next-phase-ai/"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "microsoft",
+   "to": "openai",
+   "type": "compute",
+   "circular": true,
+   "records": [
+    {
+     "origin": "epoch",
+     "role": "user",
+     "data_centre": "Microsoft Fairwater Atlanta",
+     "country": "United States",
+     "mw": 636,
+     "confidence": "likely",
+     "sources": [
+      "https://drive.google.com/file/d/1p7aY9syz319IcEuyukgIIvzmhTNKRS6p/view?usp=sharing",
+      "https://www.youtube.com/watch?v=44eWesI-174",
+      "https://openai.com/index/mrc-supercomputer-networking/"
+     ]
+    },
+    {
+     "origin": "epoch",
+     "role": "user",
+     "data_centre": "Microsoft Fairwater Wisconsin",
+     "country": "United States",
+     "mw": 369,
+     "confidence": "likely",
+     "sources": [
+      "https://blogs.microsoft.com/blog/2025/09/18/inside-the-worlds-most-powerful-ai-datacenter/",
+      "https://blogs.microsoft.com/on-the-issues/2025/09/18/made-in-wisconsin-the-worlds-most-powerful-ai-datacenter/",
+      "https://drive.google.com/file/d/1azyXnreQBuYEqX2oaSUgePDGCMneez5Z/view?usp=sharing"
+     ]
+    },
+    {
+     "origin": "epoch",
+     "role": "user",
+     "data_centre": "Microsoft Goodyear",
+     "country": "United States",
+     "mw": 202,
+     "confidence": "likely",
+     "sources": [
+      "https://gis.maricopa.gov/aqd/recordsviewer/#",
+      "https://edms.maricopa.gov/aq/api/Document/AQizTh7Ek3Odb1UYnAFQc%C3%81Z0k59aCsu4%C3%890gw6xcPqnhTfYtG7scD%C3%89BewWyX4qdzXFk%C3%81xL9%C3%89VthN71ODAxZuKKeU%3D/",
+      "https://newsletter.semianalysis.com/p/microsofts-ai-strategy-deconstructed"
+     ]
+    },
+    {
+     "origin": "epoch",
+     "role": "user",
+     "data_centre": "Microsoft Project Osmium",
+     "country": "United States",
+     "mw": 190,
+     "confidence": "speculative",
+     "sources": [
+      "https://newsletter.semianalysis.com/p/microsofts-ai-strategy-deconstructed",
+      "https://www.datacenterdynamics.com/en/news/microsoft-granted-permit-for-new-data-center-in-des-moines-iowa/",
+      "https://cdn.misoenergy.org/NEW%20LOAD%20ANNOUNCEMENTS%20IN%20MISO%20REGIONS%2012062024684954.pdf"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "mlgw",
+   "to": "spacexai",
+   "type": "power",
+   "circular": false,
+   "records": [
+    {
+     "origin": "epoch",
+     "role": "power",
+     "data_centre": "Colossus 1",
+     "country": "United States",
+     "mw": 340,
+     "confidence": "confident",
+     "sources": [
+      "https://drive.google.com/file/d/17WAFThn95X85ebzA_e19R1zYycwFzAl2/view?usp=sharing",
+      "https://www.scribd.com/document/883601734/01156-01PC-070225-Permit",
+      "https://cdn.arstechnica.net/wp-content/uploads/2025/07/NAACP-and-YGGs-xAI-Air-Permit-Appeal-7-15-2025.pdf"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "nebius",
+   "to": "microsoft",
+   "type": "compute",
+   "circular": false,
+   "records": [
+    {
+     "origin": "ledger",
+     "deal_type": "cloud_services",
+     "amount_usd": 17400000000,
+     "mw": null,
+     "date": "2025-09-08",
+     "status": "binding",
+     "sources": [
+      "https://nebius.com/newsroom/nebius-announces-multi-billion-dollar-agreement-with-microsoft-for-ai-infrastructure",
+      "https://www.cnbc.com/2025/09/08/nebius-stock-soars-on-ai-infrastructure-deal-with-microsoft-.html",
+      "https://finance.yahoo.com/news/nebius-signs-17-4-billion-211147146.html"
+     ]
+    },
+    {
+     "origin": "epoch",
+     "role": "user",
+     "data_centre": "Microsoft-Nebius New Jersey",
+     "country": "United States",
+     "mw": 50,
+     "confidence": "likely",
+     "sources": [
+      "https://nebius.com/newsroom/nebius-accelerates-us-expansion-adding-up-to-300-mw-capacity-at-new-data-center-in-new-jersey",
+      "https://datacentremagazine.com/articles/dataone-and-nebius-partner-for-new-300mw-ai-data-centre",
+      "https://www.tomshardware.com/tech-industry/artificial-intelligence/microsoft-inks-usd33-billion-in-deals-with-neoclouds-like-nebius-coreweave-nebius-deal-alone-secures-100-000-nvidia-gb300-chips-for-internal-use"
+     ]
+    },
+    {
+     "origin": "epoch",
+     "role": "user",
+     "data_centre": "Nebius Mantsala",
+     "country": "Finland",
+     "mw": 75,
+     "confidence": "speculative",
+     "sources": [
+      "https://nebius.com/newsroom/nebius-to-triple-capacity-at-finland-data-center-to-75-mw",
+      "https://nebius.com/blog/posts/first-live-nvidia-gb300-nvl72-deployment-in-europe"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "nextera-energy-resources",
+   "to": "meta",
+   "type": "power",
+   "circular": false,
+   "records": [
+    {
+     "origin": "epoch",
+     "role": "power",
+     "data_centre": "Meta Huntsville",
+     "country": "United States",
+     "mw": 146,
+     "confidence": "confident",
+     "sources": [
+      "https://plateauexcavation.com/projects/huntsville-meta-data-center-meta-project-ferris/",
+      "https://www.prnewswire.com/news-releases/tva-announces-largest-valley-solar-installations--built-for-facebook-300743255.html"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "nscale",
+   "to": "anthropic",
+   "type": "compute",
+   "circular": false,
+   "records": [
+    {
+     "origin": "ledger",
+     "deal_type": "cloud_services",
+     "amount_usd": 44600000000,
+     "mw": 460,
+     "date": "2026-08-26",
+     "status": "binding",
+     "sources": [
+      "https://www.bloomberg.com/news/articles/2026-08-26/anthropic-to-pay-nscale-45-billion-for-ai-computing-power",
+      "https://www.cnbc.com/2026/08/26/anthropic-and-nscale-strike-45-billion-cloud-deal-sources-say.html",
+      "https://techcrunch.com/2026/08/26/anthropic-continues-compute-gobbling-streak-in-45-billion-deal-with-nscale/",
+      "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "nscale",
+   "to": "microsoft",
+   "type": "compute",
+   "circular": false,
+   "records": [
+    {
+     "origin": "epoch",
+     "role": "user",
+     "data_centre": "Start Campus Sines Data Campus",
+     "country": "Portugal",
+     "mw": 33,
+     "confidence": "confident",
+     "sources": [
+      "https://www.startcampus.pt/sines",
+      "https://23712035.hs-sites.com/hubfs/SINES%20DC_1.2%20GW%20DC%20Campus_V2.pdf?hsCtaAttrib=194868835084",
+      "https://lp.startcampus.pt/start-campus-hosts-eus-first-nvidia-gb300-chips-with-nscale-for-microsoft"
+     ]
+    },
+    {
+     "origin": "epoch",
+     "role": "user",
+     "data_centre": "Microsoft Narvik Norway",
+     "country": "Norway",
+     "mw": null,
+     "confidence": "likely",
+     "sources": [
+      "https://www.nscale.com/press-releases/nscale-microsoft-norway",
+      "https://www.nscale.com/blog/stargate-norway-laying-the-foundation-for-the-future-of-ai",
+      "https://time.com/article/2026/06/03/ai-norway-nscale-data-center/"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "nvidia",
+   "to": "alibaba",
+   "type": "chips",
+   "circular": false,
+   "records": [
+    {
+     "origin": "epoch",
+     "role": "chips",
+     "data_centre": "Alibaba Zhangbei",
+     "country": "China",
+     "mw": 169,
+     "confidence": "derived from chip type",
+     "sources": []
+    }
+   ]
+  },
+  {
+   "from": "nvidia",
+   "to": "amazon",
+   "type": "chips",
+   "circular": false,
+   "records": [
+    {
+     "origin": "epoch",
+     "role": "chips",
+     "data_centre": "AWS New Albany",
+     "country": "United States",
+     "mw": 213,
+     "confidence": "derived from chip type",
+     "sources": [
+      "https://newalbanyohio.org/community-development/project-updates/",
+      "https://newalbanyohio.org/wp-content/uploads/2025/01/CD-2024-12.pdf",
+      "https://newalbanyohio.org/wp-content/uploads/2025/09/CD-2025-08.pdf"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "nvidia",
+   "to": "anthropic",
+   "type": "money",
+   "circular": true,
+   "records": [
+    {
+     "origin": "ledger",
+     "deal_type": "compute_equity",
+     "amount_usd": 15000000000,
+     "mw": null,
+     "date": "2025-11-18",
+     "status": "binding",
+     "sources": [
+      "https://blogs.microsoft.com/blog/2025/11/18/microsoft-nvidia-and-anthropic-announce-strategic-partnerships/",
+      "https://www.anthropic.com/news/microsoft-nvidia-anthropic-announce-strategic-partnerships",
+      "https://www.cnbc.com/2025/11/18/anthropic-ai-azure-microsoft-nvidia.html"
+     ]
+    },
+    {
+     "origin": "own",
+     "text": "Private placement alongside the IPO",
+     "date": "2026-11-20",
+     "checked_at_source": true,
+     "sources": [
+      "https://www.anthropic.com/news/ipo-close"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "nvidia",
+   "to": "bytedance",
+   "type": "chips",
+   "circular": false,
+   "records": [
+    {
+     "origin": "epoch",
+     "role": "chips",
+     "data_centre": "Bridge Data Centres MY06",
+     "country": "Malaysia",
+     "mw": 243,
+     "confidence": "derived from chip type",
+     "sources": [
+      "https://www.bridgedatacentres.com/bridge-data-centres-and-bca-international-to-partner-to-promote-green-data-centers-globally/",
+      "https://www.youtube.com/watch?v=n2b0ljMXyEg",
+      "https://www.mida.gov.my/media-release/bridge-data-centres-and-bytedance-celebrate-grand-opening-of-the-first-phase-hyperscale-data-centre-my06-in-johor-malaysia/"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "nvidia",
+   "to": "core42",
+   "type": "chips",
+   "circular": false,
+   "records": [
+    {
+     "origin": "epoch",
+     "role": "chips",
+     "data_centre": "Core42 Lake Mariner",
+     "country": "United States",
+     "mw": 58,
+     "confidence": "derived from chip type",
+     "sources": [
+      "https://investors.terawulf.com/news-events/press-releases/detail/99/terawulf-to-deliver-over-70-mw-of-data-center",
+      "https://investors.terawulf.com/news-events/press-releases/detail/132/terawulf-reports-fourth-quarter-and-full-year-2025-results",
+      "https://www.datacenterdynamics.com/en/news/google-offers-its-tpus-to-ai-cloud-providers-report/"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "nvidia",
+   "to": "coreweave",
+   "type": "chips",
+   "circular": false,
+   "records": [
+    {
+     "origin": "epoch",
+     "role": "chips",
+     "data_centre": "CoreWeave Denton TX",
+     "country": "United States",
+     "mw": 262,
+     "confidence": "derived from chip type",
+     "sources": [
+      "https://investors.corescientific.com/news-events/press-releases/detail/110/core-scientific-and-coreweave-announce-1-2-billion-expansion-at-denton-tx-site",
+      "https://corescientific.com/high-density-data-centers/denton-texas/",
+      "https://www.fool.com/earnings/call-transcripts/2026/03/02/core-scientific-corz-q4-2025-earnings-transcript/"
+     ]
+    },
+    {
+     "origin": "epoch",
+     "role": "chips",
+     "data_centre": "Coreweave Helios",
+     "country": "United States",
+     "mw": 132,
+     "confidence": "derived from chip type",
+     "sources": [
+      "https://investor.galaxy.com/news/news-details/2025/Galaxy-Announces-Third-Quarter-2025-Financial-Results/default.aspx",
+      "https://records.tceq.texas.gov/cs/idcplg?IdcService=TCEQ_EXTERNAL_SEARCH_GET_FILE&dID=8711478&Rendition=Web#:~:text=Galaxy%20Helios%20I%20LLC%20owns,are%20the%20basis%20of%20the",
+      "https://www.galaxy.com/data-centers"
+     ]
+    },
+    {
+     "origin": "epoch",
+     "role": "chips",
+     "data_centre": "CoreWeave Ellendale ND",
+     "country": "United States",
+     "mw": 68,
+     "confidence": "derived from chip type",
+     "sources": [
+      "https://ir.applieddigital.com/news-events/press-releases/detail/123/applied-digital-announces-250mw-ai-data-center-lease-with",
+      "https://ir.applieddigital.com/sec-filings/all-sec-filings/content/0001641172-25-013199/form8-k.htm",
+      "https://ir.applieddigital.com/news-events/press-releases/detail/157/applied-digital-delivers-second-building-at-polaris-forge-1"
+     ]
+    },
+    {
+     "origin": "epoch",
+     "role": "chips",
+     "data_centre": "CoreWeave Chester VA",
+     "country": "United States",
+     "mw": 82,
+     "confidence": "derived from chip type",
+     "sources": [
+      "https://www.datacenterdynamics.com/en/news/chirisa-secures-200-million-loan-to-fit-out-virginia-data-center-for-coreweave/",
+      "https://www.datacenterdynamics.com/en/news/blue-owl-led-jv-secures-750m-to-build-out-data-centers-for-coreweave/",
+      "https://www.datacenterdynamics.com/en/news/chirisa-offers-former-capital-one-data-center-in-virginia-to-hyperscalers/"
+     ]
+    },
+    {
+     "origin": "epoch",
+     "role": "chips",
+     "data_centre": "CoreWeave Marble NC",
+     "country": "United States",
+     "mw": 65,
+     "confidence": "derived from chip type",
+     "sources": [
+      "https://investors.corescientific.com/sec-filings/all-sec-filings/content/0001628280-26-031246/q1fy26earningsdeck.htm",
+      "https://corescientific.com/high-density-data-centers/marble-nc/",
+      "https://investors.corescientific.com/sec-filings/all-sec-filings/content/0001628280-25-023161/exhibit992-q12025earning.htm"
+     ]
+    },
+    {
+     "origin": "epoch",
+     "role": "chips",
+     "data_centre": "CoreWeave Norway",
+     "country": "Norway",
+     "mw": 42,
+     "confidence": "derived from chip type",
+     "sources": [
+      "https://bulkinfrastructure.com/newsroom/coreweave-partners-with-bulk-infrastructure",
+      "https://bulkinfrastructure.com/newsroom/bulk-data-centers-unveils-plan-for-data-center-expansion-following-unprecedented-demand",
+      "https://bulkinfrastructure.com/uploads/N01-Campus_Brochure_May24.pdf"
+     ]
+    },
+    {
+     "origin": "epoch",
+     "role": "chips",
+     "data_centre": "CoreWeave Dalton 1 & 2",
+     "country": "United States",
+     "mw": 28,
+     "confidence": "derived from chip type",
+     "sources": [
+      "https://corescientific.com/high-density-data-centers/dalton-ga-dnn1-2/",
+      "https://investors.corescientific.com/sec-filings/all-sec-filings/content/0001140361-25-039864/0001140361-25-039864.pdf",
+      "https://www.datacenterdynamics.com/en/news/core-scientific-plans-new-ai-data-centers-in-dalton-georgia/"
+     ]
+    },
+    {
+     "origin": "epoch",
+     "role": "chips",
+     "data_centre": "CoreWeave Muskogee OK",
+     "country": "United States",
+     "mw": null,
+     "confidence": "derived from chip type",
+     "sources": [
+      "https://investors.corescientific.com/news-events/press-releases/detail/99/core-scientific-and-port-muskogee-break-ground-on-100-mw-hpc-data-center",
+      "https://www.portmuskogee.com/core-scientific-and-port-muskogee-break-ground-on-100-mw-hpc-data-center/",
+      "https://applications.deq.ok.gov/permitspublic/storedpermits/9138.pdf"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "nvidia",
+   "to": "coreweave",
+   "type": "compute",
+   "circular": false,
+   "records": [
+    {
+     "origin": "own",
+     "text": "Vera Rubin NVL72 runs in the CoreWeave Cloud",
+     "date": "2026-09-30",
+     "checked_at_source": true,
+     "sources": [
+      "https://coreweave.com/news/coreweave-delivers-nvidia-vera-rubin-nvl72-performance-at-production-scale-starting-with-cognition"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "nvidia",
+   "to": "firmus",
+   "type": "chips",
+   "circular": false,
+   "records": [
+    {
+     "origin": "epoch",
+     "role": "chips",
+     "data_centre": "Southgate Melbourne",
+     "country": "Australia",
+     "mw": 41,
+     "confidence": "derived from chip type",
+     "sources": [
+      "https://firmus.co/newsroom/southgate-expansion",
+      "https://firmus.co/newsroom/firmus-signs-multi-year-agreement-with-global-hyperscale-customer-at-project-southgate",
+      "https://cdc.com/locations/melbourne/"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "nvidia",
+   "to": "g42",
+   "type": "chips",
+   "circular": true,
+   "records": [
+    {
+     "origin": "epoch",
+     "role": "chips",
+     "data_centre": "OpenAI Stargate UAE",
+     "country": "United Arab Emirates",
+     "mw": null,
+     "confidence": "derived from chip type",
+     "sources": [
+      "https://www.khaleejtimes.com/uae/stargate-uae-phase-1-in-two-years",
+      "https://khaznadatacenters.com/press-release/khazna-announces-the-uaes-first-ai-optimized-data-center-and-the-largest-in-its-portfolio-powering-the-nations-drive-toward-ai-leadership/",
+      "https://www.bloomberg.com/news/articles/2025-10-09/us-approves-several-billion-dollars-of-nvidia-nvda-ai-chip-sales-to-uae"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "nvidia",
+   "to": "g42",
+   "type": "money",
+   "circular": true,
+   "records": [
+    {
+     "origin": "epoch",
+     "role": "investor",
+     "data_centre": "OpenAI Stargate UAE",
+     "country": "United Arab Emirates",
+     "mw": null,
+     "confidence": "likely",
+     "sources": [
+      "https://www.khaleejtimes.com/uae/stargate-uae-phase-1-in-two-years",
+      "https://khaznadatacenters.com/press-release/khazna-announces-the-uaes-first-ai-optimized-data-center-and-the-largest-in-its-portfolio-powering-the-nations-drive-toward-ai-leadership/",
+      "https://www.bloomberg.com/news/articles/2025-10-09/us-approves-several-billion-dollars-of-nvidia-nvda-ai-chip-sales-to-uae"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "nvidia",
+   "to": "google",
+   "type": "chips",
+   "circular": false,
+   "records": [
+    {
+     "origin": "epoch",
+     "role": "chips",
+     "data_centre": "Goodnight",
+     "country": "United States",
+     "mw": null,
+     "confidence": "derived from chip type",
+     "sources": [
+      "https://www.co.armstrong.tx.us/upload/page/5361/Amended_Restated_Consolidated%20Second%20Property%20Tax%20Abatement%20Agreement%20%20GNDC1_ArmstrongCounty.pdf",
+      "https://drive.google.com/file/d/1ky5HhuhU8_JADNB2GziWa4WDRbTU4qtO/view?usp=sharing",
+      "https://www.tdlr.texas.gov/TABS/Search/"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "nvidia",
+   "to": "huawei",
+   "type": "chips",
+   "circular": false,
+   "records": [
+    {
+     "origin": "epoch",
+     "role": "chips",
+     "data_centre": "Huawei Wuhu",
+     "country": "China",
+     "mw": 197,
+     "confidence": "derived from chip type",
+     "sources": []
+    }
+   ]
+  },
+  {
+   "from": "nvidia",
+   "to": "meta",
+   "type": "chips",
+   "circular": false,
+   "records": [
+    {
+     "origin": "epoch",
+     "role": "chips",
+     "data_centre": "Meta Prometheus",
+     "country": "United States",
+     "mw": 676,
+     "confidence": "derived from chip type",
+     "sources": [
+      "https://engineering.fb.com/2025/09/29/data-infrastructure/metas-infrastructure-evolution-and-the-advent-of-ai/",
+      "https://drive.google.com/file/d/1Wb_BBVOnhu5UCQ8Q5d6iRIG9K_vigD8A/view?usp=sharing",
+      "https://drive.google.com/file/d/1OMbFbdNGPmfSkwVWqOAK-5pOufiKQBu1/view?usp=sharing"
+     ]
+    },
+    {
+     "origin": "epoch",
+     "role": "chips",
+     "data_centre": "Meta Rosemount",
+     "country": "United States",
+     "mw": 178,
+     "confidence": "derived from chip type",
+     "sources": [
+      "https://datacenters.atmeta.com/2024/03/hello-rosemount/",
+      "https://drive.google.com/file/d/1i2D0eMp9uc1CfRhymu69Bms5wz9q0Rkc/view?usp=sharing"
+     ]
+    },
+    {
+     "origin": "epoch",
+     "role": "chips",
+     "data_centre": "Meta Jeffersonville",
+     "country": "United States",
+     "mw": 178,
+     "confidence": "derived from chip type",
+     "sources": [
+      "https://datacenters.atmeta.com/wp-content/uploads/2025/02/Meta_s-Jeffersonville-Data-Center.pdf",
+      "https://www.turnerconstruction.com/insights/turner-construction-company-to-build-hyperscale-data-center-for-meta-in-indiana",
+      "https://drive.google.com/file/d/1RpOCS_z32qaWskhhAJL8_QjU9VSz5Eqh/view?usp=sharing"
+     ]
+    },
+    {
+     "origin": "epoch",
+     "role": "chips",
+     "data_centre": "Meta Temple",
+     "country": "United States",
+     "mw": 178,
+     "confidence": "derived from chip type",
+     "sources": [
+      "https://jedunn.com/projects/meta-temple-data-center/",
+      "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2022017728",
+      "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2026008019"
+     ]
+    },
+    {
+     "origin": "epoch",
+     "role": "chips",
+     "data_centre": "Meta Montgomery",
+     "country": "United States",
+     "mw": 153,
+     "confidence": "derived from chip type",
+     "sources": [
+      "https://datacenters.atmeta.com/2024/05/hello-montgomery/",
+      "https://datacenters.atmeta.com/2025/09/montgomery-were-growing/",
+      "https://www.henselphelps.com/meta-awards-hensel-phelps-montgomery-data-center/"
+     ]
+    },
+    {
+     "origin": "epoch",
+     "role": "chips",
+     "data_centre": "Meta Kuna",
+     "country": "United States",
+     "mw": 152,
+     "confidence": "derived from chip type",
+     "sources": [
+      "https://datacenters.atmeta.com/wp-content/uploads/2025/02/Meta_s-Kuna-Data-Center.pdf",
+      "https://puc.idaho.gov/Fileroom/PublicFiles/ELEC/IPC/IPCE2229/CaseFiles/20221114Application.pdf",
+      "https://lf-puc.idaho.gov/WebLink/DocView.aspx?dbid=0&id=73294"
+     ]
+    },
+    {
+     "origin": "epoch",
+     "role": "chips",
+     "data_centre": "Meta Cheyenne",
+     "country": "United States",
+     "mw": 152,
+     "confidence": "derived from chip type",
+     "sources": [
+      "https://datacenters.atmeta.com/2024/07/hello-cheyenne/",
+      "https://fortisconstruction.com/news/fortis-building-metas-cheyenne-campus/",
+      "https://cheyenneleads.org/meta-announces-new-data-center-a-major-investment-in-cheyenne-wyoming/"
+     ]
+    },
+    {
+     "origin": "epoch",
+     "role": "chips",
+     "data_centre": "Meta Huntsville",
+     "country": "United States",
+     "mw": 146,
+     "confidence": "derived from chip type",
+     "sources": [
+      "https://plateauexcavation.com/projects/huntsville-meta-data-center-meta-project-ferris/",
+      "https://www.prnewswire.com/news-releases/tva-announces-largest-valley-solar-installations--built-for-facebook-300743255.html"
+     ]
+    },
+    {
+     "origin": "epoch",
+     "role": "chips",
+     "data_centre": "Meta Eagle Mountain",
+     "country": "United States",
+     "mw": 133,
+     "confidence": "derived from chip type",
+     "sources": [
+      "https://www.facebook.com/EagleMountainDataCenter/posts/517902967007646",
+      "https://ukozvhzgrcnkcatjqfoo.supabase.co/storage/v1/object/public/03-00-air-construction/2026.02.05_Eagle%20Mountain%20Power%20Plant_Application_32a5238b.pdf"
+     ]
+    },
+    {
+     "origin": "epoch",
+     "role": "chips",
+     "data_centre": "Meta Aiken",
+     "country": "United States",
+     "mw": 129,
+     "confidence": "derived from chip type",
+     "sources": [
+      "https://datacenters.atmeta.com/2024/08/hello-south-carolina/",
+      "https://www.dpr.com/projects/meta-aiken-data-center-aiken-sc"
+     ]
+    },
+    {
+     "origin": "epoch",
+     "role": "chips",
+     "data_centre": "Meta Los Lunas",
+     "country": "United States",
+     "mw": 118,
+     "confidence": "derived from chip type",
+     "sources": [
+      "https://datacenters.atmeta.com/wp-content/uploads/2025/02/Meta_s-Los-Lunas-Data-Center.pdf",
+      "https://drive.google.com/file/d/1TxuazhSkiaHCd5FGKh_Syc_RsrzfV7Wd/view?usp=drive_link",
+      "https://fortisconstruction.com/project/meta-los-lunas-campus/"
+     ]
+    },
+    {
+     "origin": "epoch",
+     "role": "chips",
+     "data_centre": "Meta-QTS Hillsboro 2",
+     "country": "United States",
+     "mw": 180,
+     "confidence": "derived from chip type",
+     "sources": [
+      "https://q.com/data-centers/hillsboro-2/",
+      "https://q.com/news/avangrid-and-portland-general-electric-collaborate-with-qts-and-meta-to-build-120-mwac-solar-project-in-oregon/"
+     ]
+    },
+    {
+     "origin": "epoch",
+     "role": "chips",
+     "data_centre": "Meta Gallatin",
+     "country": "United States",
+     "mw": 87,
+     "confidence": "derived from chip type",
+     "sources": [
+      "https://datacenters.atmeta.com/wp-content/uploads/2025/02/Meta_s-Gallatin-Data-Center.pdf",
+      "https://www.gallatingetsit.com/newsroom/meta-approved-for-another-data-center-on-gallatin-campus"
+     ]
+    },
+    {
+     "origin": "epoch",
+     "role": "chips",
+     "data_centre": "Meta Sarpy",
+     "country": "United States",
+     "mw": 80,
+     "confidence": "derived from chip type",
+     "sources": [
+      "https://datacenters.atmeta.com/asset/sarpy-data-center-info-sheet/"
+     ]
+    },
+    {
+     "origin": "epoch",
+     "role": "chips",
+     "data_centre": "Meta Bowling Green",
+     "country": "United States",
+     "mw": null,
+     "confidence": "derived from chip type",
+     "sources": [
+      "https://drive.google.com/drive/folders/12Cz7AlZt4fJfWevNAWTfq8IyLfNHpajz",
+      "https://drive.google.com/file/d/1YBuaFsslxCAZxlJtSI0rXfNsFqddwaHN/view?usp=sharing",
+      "https://archive.ph/lqgZw"
+     ]
+    },
+    {
+     "origin": "epoch",
+     "role": "chips",
+     "data_centre": "Meta Hyperion",
+     "country": "United States",
+     "mw": null,
+     "confidence": "derived from chip type",
+     "sources": [
+      "https://datacenters.atmeta.com/richland-parish-data-center/",
+      "https://drive.google.com/file/d/1FLY13apaHy4hI8RNVk9n_nlJpwFHtBrB/view?usp=sharing",
+      "https://drive.google.com/file/d/1D4eUHwEuirNi0g3IU_xGOti3PcC8fcXi/view?usp=sharing"
+     ]
+    },
+    {
+     "origin": "epoch",
+     "role": "chips",
+     "data_centre": "QTS Cedar Rapids",
+     "country": "United States",
+     "mw": null,
+     "confidence": "derived from chip type",
+     "sources": [
+      "https://cdn.misoenergy.org/NEW%20LOAD%20ANNOUNCEMENTS%20IN%20MISO%20REGIONS%2012062024684954.pdf",
+      "https://www.thegazette.com/business/fast-start-to-cedar-rapids-data-center-projects/",
+      "https://corridorbusiness.com/scope-of-qts-data-project-in-cedar-rapids-continuing-to-grow/"
+     ]
+    },
+    {
+     "origin": "epoch",
+     "role": "chips",
+     "data_centre": "QTS Eagle Mountain",
+     "country": "United States",
+     "mw": null,
+     "confidence": "derived from chip type",
+     "sources": [
+      "https://q.com/data-centers/eagle-mountain/",
+      "https://daqpermitting.utah.gov/DocViewer?IntDocID=155764&contentType=application/pdf"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "nvidia",
+   "to": "microsoft",
+   "type": "chips",
+   "circular": true,
+   "records": [
+    {
+     "origin": "epoch",
+     "role": "chips",
+     "data_centre": "Microsoft Fairwater Atlanta",
+     "country": "United States",
+     "mw": 636,
+     "confidence": "derived from chip type",
+     "sources": [
+      "https://drive.google.com/file/d/1p7aY9syz319IcEuyukgIIvzmhTNKRS6p/view?usp=sharing",
+      "https://www.youtube.com/watch?v=44eWesI-174",
+      "https://openai.com/index/mrc-supercomputer-networking/"
+     ]
+    },
+    {
+     "origin": "epoch",
+     "role": "chips",
+     "data_centre": "Microsoft Fairwater Wisconsin",
+     "country": "United States",
+     "mw": 369,
+     "confidence": "derived from chip type",
+     "sources": [
+      "https://blogs.microsoft.com/blog/2025/09/18/inside-the-worlds-most-powerful-ai-datacenter/",
+      "https://blogs.microsoft.com/on-the-issues/2025/09/18/made-in-wisconsin-the-worlds-most-powerful-ai-datacenter/",
+      "https://drive.google.com/file/d/1azyXnreQBuYEqX2oaSUgePDGCMneez5Z/view?usp=sharing"
+     ]
+    },
+    {
+     "origin": "epoch",
+     "role": "chips",
+     "data_centre": "Microsoft Goodyear",
+     "country": "United States",
+     "mw": 202,
+     "confidence": "derived from chip type",
+     "sources": [
+      "https://gis.maricopa.gov/aqd/recordsviewer/#",
+      "https://edms.maricopa.gov/aq/api/Document/AQizTh7Ek3Odb1UYnAFQc%C3%81Z0k59aCsu4%C3%890gw6xcPqnhTfYtG7scD%C3%89BewWyX4qdzXFk%C3%81xL9%C3%89VthN71ODAxZuKKeU%3D/",
+      "https://newsletter.semianalysis.com/p/microsofts-ai-strategy-deconstructed"
+     ]
+    },
+    {
+     "origin": "epoch",
+     "role": "chips",
+     "data_centre": "Microsoft Project Osmium",
+     "country": "United States",
+     "mw": 190,
+     "confidence": "derived from chip type",
+     "sources": [
+      "https://newsletter.semianalysis.com/p/microsofts-ai-strategy-deconstructed",
+      "https://www.datacenterdynamics.com/en/news/microsoft-granted-permit-for-new-data-center-in-des-moines-iowa/",
+      "https://cdn.misoenergy.org/NEW%20LOAD%20ANNOUNCEMENTS%20IN%20MISO%20REGIONS%2012062024684954.pdf"
+     ]
+    },
+    {
+     "origin": "epoch",
+     "role": "chips",
+     "data_centre": "Microsoft SAT40",
+     "country": "United States",
+     "mw": 75,
+     "confidence": "derived from chip type",
+     "sources": [
+      "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2023013247",
+      "https://www.tdlr.texas.gov/TABS/Search/Project/EABPRJB8824650"
+     ]
+    },
+    {
+     "origin": "epoch",
+     "role": "chips",
+     "data_centre": "Microsoft SAT14",
+     "country": "United States",
+     "mw": 47,
+     "confidence": "derived from chip type",
+     "sources": [
+      "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2021019142",
+      "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2021019471",
+      "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2021019588"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "nvidia",
+   "to": "microsoft",
+   "type": "money",
+   "circular": true,
+   "records": [
+    {
+     "origin": "epoch",
+     "role": "investor",
+     "data_centre": "Crusoe Abilene Expansion",
+     "country": "United States",
+     "mw": null,
+     "confidence": "confident",
+     "sources": [
+      "https://www.bloomberg.com/news/articles/2026-03-06/oracle-and-openai-end-plans-to-expand-flagship-data-center",
+      "https://www.tceq.texas.gov/assets/public/permitting/air/reports/applications/400428-ac.pdf",
+      "https://www.aterio.io/blog/stargate-files-for-phase-3-expansion-in-abilene"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "nvidia",
+   "to": "mistral",
+   "type": "chips",
+   "circular": true,
+   "records": [
+    {
+     "origin": "epoch",
+     "role": "chips",
+     "data_centre": "Mistral Bruyères-le-Châtel",
+     "country": "France",
+     "mw": 31,
+     "confidence": "derived from chip type",
+     "sources": [
+      "https://mistral.ai/products/compute/",
+      "https://techcrunch.com/2026/03/30/mistral-ai-raises-830m-in-debt-to-set-up-a-data-center-near-paris/",
+      "https://baxtel.com/data-center/eclairion-bruyeres-le-chatel"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "nvidia",
+   "to": "mistral",
+   "type": "money",
+   "circular": true,
+   "records": [
+    {
+     "origin": "own",
+     "text": "Existing investor, took part in the Series D",
+     "date": "2026-09-08",
+     "checked_at_source": true,
+     "sources": [
+      "https://mistral.ai/news/mistral-makes-sovereign-open-weight-ai-to-frontier/"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "nvidia",
+   "to": "nebius",
+   "type": "chips",
+   "circular": false,
+   "records": [
+    {
+     "origin": "epoch",
+     "role": "chips",
+     "data_centre": "Microsoft-Nebius New Jersey",
+     "country": "United States",
+     "mw": 50,
+     "confidence": "derived from chip type",
+     "sources": [
+      "https://nebius.com/newsroom/nebius-accelerates-us-expansion-adding-up-to-300-mw-capacity-at-new-data-center-in-new-jersey",
+      "https://datacentremagazine.com/articles/dataone-and-nebius-partner-for-new-300mw-ai-data-centre",
+      "https://www.tomshardware.com/tech-industry/artificial-intelligence/microsoft-inks-usd33-billion-in-deals-with-neoclouds-like-nebius-coreweave-nebius-deal-alone-secures-100-000-nvidia-gb300-chips-for-internal-use"
+     ]
+    },
+    {
+     "origin": "epoch",
+     "role": "chips",
+     "data_centre": "Nebius Mantsala",
+     "country": "Finland",
+     "mw": 75,
+     "confidence": "derived from chip type",
+     "sources": [
+      "https://nebius.com/newsroom/nebius-to-triple-capacity-at-finland-data-center-to-75-mw",
+      "https://nebius.com/blog/posts/first-live-nvidia-gb300-nvl72-deployment-in-europe"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "nvidia",
+   "to": "nscale",
+   "type": "chips",
+   "circular": false,
+   "records": [
+    {
+     "origin": "epoch",
+     "role": "chips",
+     "data_centre": "Start Campus Sines Data Campus",
+     "country": "Portugal",
+     "mw": 33,
+     "confidence": "derived from chip type",
+     "sources": [
+      "https://www.startcampus.pt/sines",
+      "https://23712035.hs-sites.com/hubfs/SINES%20DC_1.2%20GW%20DC%20Campus_V2.pdf?hsCtaAttrib=194868835084",
+      "https://lp.startcampus.pt/start-campus-hosts-eus-first-nvidia-gb300-chips-with-nscale-for-microsoft"
+     ]
+    },
+    {
+     "origin": "epoch",
+     "role": "chips",
+     "data_centre": "Nscale Keflavik",
+     "country": "Iceland",
+     "mw": 5.11,
+     "confidence": "derived from chip type",
+     "sources": [
+      "https://www.nscale.com/press-releases/nscale-and-verne",
+      "https://www.nscale.com/blog/nscale-achieves-nvidia-exemplar-cloud-status-on-nvidia-gb300-nvl72",
+      "https://www.verne.co/iceland"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "nvidia",
+   "to": "openai",
+   "type": "money",
+   "circular": true,
+   "records": [
+    {
+     "origin": "ledger",
+     "deal_type": "backstop_guarantee",
+     "amount_usd": 105000000000,
+     "mw": 4250,
+     "date": "2026-08-17",
+     "status": "binding",
+     "sources": [
+      "https://nvidianews.nvidia.com/news/nvidia-guarantees-sb-energy-s-ports-pike-technology-campus-in-ohio-to-exclusively-host-nvidia-ai-compute",
+      "https://www.cnbc.com/2026/08/17/nvidia-financing-open-ai-data-center-ohio.html",
+      "https://www.bloomberg.com/news/articles/2026-08-17/nvidia-to-invest-up-to-105-billion-for-openai-data-center-in-ohio",
+      "https://www.techtimes.com/articles/324812/20260818/nvidia-filed-105b-ohio-guarantee-not-250b-sec-disclosure-corrects-july-reports.htm"
+     ]
+    },
+    {
+     "origin": "ledger",
+     "deal_type": "compute_equity",
+     "amount_usd": 100000000000,
+     "mw": 10000,
+     "date": "2025-09-22",
+     "status": "loi_mou",
+     "sources": [
+      "https://nvidianews.nvidia.com/news/openai-and-nvidia-announce-strategic-partnership-to-deploy-10gw-of-nvidia-systems",
+      "https://openai.com/index/openai-nvidia-systems-partnership/",
+      "https://www.datacenterdynamics.com/en/news/openai-signs-loi-to-deploy-at-least-10gw-of-ai-data-centers-with-nvidia-hardware-nvidia-to-invest-up-to-100bn-in-openai/"
+     ]
+    },
+    {
+     "origin": "own",
+     "text": "Funding round of March 2026",
+     "date": "2026-03-31",
+     "checked_at_source": false,
+     "sources": [
+      "https://openai.com/index/accelerating-the-next-phase-ai/"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "nvidia",
+   "to": "oracle",
+   "type": "chips",
+   "circular": false,
+   "records": [
+    {
+     "origin": "epoch",
+     "role": "chips",
+     "data_centre": "OpenAI Stargate Abilene",
+     "country": "United States",
+     "mw": 824,
+     "confidence": "derived from chip type",
+     "sources": [
+      "https://drive.google.com/file/d/1oHWA9vmpvFOh-LvDy5fgq_wq5ITuxd1r/view?usp=sharing",
+      "https://drive.google.com/file/d/1FgfX6hqojlBtqNXJHjzJmnwWAMx4_M0b/view?usp=sharing",
+      "https://www.mortenson.com/projects/abilene-data-center-development"
+     ]
+    },
+    {
+     "origin": "epoch",
+     "role": "chips",
+     "data_centre": "Oracle Batam",
+     "country": "Indonesia",
+     "mw": 72,
+     "confidence": "derived from chip type",
+     "sources": [
+      "https://www.linkedin.com/posts/digitaltransformation-datacenter-ugcPost-7264614420276744194-aQSa/",
+      "https://docs.oracle.com/en-us/iaas/releasenotes/oci/new-region-batam.htm",
+      "https://www.datacenterdynamics.com/en/news/oracle-establishes-cloud-presence-in-indonesia/"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "nvidia",
+   "to": "spacexai",
+   "type": "chips",
+   "circular": false,
+   "records": [
+    {
+     "origin": "epoch",
+     "role": "chips",
+     "data_centre": "Colossus 2",
+     "country": "United States",
+     "mw": 1246,
+     "confidence": "derived from chip type",
+     "sources": [
+      "https://www.wsj.com/tech/elon-musk-xai-memphis-tennessee-power-dec4c70d",
+      "https://x.com/elonmusk/status/1947701807389515912",
+      "https://www.mlgw.com/images/content/files/pdf/new/5-5-25%20xAI%20Update.pdf#page=4"
+     ]
+    },
+    {
+     "origin": "epoch",
+     "role": "chips",
+     "data_centre": "Colossus 1",
+     "country": "United States",
+     "mw": 340,
+     "confidence": "derived from chip type",
+     "sources": [
+      "https://drive.google.com/file/d/17WAFThn95X85ebzA_e19R1zYycwFzAl2/view?usp=sharing",
+      "https://www.scribd.com/document/883601734/01156-01PC-070225-Permit",
+      "https://cdn.arstechnica.net/wp-content/uploads/2025/07/NAACP-and-YGGs-xAI-Air-Permit-Appeal-7-15-2025.pdf"
+     ]
+    },
+    {
+     "origin": "epoch",
+     "role": "chips",
+     "data_centre": "xAI QTS Atlanta",
+     "country": "United States",
+     "mw": 17.32971,
+     "confidence": "derived from chip type",
+     "sources": [
+      "https://www.developfultoncounty.com/meetings-and-minutes_239_547601452.pdf",
+      "https://www.businessinsider.com/xai-elon-musk-x-new-atlanta-data-center-2025-2",
+      "https://fortune.com/2025/01/24/elon-musk-xai-sharing-x-equipment-gpus-datacenter-georgia-tax-breaks-documents/"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "openai",
+   "to": "oracle",
+   "type": "money",
+   "circular": true,
+   "records": [
+    {
+     "origin": "epoch",
+     "role": "investor",
+     "data_centre": "OpenAI Stargate Abilene",
+     "country": "United States",
+     "mw": 824,
+     "confidence": "confident",
+     "sources": [
+      "https://drive.google.com/file/d/1oHWA9vmpvFOh-LvDy5fgq_wq5ITuxd1r/view?usp=sharing",
+      "https://drive.google.com/file/d/1FgfX6hqojlBtqNXJHjzJmnwWAMx4_M0b/view?usp=sharing",
+      "https://www.mortenson.com/projects/abilene-data-center-development"
+     ]
+    },
+    {
+     "origin": "epoch",
+     "role": "investor",
+     "data_centre": "OpenAI Stargate Shackelford",
+     "country": "United States",
+     "mw": null,
+     "confidence": "confident",
+     "sources": [
+      "https://vantage-dc.com/data-center-locations/north-america/shackelford-county-tx",
+      "https://openai.com/index/five-new-stargate-sites/",
+      "https://web.archive.org/web/20260226203340/https://www.linkedin.com/posts/vantage-data-centers_ai-digitalinfrastructure-stargate-activity-7405254667062124544-FOcd/?rcm=ACoAAAmuuF4BvsgagH4Z8-Z8-0LaBPPY6467cAs"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "openai",
+   "to": "reve",
+   "type": "money",
+   "circular": false,
+   "records": [
+    {
+     "origin": "own",
+     "text": "Stake in Reve",
+     "date": "2026-07-27",
+     "checked_at_source": true,
+     "sources": [
+      "https://blog.reve.com/posts/a-new-chapter-for-reve/"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "oracle",
+   "to": "g42",
+   "type": "money",
+   "circular": false,
+   "records": [
+    {
+     "origin": "epoch",
+     "role": "investor",
+     "data_centre": "OpenAI Stargate UAE",
+     "country": "United Arab Emirates",
+     "mw": null,
+     "confidence": "likely",
+     "sources": [
+      "https://www.khaleejtimes.com/uae/stargate-uae-phase-1-in-two-years",
+      "https://khaznadatacenters.com/press-release/khazna-announces-the-uaes-first-ai-optimized-data-center-and-the-largest-in-its-portfolio-powering-the-nations-drive-toward-ai-leadership/",
+      "https://www.bloomberg.com/news/articles/2025-10-09/us-approves-several-billion-dollars-of-nvidia-nvda-ai-chip-sales-to-uae"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "oracle",
+   "to": "meta",
+   "type": "compute",
+   "circular": false,
+   "records": [
+    {
+     "origin": "ledger",
+     "deal_type": "cloud_services",
+     "amount_usd": null,
+     "mw": null,
+     "date": "2025-10-16",
+     "status": "binding",
+     "sources": [
+      "https://www.cnbc.com/2025/10/16/oracle-confirms-meta-cloud-deal-.html",
+      "https://www.bloomberg.com/news/articles/2025-09-19/oracle-in-talks-with-meta-on-20-billion-ai-cloud-computing-deal",
+      "https://www.datacenterdynamics.com/en/news/meta-in-talks-to-sign-20bn-oracle-cloud-deal-report/"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "oracle",
+   "to": "openai",
+   "type": "compute",
+   "circular": true,
+   "records": [
+    {
+     "origin": "ledger",
+     "deal_type": "cloud_services",
+     "amount_usd": 300000000000,
+     "mw": 4500,
+     "date": "2025-09-10",
+     "status": "binding",
+     "sources": [
+      "https://www.bloomberg.com/news/features/2025-12-12/oracle-s-300-billion-openai-deal-has-investors-worried-about-its-ai-spending",
+      "https://www.cnbc.com/2025/09/13/openai-spending-spree-powering-much-of-tech-oracle-latest-example.html",
+      "https://www.oracle.com/news/announcement/q1fy26-earnings-release-2025-09-09/",
+      "https://www.bloomberg.com/news/articles/2026-03-06/oracle-and-openai-end-plans-to-expand-flagship-data-center",
+      "https://www.datacenterdynamics.com/en/news/openai-signs-300bn-cloud-deal-with-oracle-report/"
+     ]
+    },
+    {
+     "origin": "ledger",
+     "deal_type": "build_contract",
+     "amount_usd": 500000000000,
+     "mw": 10000,
+     "date": "2025-01-21",
+     "status": "framework",
+     "sources": [
+      "https://openai.com/index/announcing-the-stargate-project/",
+      "https://group.softbank/en/news/press/20250122",
+      "https://www.spglobal.com/market-intelligence/en/news-insights/research/softbabnk-openai-oracle-and-mgx-commit-to-100b-for-stargate-ai-infrastructure"
+     ]
+    },
+    {
+     "origin": "epoch",
+     "role": "user",
+     "data_centre": "OpenAI Stargate Abilene",
+     "country": "United States",
+     "mw": 824,
+     "confidence": "confident",
+     "sources": [
+      "https://drive.google.com/file/d/1oHWA9vmpvFOh-LvDy5fgq_wq5ITuxd1r/view?usp=sharing",
+      "https://drive.google.com/file/d/1FgfX6hqojlBtqNXJHjzJmnwWAMx4_M0b/view?usp=sharing",
+      "https://www.mortenson.com/projects/abilene-data-center-development"
+     ]
+    },
+    {
+     "origin": "epoch",
+     "role": "user",
+     "data_centre": "OpenAI Stargate Michigan",
+     "country": "United States",
+     "mw": null,
+     "confidence": "confident",
+     "sources": [
+      "https://www.related-digital.com/michigan",
+      "https://www.michigan.gov/mpsc/commission/news-releases/2025/12/18/mpsc-approves-dte-electric-energy-contracts-for-data-center",
+      "https://drive.google.com/file/d/16ZucHKYmld7dLApSXNtbknOyagSn5E-r/view?usp=sharing"
+     ]
+    },
+    {
+     "origin": "epoch",
+     "role": "user",
+     "data_centre": "OpenAI Stargate New Mexico",
+     "country": "United States",
+     "mw": null,
+     "confidence": "confident",
+     "sources": [
+      "https://projectjupitertogether.com/",
+      "https://drive.google.com/file/d/1vVKvPogq2TkeFn7ibnp0GNqz8aB4tZXz/view?usp=sharing",
+      "https://www.oracle.com/news/announcement/oracle-borderplex-and-bloom-energy-to-power-project-jupiter-with-fuel-cell-technology-2026-04-27/"
+     ]
+    },
+    {
+     "origin": "epoch",
+     "role": "user",
+     "data_centre": "OpenAI Stargate Shackelford",
+     "country": "United States",
+     "mw": null,
+     "confidence": "confident",
+     "sources": [
+      "https://vantage-dc.com/data-center-locations/north-america/shackelford-county-tx",
+      "https://openai.com/index/five-new-stargate-sites/",
+      "https://web.archive.org/web/20260226203340/https://www.linkedin.com/posts/vantage-data-centers_ai-digitalinfrastructure-stargate-activity-7405254667062124544-FOcd/?rcm=ACoAAAmuuF4BvsgagH4Z8-Z8-0LaBPPY6467cAs"
+     ]
+    },
+    {
+     "origin": "epoch",
+     "role": "user",
+     "data_centre": "OpenAI Stargate Wisconsin",
+     "country": "United States",
+     "mw": null,
+     "confidence": "confident",
+     "sources": [
+      "https://vantage-dc.com/data-center-locations/north-america/port-washington-wisconsin",
+      "https://drive.google.com/file/d/1ft2ZzqAYZtsTqMwyML4eo_EFYuclVxE6/view?usp=sharing"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "oracle",
+   "to": "tencent",
+   "type": "compute",
+   "circular": false,
+   "records": [
+    {
+     "origin": "epoch",
+     "role": "user",
+     "data_centre": "Oracle Batam",
+     "country": "Indonesia",
+     "mw": 72,
+     "confidence": "speculative",
+     "sources": [
+      "https://www.linkedin.com/posts/digitaltransformation-datacenter-ugcPost-7264614420276744194-aQSa/",
+      "https://docs.oracle.com/en-us/iaas/releasenotes/oci/new-region-batam.htm",
+      "https://www.datacenterdynamics.com/en/news/oracle-establishes-cloud-presence-in-indonesia/"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "portland-general-electric",
+   "to": "meta",
+   "type": "power",
+   "circular": false,
+   "records": [
+    {
+     "origin": "epoch",
+     "role": "power",
+     "data_centre": "Meta-QTS Hillsboro 2",
+     "country": "United States",
+     "mw": 180,
+     "confidence": "likely",
+     "sources": [
+      "https://q.com/data-centers/hillsboro-2/",
+      "https://q.com/news/avangrid-and-portland-general-electric-collaborate-with-qts-and-meta-to-build-120-mwac-solar-project-in-oregon/"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "qualcomm",
+   "to": "amazon",
+   "type": "chips",
+   "circular": false,
+   "records": [
+    {
+     "origin": "ledger",
+     "deal_type": "chip_purchase",
+     "amount_usd": 60000000000,
+     "mw": null,
+     "date": "2026-09-08",
+     "status": "binding",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/804328/000110465926105718/tm2623289d1_8k.htm",
+      "https://www.qualcomm.com/news/releases/2026/09/qualcomm-announces-multi-generational-product-collaboration-with",
+      "https://www.cnbc.com/2026/09/08/qualcomm-amazon-data-center-infrastructure-deal.html",
+      "https://www.bloomberg.com/news/articles/2026-09-08/qualcomm-signs-deal-to-provide-amazon-with-custom-ai-chips"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "riot",
+   "to": "anthropic",
+   "type": "compute",
+   "circular": false,
+   "records": [
+    {
+     "origin": "ledger",
+     "deal_type": "capacity_lease",
+     "amount_usd": 28000000000,
+     "mw": 910,
+     "date": "2026-11-04",
+     "status": "binding",
+     "sources": [
+      "https://www.riotplatforms.com/riot-platforms-reports-third-quarter-2026-financial-results-and-strategic-highlights/",
+      "https://www.sec.gov/Archives/edgar/data/0001167419/000110465926122368/riot-ex99d1.htm",
+      "https://bitcoinmagazine.com/news/riot-names-anthropic-texas-lease"
+     ]
+    },
+    {
+     "origin": "ledger",
+     "deal_type": "capacity_lease",
+     "amount_usd": 9100000000,
+     "mw": 191,
+     "date": "2026-08-10",
+     "status": "binding",
+     "sources": [
+      "https://www.riotplatforms.com/riot-platforms-reports-second-quarter-2026-financial-results-and-strategic-highlights/",
+      "https://www.bloomberg.com/news/articles/2026-08-11/anthropic-strikes-9-billion-deal-with-cloud-computing-firm-riot",
+      "https://www.cnbc.com/2026/08/11/riot-platforms-signs-anthropic-deal-as-miners-shift-to-ai-infrastructure-.html"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "samsung",
+   "to": "nvidia",
+   "type": "chips",
+   "circular": false,
+   "records": [
+    {
+     "origin": "own",
+     "text": "Foundry production of semiconductor wafers (second foundry)",
+     "date": "2026-02-25",
+     "checked_at_source": true,
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm"
+     ]
+    },
+    {
+     "origin": "own",
+     "text": "Supply of HBM memory (HBM3E, HBM4)",
+     "date": "2025-10-30",
+     "checked_at_source": true,
+     "sources": [
+      "https://nvidianews.nvidia.com/news/samsung-ai-factory"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "samsung",
+   "to": "qualcomm",
+   "type": "chips",
+   "circular": false,
+   "records": [
+    {
+     "origin": "own",
+     "text": "Foundry supply of integrated circuits",
+     "date": "2026-11-04",
+     "checked_at_source": true,
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/804328/000080432826000128/qcom-20260927.htm"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "sb-energy",
+   "to": "openai",
+   "type": "compute",
+   "circular": true,
+   "records": [
+    {
+     "origin": "ledger",
+     "deal_type": "capacity_lease",
+     "amount_usd": 439000000000,
+     "mw": 8800,
+     "date": "2026-09-02",
+     "status": "binding",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/2133037/000162828026059639/sbenergy-sx1.htm",
+      "https://finance.yahoo.com/technology/ai/articles/softbank-8217-sb-energy-ipo-145941881.html",
+      "https://www.latitudemedia.com/news/under-the-hood-of-sb-energys-ipo-filing/"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "sb-energy",
+   "to": "softbank",
+   "type": "compute",
+   "circular": true,
+   "records": [
+    {
+     "origin": "ledger",
+     "deal_type": "capacity_lease",
+     "amount_usd": 439000000000,
+     "mw": 8800,
+     "date": "2026-09-02",
+     "status": "binding",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/2133037/000162828026059639/sbenergy-sx1.htm",
+      "https://finance.yahoo.com/technology/ai/articles/softbank-8217-sb-energy-ipo-145941881.html",
+      "https://www.latitudemedia.com/news/under-the-hood-of-sb-energys-ipo-filing/"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "serena",
+   "to": "google",
+   "type": "power",
+   "circular": false,
+   "records": [
+    {
+     "origin": "epoch",
+     "role": "power",
+     "data_centre": "Goodnight",
+     "country": "United States",
+     "mw": null,
+     "confidence": "speculative",
+     "sources": [
+      "https://www.co.armstrong.tx.us/upload/page/5361/Amended_Restated_Consolidated%20Second%20Property%20Tax%20Abatement%20Agreement%20%20GNDC1_ArmstrongCounty.pdf",
+      "https://drive.google.com/file/d/1ky5HhuhU8_JADNB2GziWa4WDRbTU4qtO/view?usp=sharing",
+      "https://www.tdlr.texas.gov/TABS/Search/"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "shell-energy-europe",
+   "to": "google",
+   "type": "power",
+   "circular": false,
+   "records": [
+    {
+     "origin": "epoch",
+     "role": "power",
+     "data_centre": "Google Waltham Cross",
+     "country": "United Kingdom",
+     "mw": 88,
+     "confidence": "confident",
+     "sources": [
+      "https://datacenters.google/locations/waltham-cross/",
+      "https://www.googlecloudpresscorner.com/2025-09-16-Google-Opens-Waltham-Cross-Data-Centre-as-Part-of-Two-year-GBP5-Billion-Investment-in-the-UK-to-Help-Power-its-AI-Economy",
+      "https://www.broxbourne.gov.uk/downloads/file/51/project-saracen-scoping-report-for-submission-full-13-08-18-compressed-v2"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "sk-hynix",
+   "to": "nvidia",
+   "type": "chips",
+   "circular": false,
+   "records": [
+    {
+     "origin": "own",
+     "text": "Supply of memory chips",
+     "date": "2026-02-25",
+     "checked_at_source": true,
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm"
+     ]
+    },
+    {
+     "origin": "own",
+     "text": "Long-term partnership for AI memory including HBM",
+     "date": "2026-07-24",
+     "checked_at_source": true,
+     "sources": [
+      "https://nvidianews.nvidia.com/news/sk-group-and-nvidia-expand-strategic-partnership-across-ai-factories-and-next-generation-memory"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "softbank",
+   "to": "g42",
+   "type": "money",
+   "circular": false,
+   "records": [
+    {
+     "origin": "epoch",
+     "role": "investor",
+     "data_centre": "OpenAI Stargate UAE",
+     "country": "United Arab Emirates",
+     "mw": null,
+     "confidence": "likely",
+     "sources": [
+      "https://www.khaleejtimes.com/uae/stargate-uae-phase-1-in-two-years",
+      "https://khaznadatacenters.com/press-release/khazna-announces-the-uaes-first-ai-optimized-data-center-and-the-largest-in-its-portfolio-powering-the-nations-drive-toward-ai-leadership/",
+      "https://www.bloomberg.com/news/articles/2025-10-09/us-approves-several-billion-dollars-of-nvidia-nvda-ai-chip-sales-to-uae"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "softbank",
+   "to": "openai",
+   "type": "money",
+   "circular": true,
+   "records": [
+    {
+     "origin": "ledger",
+     "deal_type": "build_contract",
+     "amount_usd": 500000000000,
+     "mw": 10000,
+     "date": "2025-01-21",
+     "status": "framework",
+     "sources": [
+      "https://openai.com/index/announcing-the-stargate-project/",
+      "https://group.softbank/en/news/press/20250122",
+      "https://www.spglobal.com/market-intelligence/en/news-insights/research/softbabnk-openai-oracle-and-mgx-commit-to-100b-for-stargate-ai-infrastructure"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "softbank",
+   "to": "openai",
+   "type": "compute",
+   "circular": true,
+   "records": [
+    {
+     "origin": "epoch",
+     "role": "user",
+     "data_centre": "OpenAI Stargate Lordstown",
+     "country": "United States",
+     "mw": null,
+     "confidence": "confident",
+     "sources": [
+      "https://www.datacenterdynamics.com/en/news/openai-announces-five-more-us-stargate-data-centers-with-oracle-and-softbank/",
+      "https://drive.google.com/file/d/1VfWvb9unUXZs3u4zwBjZjQwtsu91y8i9/view?usp=drivesdk",
+      "https://drive.google.com/file/d/1xl4Ql2jdmKhcYFhn43ymM2TJ56Z8cInL/view?usp=drivesdk"
+     ]
+    },
+    {
+     "origin": "epoch",
+     "role": "user",
+     "data_centre": "OpenAI Stargate Milam",
+     "country": "United States",
+     "mw": null,
+     "confidence": "confident",
+     "sources": [
+      "https://www.datacenterdynamics.com/en/news/softbanks-sb-energy-to-build-and-operate-openais-12gw-stargate-data-center-in-milam-county-texas/",
+      "https://sbenergy.com/openai-and-softbank-group-partner-with-sb-energy/",
+      "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2026017746"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "softbank",
+   "to": "oracle",
+   "type": "money",
+   "circular": false,
+   "records": [
+    {
+     "origin": "epoch",
+     "role": "investor",
+     "data_centre": "OpenAI Stargate Abilene",
+     "country": "United States",
+     "mw": 824,
+     "confidence": "confident",
+     "sources": [
+      "https://drive.google.com/file/d/1oHWA9vmpvFOh-LvDy5fgq_wq5ITuxd1r/view?usp=sharing",
+      "https://drive.google.com/file/d/1FgfX6hqojlBtqNXJHjzJmnwWAMx4_M0b/view?usp=sharing",
+      "https://www.mortenson.com/projects/abilene-data-center-development"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "spacexai",
+   "to": "anthropic",
+   "type": "compute",
+   "circular": false,
+   "records": [
+    {
+     "origin": "ledger",
+     "deal_type": "cloud_services",
+     "amount_usd": 120500000000,
+     "mw": null,
+     "date": "2026-10-26",
+     "status": "binding",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+      "https://fortune.com/2026/10/26/anthropics-s1-ipo-reveals-the-inner-workings-of-its-fast-evolving-compute-strategy/",
+      "https://gizmodo.com/anthropics-deal-with-elon-musks-spacexai-is-even-bigger-than-we-knew-ipo-filing-shows-2000830618"
+     ]
+    },
+    {
+     "origin": "epoch",
+     "role": "user",
+     "data_centre": "Colossus 2",
+     "country": "United States",
+     "mw": 1246,
+     "confidence": "confident",
+     "sources": [
+      "https://www.wsj.com/tech/elon-musk-xai-memphis-tennessee-power-dec4c70d",
+      "https://x.com/elonmusk/status/1947701807389515912",
+      "https://www.mlgw.com/images/content/files/pdf/new/5-5-25%20xAI%20Update.pdf#page=4"
+     ]
+    },
+    {
+     "origin": "epoch",
+     "role": "user",
+     "data_centre": "Colossus 1",
+     "country": "United States",
+     "mw": 340,
+     "confidence": "confident",
+     "sources": [
+      "https://drive.google.com/file/d/17WAFThn95X85ebzA_e19R1zYycwFzAl2/view?usp=sharing",
+      "https://www.scribd.com/document/883601734/01156-01PC-070225-Permit",
+      "https://cdn.arstechnica.net/wp-content/uploads/2025/07/NAACP-and-YGGs-xAI-Air-Permit-Appeal-7-15-2025.pdf"
+     ]
+    },
+    {
+     "origin": "own",
+     "text": "GPU capacity at SpaceX, the parent company",
+     "date": "2026-05-28",
+     "checked_at_source": true,
+     "sources": [
+      "https://www.anthropic.com/news/series-h"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "spacexai",
+   "to": "cursor",
+   "type": "money",
+   "circular": true,
+   "records": [
+    {
+     "origin": "own",
+     "text": "SpaceX, the parent company, acquired Anysphere (Cursor)",
+     "date": "2026-08-14",
+     "checked_at_source": true,
+     "sources": [
+      "https://cursor.com/blog/joining-spacex"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "spacexai",
+   "to": "cursor",
+   "type": "compute",
+   "circular": true,
+   "records": [
+    {
+     "origin": "epoch",
+     "role": "user",
+     "data_centre": "Colossus 2",
+     "country": "United States",
+     "mw": 1246,
+     "confidence": "confident",
+     "sources": [
+      "https://www.wsj.com/tech/elon-musk-xai-memphis-tennessee-power-dec4c70d",
+      "https://x.com/elonmusk/status/1947701807389515912",
+      "https://www.mlgw.com/images/content/files/pdf/new/5-5-25%20xAI%20Update.pdf#page=4"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "spacexai",
+   "to": "google",
+   "type": "compute",
+   "circular": false,
+   "records": [
+    {
+     "origin": "ledger",
+     "deal_type": "cloud_services",
+     "amount_usd": 30000000000,
+     "mw": null,
+     "date": "2026-06-05",
+     "status": "binding",
+     "sources": [
+      "https://www.cnbc.com/2026/06/05/google-to-pay-spacex-920-million-a-month-for-xai-compute-capacity.html",
+      "https://www.datacenterdynamics.com/en/news/google-to-pay-920-million-to-spacex-monthly-for-ai-capacity/"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "spacexai",
+   "to": "reflection",
+   "type": "compute",
+   "circular": true,
+   "records": [
+    {
+     "origin": "ledger",
+     "deal_type": "cloud_services",
+     "amount_usd": 6300000000,
+     "mw": null,
+     "date": "2026-06-22",
+     "status": "binding",
+     "sources": [
+      "https://www.cnbc.com/2026/06/22/spacex-ai-colossus-data-center-reflection.html",
+      "https://www.datacenterdynamics.com/en/news/spacex-secures-63bn-compute-capacity-deal-from-ai-startup-reflection/"
+     ]
+    },
+    {
+     "origin": "epoch",
+     "role": "user",
+     "data_centre": "Colossus 2",
+     "country": "United States",
+     "mw": 1246,
+     "confidence": "confident",
+     "sources": [
+      "https://www.wsj.com/tech/elon-musk-xai-memphis-tennessee-power-dec4c70d",
+      "https://x.com/elonmusk/status/1947701807389515912",
+      "https://www.mlgw.com/images/content/files/pdf/new/5-5-25%20xAI%20Update.pdf#page=4"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "tennessee-valley-authority",
+   "to": "meta",
+   "type": "power",
+   "circular": false,
+   "records": [
+    {
+     "origin": "epoch",
+     "role": "power",
+     "data_centre": "Meta Huntsville",
+     "country": "United States",
+     "mw": 146,
+     "confidence": "confident",
+     "sources": [
+      "https://plateauexcavation.com/projects/huntsville-meta-data-center-meta-project-ferris/",
+      "https://www.prnewswire.com/news-releases/tva-announces-largest-valley-solar-installations--built-for-facebook-300743255.html"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "terawulf",
+   "to": "anthropic",
+   "type": "compute",
+   "circular": false,
+   "records": [
+    {
+     "origin": "ledger",
+     "deal_type": "capacity_lease",
+     "amount_usd": 19000000000,
+     "mw": 401,
+     "date": "2026-07-06",
+     "status": "binding",
+     "sources": [
+      "https://investors.terawulf.com/news-events/press-releases/detail/142/terawulf-announces-anthropic-lease-at-justified-data-campus-and-sale-of-majority-interest-in-abernathy-joint-venture-to-fluidstack",
+      "https://www.cnbc.com/2026/07/06/anthropic-terawulf-data-center-ai.html",
+      "https://www.sec.gov/Archives/edgar/data/1083301/000162828026069810/wulf-20261104.htm"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "tsmc",
+   "to": "amd",
+   "type": "chips",
+   "circular": false,
+   "records": [
+    {
+     "origin": "own",
+     "text": "Wafer production for HPC, FPGA and adaptive SoC products",
+     "date": "2026-02-04",
+     "checked_at_source": true,
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "tsmc",
+   "to": "anthropic",
+   "type": "money",
+   "circular": false,
+   "records": [
+    {
+     "origin": "own",
+     "text": "Private placement alongside the IPO, via TSMC Partners",
+     "date": "2026-11-20",
+     "checked_at_source": true,
+     "sources": [
+      "https://www.anthropic.com/news/ipo-close"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "tsmc",
+   "to": "broadcom",
+   "type": "chips",
+   "circular": false,
+   "records": [
+    {
+     "origin": "own",
+     "text": "Outsourced front-end wafer manufacturing",
+     "date": "2025-12-18",
+     "checked_at_source": true,
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1730168/000173016825000121/avgo-20251102.htm"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "tsmc",
+   "to": "cerebras",
+   "type": "chips",
+   "circular": false,
+   "records": [
+    {
+     "origin": "own",
+     "text": "Wafer supply for Cerebras chips",
+     "date": "2026-08-12",
+     "checked_at_source": true,
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/2021728/000162828026056186/cbrsannouncesfinancialresu.htm"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "tsmc",
+   "to": "intel",
+   "type": "chips",
+   "circular": false,
+   "records": [
+    {
+     "origin": "own",
+     "text": "Manufacturing of certain Intel products and compute die",
+     "date": "2026-01-23",
+     "checked_at_source": true,
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/50863/000005086326000011/intc-20251227.htm"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "tsmc",
+   "to": "nvidia",
+   "type": "chips",
+   "circular": false,
+   "records": [
+    {
+     "origin": "own",
+     "text": "Foundry production of NVIDIA's semiconductor wafers",
+     "date": "2026-02-25",
+     "checked_at_source": true,
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "tsmc",
+   "to": "qualcomm",
+   "type": "chips",
+   "circular": false,
+   "records": [
+    {
+     "origin": "own",
+     "text": "Foundry supply of integrated circuits",
+     "date": "2026-11-04",
+     "checked_at_source": true,
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/804328/000080432826000128/qcom-20260927.htm"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "volta",
+   "to": "anthropic",
+   "type": "compute",
+   "circular": false,
+   "records": [
+    {
+     "origin": "ledger",
+     "deal_type": "cloud_services",
+     "amount_usd": 10000000000,
+     "mw": 133,
+     "date": "2026-08-04",
+     "status": "binding",
+     "sources": [
+      "https://www.businesswire.com/news/home/20260804493428/en/Volta-Emerges-From-Stealth-With-$10-Billion-AI-Lab-Partnership-and-$5-Billion-AI-Infrastructure-Program",
+      "https://www.bloomberg.com/news/articles/2026-08-04/anthropic-strikes-secret-10-billion-deal-with-volta"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "we-energies",
+   "to": "microsoft",
+   "type": "power",
+   "circular": false,
+   "records": [
+    {
+     "origin": "epoch",
+     "role": "power",
+     "data_centre": "Microsoft Fairwater Wisconsin",
+     "country": "United States",
+     "mw": 369,
+     "confidence": "confident",
+     "sources": [
+      "https://blogs.microsoft.com/blog/2025/09/18/inside-the-worlds-most-powerful-ai-datacenter/",
+      "https://blogs.microsoft.com/on-the-issues/2025/09/18/made-in-wisconsin-the-worlds-most-powerful-ai-datacenter/",
+      "https://drive.google.com/file/d/1azyXnreQBuYEqX2oaSUgePDGCMneez5Z/view?usp=sharing"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "williams",
+   "to": "meta",
+   "type": "power",
+   "circular": false,
+   "records": [
+    {
+     "origin": "epoch",
+     "role": "power",
+     "data_centre": "Meta Prometheus",
+     "country": "United States",
+     "mw": 676,
+     "confidence": "confident",
+     "sources": [
+      "https://engineering.fb.com/2025/09/29/data-infrastructure/metas-infrastructure-evolution-and-the-advent-of-ai/",
+      "https://drive.google.com/file/d/1Wb_BBVOnhu5UCQ8Q5d6iRIG9K_vigD8A/view?usp=sharing",
+      "https://drive.google.com/file/d/1OMbFbdNGPmfSkwVWqOAK-5pOufiKQBu1/view?usp=sharing"
+     ]
+    },
+    {
+     "origin": "epoch",
+     "role": "power",
+     "data_centre": "Meta Eagle Mountain",
+     "country": "United States",
+     "mw": 133,
+     "confidence": "confident",
+     "sources": [
+      "https://www.facebook.com/EagleMountainDataCenter/posts/517902967007646",
+      "https://ukozvhzgrcnkcatjqfoo.supabase.co/storage/v1/object/public/03-00-air-construction/2026.02.05_Eagle%20Mountain%20Power%20Plant_Application_32a5238b.pdf"
+     ]
+    },
+    {
+     "origin": "epoch",
+     "role": "power",
+     "data_centre": "Meta Bowling Green",
+     "country": "United States",
+     "mw": null,
+     "confidence": "confident",
+     "sources": [
+      "https://drive.google.com/drive/folders/12Cz7AlZt4fJfWevNAWTfq8IyLfNHpajz",
+      "https://drive.google.com/file/d/1YBuaFsslxCAZxlJtSI0rXfNsFqddwaHN/view?usp=sharing",
+      "https://archive.ph/lqgZw"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "wistron",
+   "to": "nvidia",
+   "type": "chips",
+   "circular": false,
+   "records": [
+    {
+     "origin": "own",
+     "text": "Assembly, testing and packaging of final products",
+     "date": "2026-02-25",
+     "checked_at_source": true,
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm"
+     ]
+    },
+    {
+     "origin": "own",
+     "text": "Manufacturing plant for AI supercomputers in Dallas, Texas",
+     "date": "2025-04-14",
+     "checked_at_source": true,
+     "sources": [
+      "https://blogs.nvidia.com/blog/nvidia-manufacture-american-made-ai-supercomputers-us/"
+     ]
+    }
+   ]
+  }
+ ]
+}

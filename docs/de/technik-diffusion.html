@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="de" data-sprache="de"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="site-version" content="19">
+  <meta name="description" content="Diffusion: Wie aus Rauschen ein Bild wird. Wie ein Sprachmodell arbeitet, gezeigt an Schaubildern, die du selbst bedienst.">
+  <title>Diffusion · Technik · KI/AI-Netz</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 40 40%27%3E%3Crect width=%2740%27 height=%2740%27 fill=%27%230a0b08%27/%3E%3Crect x=%277%27 y=%277%27 width=%2711%27 height=%2711%27 fill=%27%23ffb000%27/%3E%3Crect x=%2722%27 y=%277%27 width=%2711%27 height=%2711%27 fill=%27%2333382a%27/%3E%3Crect x=%277%27 y=%2722%27 width=%2711%27 height=%2711%27 fill=%27%2333382a%27/%3E%3Crect x=%2722%27 y=%2722%27 width=%2711%27 height=%2711%27 fill=%27%23ffb000%27/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../css/leitstand.css?v=30">
+  <link rel="canonical" href="https://cehha79.github.io/ki-ai-netz/de/technik-diffusion.html">
+  <link rel="alternate" hreflang="en" href="https://cehha79.github.io/ki-ai-netz/en/technik-diffusion.html">
+  <link rel="alternate" hreflang="de" href="https://cehha79.github.io/ki-ai-netz/de/technik-diffusion.html">
+  <link rel="alternate" hreflang="tr" href="https://cehha79.github.io/ki-ai-netz/tr/technik-diffusion.html">
+  <link rel="alternate" hreflang="x-default" href="https://cehha79.github.io/ki-ai-netz/technik-diffusion.html">
+  <link rel="alternate" type="application/atom+xml" title="KI/AI-Netz" href="https://cehha79.github.io/ki-ai-netz/de/feed.xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="KI/AI-Netz">
+  <meta property="og:title" content="Diffusion · Technik · KI/AI-Netz">
+  <meta property="og:description" content="Diffusion: Wie aus Rauschen ein Bild wird. Wie ein Sprachmodell arbeitet, gezeigt an Schaubildern, die du selbst bedienst.">
+  <meta property="og:url" content="https://cehha79.github.io/ki-ai-netz/de/technik-diffusion.html">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:image" content="https://cehha79.github.io/ki-ai-netz/assets/vorschau-de.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0b08">
+</head>
+<body data-bereich="technik"><a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+  <div class="seite">
+    <aside class="leiste" id="leiste" aria-label="Seitennavigation"><a class="marke" href="index.html"><b>KI/AI-NETZ</b><small>Leitstand</small></a><nav aria-label="Bereiche"><a href="index.html" title="Start"><span>01</span><b>Start</b></a><a href="anbieter.html" title="Anbieter"><span>02</span><b>Anbieter</b></a><a href="modelle.html" title="Modelle"><span>03</span><b>Modelle</b></a><a href="technik.html" title="Technik" aria-current="page"><span>04</span><b>Technik</b></a><a href="wissen.html" title="Wissen"><span>05</span><b>Wissen</b></a><a href="finanzen.html" title="Finanzen"><span>06</span><b>Finanzen</b></a><a href="neuigkeiten.html" title="Neuigkeiten"><span>07</span><b>Neuigkeiten</b></a><a href="methodik.html" title="Methodik"><span>08</span><b>Methodik</b></a></nav><div class="leiste-fuss">Ein Projekt von MikaTec</div></aside>
+    <div class="rahmen">
+      <header class="kopf" id="kopf"><div class="pfad">KI/AI-NETZ / <b>Technik</b></div><div class="uhr" id="uhr" aria-hidden="true"></div><div class="schalter"><div class="sprachwahl" role="group" aria-label="Sprache"><button type="button" lang="de" aria-pressed="true">DE</button><button type="button" lang="en" aria-pressed="false">EN</button><button type="button" lang="tr" aria-pressed="false">TR</button></div><button type="button" aria-pressed="false">Klang aus</button><button type="button" aria-pressed="true">Bewegung an</button></div></header>
+      <main class="inhalt" id="inhalt" tabindex="-1">
+        <section class="titel">
+          <h1 id="seitentitel">Technik <span>zum Anfassen</span><i class="zeiger" aria-hidden="true"></i></h1>
+          <p class="vorspann" id="seitentext">Wie ein Sprachmodell arbeitet, gezeigt an Schaubildern, die du selbst bedienst.</p>
+        </section>
+        <div class="stapel" id="technik"><div class="reiter" role="group" aria-label="Schaubild wählen"><button type="button" aria-pressed="false"><span>04.1</span>Token</button><button type="button" aria-pressed="false"><span>04.2</span>Kontextfenster</button><button type="button" aria-pressed="false"><span>04.3</span>Attention</button><button type="button" aria-pressed="true"><span>04.4</span>Diffusion</button><button type="button" aria-pressed="false"><span>04.5</span>Embeddings</button><button type="button" aria-pressed="false"><span>04.6</span>RAG</button><button type="button" aria-pressed="false"><span>04.7</span>Agenten und Werkzeuge</button><button type="button" aria-pressed="false"><span>04.8</span>MCP</button></div><section class="tafel"><h2>[ Diffusion ]<small>Wie aus Rauschen ein Bild wird</small></h2><div class="schaubild-rumpf"><div class="zwei"><div><h3 class="profil-abschnitt">Beschreibung</h3><div class="umschalter spalte"><button type="button" aria-pressed="true">„Eine Sonne über Hügeln“</button><button type="button" aria-pressed="false">„Ein Haus bei Nacht“</button></div><label class="regler"><span class="regler-kopf">Schritt<b>0 / 20</b></span><input type="range" min="0" max="20" step="1"></label><div class="umschalter"><button type="button">Entrauschen abspielen</button><button type="button">Verrauschen abspielen</button></div><h3 class="profil-abschnitt">Was ist Diffusion?</h3><p class="erklaerung">Ein Diffusionsmodell lernt, Rauschen aus Bildern zu entfernen. Beim Training werden Bilder schrittweise verrauscht, und das Modell übt, jeden Schritt rückgängig zu machen. Zum Erzeugen beginnt es mit reinem Rauschen und entfernt es Schritt für Schritt, bis ein Bild übrig bleibt.</p><h3 class="profil-abschnitt">Welche Rolle der Text spielt</h3><p class="erklaerung">Die Beschreibung lenkt jeden Schritt: Sie bestimmt, in welche Richtung das Modell das Rauschen entfernt. Aus demselben Rauschen entsteht deshalb je nach Beschreibung ein anderes Bild. Wechsle oben die Beschreibung und sieh es dir an.</p></div><div><h3 class="profil-abschnitt">Vom Rauschen zum Bild</h3><canvas class="diffusionsbild" width="96" height="64"></canvas><p class="att-kopf" aria-live="polite">Rauschanteil <b>100 %</b></p><p class="att-warnung">Veranschaulichung: Hier wird ein fertig gezeichnetes Bild mit Rauschen gemischt. Ein echtes Modell kennt das Bild nicht.</p><h3 class="profil-abschnitt">Grenze dieser Darstellung</h3><p class="erklaerung">Die Bilder hier sind einfache gezeichnete Formen, und gemischt wird nur zwischen Rauschen und fertigem Bild. Ein echtes Modell kennt das Ziel nicht, rechnet meist in einer verkleinerten Darstellung des Bildes und braucht dafür ein großes neuronales Netz.</p></div></div></div></section></div>
+        <noscript>
+          <p class="hinweis">Diese Seite braucht JavaScript für Navigation und Inhalte. · This site needs JavaScript for navigation and content. · Bu site gezinti ve içerik için JavaScript gerektirir.</p>
+        </noscript>
+      </main>
+      <footer class="fuss" id="fuss"><span>KI/AI-Netz · Seitenversion 19</span><nav aria-label="Rechtliches und Kontakt"><a href="datenschutz.html">Datenschutz</a><a href="https://mika-tec.com/impressum.html" target="_blank" rel="noopener">Impressum</a><a href="https://mika-tec.com/kontakt.html" target="_blank" rel="noopener">Kontakt</a><a href="mailto:info@mika-tec.com?subject=Feedback%20zu%20KI%2FAI%20-%20Netz">Feedback</a><a href="https://paypal.me/mikatec" target="_blank" rel="noopener">Spenden</a><a href="https://www.mika-tec.com" lang="de" target="_blank" rel="noopener">MikaTec</a></nav></footer>
+    </div>
+  </div>
+  <script src="../js/texte.js?v=23"></script>
+  <script src="../js/bereiche.js?v=18"></script>
+  <script src="../js/klang.js?v=3"></script>
+  <script src="../js/rahmen.js?v=7"></script>
+  <script src="../js/hilfen.js?v=5"></script>
+  <script src="../daten/anbieter.js?v=2"></script>
+  <script src="../daten/modelle.js?v=2"></script>
+  <script src="../js/technik-token.js?v=3"></script>
+  <script src="../js/technik-kontext.js?v=3"></script>
+  <script src="../js/technik-attention.js?v=2"></script>
+  <script src="../js/technik-agenten.js?v=3"></script>
+  <script src="../js/technik-rag.js?v=2"></script>
+  <script src="../js/technik-mcp.js?v=1"></script>
+  <script src="../js/technik-diffusion.js?v=1"></script>
+  <script src="../js/technik-embeddings.js?v=2"></script>
+  <script src="../js/reiter.js?v=2"></script>
+
+
+</body></html>

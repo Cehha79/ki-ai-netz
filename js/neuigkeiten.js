@@ -9,7 +9,7 @@ window.Meldungen = (() => {
   const { T, L } = window.Rahmen;
   const { zahlText, hostname } = window.Hilfen;
   const Finanz = window.Finanz;
-  const farben = { modell: "#d8dbc9", geld: "#ffb000", rechner: "#7fb4d6", uebernahme: "#ff5a3c", boerse: "#86f58f" };
+  const farben = { modell: window.Rahmen.farbe("text"), geld: window.Rahmen.farbe("bernstein"), rechner: window.Rahmen.farbe("blau"), uebernahme: window.Rahmen.farbe("rot"), boerse: window.Rahmen.farbe("gruen") };
   const arten = Object.keys(farben);
 
   // Liefert alle Meldungen in der gewählten Sprache, die jüngste zuerst.

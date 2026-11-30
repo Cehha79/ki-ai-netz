@@ -1,5 +1,5 @@
 // Klang: kurze Töne, die der Browser selbst erzeugt (Web Audio). Es gibt keine Klangdateien.
-// Der Klang ist an, bis er über den Schalter in der Kopfzeile ausgeschaltet wird; die Wahl bleibt
+// Der Klang ist aus, bis er über den Schalter in der Kopfzeile eingeschaltet wird; die Wahl bleibt
 // im Browserspeicher (Schlüssel „kiatlas-klang“). Browser lassen Ton erst nach der ersten Eingabe
 // zu: Bis zum ersten Klick oder Tastendruck auf einer Seite bleibt es deshalb still.
 window.Klang = (() => {
@@ -25,7 +25,7 @@ window.Klang = (() => {
     }
   }
 
-  let an = gespeichert() !== "aus";
+  let an = gespeichert() === "an";
 
   function bereit() {
     if (!kontext) {

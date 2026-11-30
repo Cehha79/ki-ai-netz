@@ -6,15 +6,15 @@ window.Hilfen = (() => {
   "use strict";
 
   const { T, L, el } = window.Rahmen;
-  const logoPfad = "assets/anbieter/";
+  const logoPfad = window.Rahmen.wurzel + "assets/anbieter/";
   const kennungen = { de: "de-DE", en: "en-GB", tr: "tr-TR" };
   const sprachkennung = () => kennungen[window.Rahmen.sprache()];
 
-  const farben = { spitze: "#ffb000", weitere: "#d8dbc9", labore: "#ff5a3c", medien: "#7fb4d6", chips: "#86f58f" };
+  const farben = { spitze: window.Rahmen.farbe("bernstein"), weitere: window.Rahmen.farbe("text"), labore: window.Rahmen.farbe("rot"), medien: window.Rahmen.farbe("blau"), chips: window.Rahmen.farbe("gruen") };
   const linien = {
-    geld: { farbe: "#ffb000", strich: "", rand: "solid" },
-    rechner: { farbe: "#7fb4d6", strich: "6 4", rand: "dashed" },
-    uebernahme: { farbe: "#ff5a3c", strich: "2 4", rand: "dotted" }
+    geld: { farbe: window.Rahmen.farbe("bernstein"), strich: "", rand: "solid" },
+    rechner: { farbe: window.Rahmen.farbe("blau"), strich: "6 4", rand: "dashed" },
+    uebernahme: { farbe: window.Rahmen.farbe("rot"), strich: "2 4", rand: "dotted" }
   };
   // Felder aus „offen“ in den Daten und der Text, unter dem sie angezeigt werden.
   const feldTexte = {

@@ -14,6 +14,10 @@
   --gruen: #86f58f;
   --rot: #ff5a3c;
   --blau: #7fb4d6;
+  --violett: #c29bff;
+  --marke: #5a4a14;
+  --marke-tief: #2a2413;
+  --lese: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
   --abstand: 12px;
   --leiste: 212px;
@@ -624,146 +628,13 @@ h1 span {
 
 .umschalter {
   display: flex;
+  flex-wrap: wrap;
   gap: 6px;
 }
 
+/* Hülle für breite Schaubilder: gerollt wird in der Hülle, nicht auf der Seite. */
 .planhuelle {
   overflow-x: auto;
-}
-
-/* Die Gassen zwischen den Zellen tragen die Leitungen; sie wachsen mit der Fensterbreite. */
-.plan {
-  --gasse-hoch: clamp(20px, 1.9vw, 44px);
-  --gasse-quer: clamp(34px, 3vw, 48px);
-  position: relative;
-  display: grid;
-  grid-template-columns: 104px repeat(9, minmax(0, 1fr));
-  column-gap: var(--gasse-hoch);
-  row-gap: var(--gasse-quer);
-  min-width: 1000px;
-  padding: 8px var(--gasse-hoch) var(--gasse-quer) 12px;
-  background: var(--schwarz);
-}
-
-.spaltenkopf {
-  height: 12px;
-  font-size: 10px;
-  line-height: 12px;
-  letter-spacing: 1px;
-  text-align: center;
-  color: var(--matt);
-}
-
-.ebene {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  min-height: 50px;
-  padding-right: 8px;
-  border-right: 1px solid var(--linie);
-}
-
-.ebene b {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  font-size: 12px;
-  font-weight: 400;
-  line-height: 15px;
-  letter-spacing: 1px;
-  color: var(--bernstein);
-}
-
-.ebene b em {
-  font-size: 10px;
-  font-style: normal;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
-  color: var(--matt);
-}
-
-.ebene span {
-  font-size: 10px;
-  line-height: 12px;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
-  overflow-wrap: anywhere;
-  color: var(--matt);
-}
-
-.platz {
-  display: grid;
-  grid-template-rows: 18px 16px 12px;
-  min-width: 0;
-  height: 50px;
-  padding: 2px 4px 1px;
-  border: 1px solid var(--linie);
-  background: var(--feld);
-  text-align: left;
-  animation: einschalten 0.25s steps(3) both;
-  animation-delay: calc(var(--nummer, 0) * 18ms);
-}
-
-.platz .kennung {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  white-space: nowrap;
-  font-size: 10px;
-  letter-spacing: 0.5px;
-  color: var(--matt);
-}
-
-.platz .kennung em {
-  margin-left: auto;
-  font-style: normal;
-}
-
-.platz b {
-  overflow: hidden;
-  font-size: 11px;
-  line-height: 16px;
-  letter-spacing: 0;
-  text-overflow: ellipsis;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-.platz small {
-  overflow: hidden;
-  font-size: 10px;
-  line-height: 12px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  color: var(--matt);
-}
-
-.platz:hover {
-  border-color: var(--text);
-}
-
-.platz.nachbar {
-  border-color: var(--bernstein);
-}
-
-.platz[aria-pressed="true"] {
-  border-color: var(--bernstein);
-  background: var(--bernstein);
-  color: var(--schwarz);
-}
-
-.platz[aria-pressed="true"] small,
-.platz[aria-pressed="true"] .kennung {
-  color: #3d2c00;
-}
-
-.platz.gedimmt {
-  opacity: 0.25;
-}
-
-.frei {
-  height: 50px;
-  border: 1px dashed var(--raster);
 }
 
 /* Originallogo auf hellem Grund; die Ausnahmen stehen im Datenfeld logoGrund. */
@@ -797,61 +668,6 @@ h1 span {
   width: 46px;
   height: 46px;
   padding: 6px;
-}
-
-#leitungen {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  pointer-events: none;
-}
-
-#leitungen path {
-  fill: none;
-  stroke-width: 1.5;
-}
-
-#leitungen .fluss {
-  stroke: #fff;
-  stroke-dasharray: 3 15;
-  animation: fluss 0.9s linear infinite;
-}
-
-.zeichenerklaerung {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 20px;
-  min-height: 28px;
-  padding: 5px 12px;
-  border-top: 1px solid var(--linie);
-  font-size: 11px;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  color: var(--matt);
-}
-
-.zeichenerklaerung i {
-  display: inline-block;
-  width: 7px;
-  height: 7px;
-  margin-right: 6px;
-  background: var(--f);
-}
-
-.zeichenerklaerung u {
-  display: inline-block;
-  width: 22px;
-  margin-right: 6px;
-  border-top: 2px var(--s, solid) var(--f);
-  vertical-align: middle;
-  text-decoration: none;
-}
-
-.zeichenerklaerung span:last-child {
-  margin-left: auto;
 }
 
 /* ---------- 12. Startseite: Auswahl und Lage ---------- */
@@ -1076,10 +892,6 @@ h1 span {
   }
 }
 
-.ruhig .platz {
-  animation: none;
-}
-
 .ruhig .fluss {
   display: none;
 }
@@ -1089,9 +901,6 @@ h1 span {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .platz {
-    animation: none;
-  }
 
   .fluss {
     display: none;
@@ -1114,9 +923,6 @@ h1 span {
 }
 
 @media (max-width: 900px) {
-  .zeichenerklaerung span:last-child {
-    margin-left: 0;
-  }
 
   .werte {
     grid-template-columns: max-content minmax(0, 1fr);
@@ -1714,8 +1520,8 @@ td > .merkmal:first-child {
 }
 
 .tok:nth-child(even) {
-  border-color: #5a4a14;
-  background: #2a2413;
+  border-color: var(--marke);
+  background: var(--marke-tief);
 }
 
 .tok i {
@@ -1907,7 +1713,7 @@ td > .merkmal:first-child {
 /* Je stärker das gewählte Wort auf ein Wort achtet, desto kräftiger dessen Rahmen und Grund. */
 .att-zeile.unten span {
   border-color: color-mix(in srgb, var(--bernstein) calc(var(--staerke, 0) * 100%), var(--linie));
-  background: color-mix(in srgb, #5a4a14 calc(var(--staerke, 0) * 100%), var(--feld));
+  background: color-mix(in srgb, var(--marke) calc(var(--staerke, 0) * 100%), var(--feld));
 }
 
 .att-raum {
@@ -2118,7 +1924,7 @@ td > .merkmal:first-child {
 }
 
 .fundstelle mark {
-  background: #5a4a14;
+  background: var(--marke);
   color: var(--text);
 }
 
@@ -2827,4 +2633,588 @@ button.rasterfeld.gewaehlt {
   margin-top: 16px;
   padding-top: 10px;
   border-top: 1px solid var(--linie);
+}
+
+/* ---------- 27. Abhängigkeitsgraph: Einstieg, Plan, Auswahl ---------- */
+
+.einstieg-zeile {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 12px;
+}
+
+.einstieg-text {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font: 15px/1.45 var(--lese);
+}
+
+.einstieg-weiter {
+  height: 30px;
+  padding: 0 14px;
+  border: 1px solid var(--bernstein);
+  background: var(--bernstein);
+  color: var(--schwarz);
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.netz-leiste {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--linie);
+}
+
+.netz-arten {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+}
+
+.netz-wahl {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.netz-wahl input[type="checkbox"],
+.netz-wahl input[type="range"] {
+  accent-color: var(--bernstein);
+}
+
+.netz-zeit input {
+  width: 130px;
+}
+
+.netz-zeit b {
+  min-width: 7ch;
+  font-variant-numeric: tabular-nums;
+  color: var(--bernstein);
+}
+
+.netz-modell select {
+  max-width: 230px;
+  height: 26px;
+  border: 1px solid var(--linie);
+  background: var(--feld);
+  color: var(--text);
+  font: inherit;
+}
+
+.netz-modellhinweis {
+  font-size: 12px;
+  color: var(--matt);
+}
+
+.netz-strich {
+  display: inline-block;
+  width: 26px;
+  border-top: 3px solid var(--blau);
+}
+
+.netz-strich.energie {
+  border-top-style: dotted;
+  border-color: var(--gruen);
+}
+
+.netz-strich.chips {
+  border-color: var(--violett);
+}
+
+.netz-strich.geld {
+  border-top-style: dashed;
+  border-color: var(--bernstein);
+}
+
+.netz-buehne {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  height: clamp(520px, calc(100dvh - 190px), 900px);
+}
+
+.netz-huelle {
+  min-width: 0;
+  overflow: auto;
+}
+
+.netzplan {
+  display: block;
+  width: 100%;
+  min-width: 900px;
+  height: auto;
+}
+
+.netz-kopfzahl {
+  font-size: 11px;
+  fill: var(--bernstein);
+}
+
+.netz-kopfzeile {
+  font-size: 10.5px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  fill: var(--matt);
+}
+
+.netz-kante {
+  fill: none;
+  stroke: var(--blau);
+  stroke-linecap: round;
+  opacity: 0.5;
+}
+
+.netz-kante.energie {
+  stroke: var(--gruen);
+  stroke-dasharray: 1 5;
+}
+
+.netz-kante.chips {
+  stroke: var(--violett);
+}
+
+.netz-kante.geld {
+  stroke: var(--bernstein);
+  stroke-dasharray: 7 5;
+}
+
+.netz-kante.kreis {
+  opacity: 0.95;
+}
+
+.netz-knoten {
+  cursor: pointer;
+}
+
+.netz-knoten rect {
+  fill: var(--raster);
+  stroke: var(--linie);
+}
+
+.netz-knoten .netz-logogrund {
+  fill: #fff;
+  stroke: none;
+}
+
+.netz-knoten text {
+  font: 12px var(--lese);
+  fill: var(--text);
+  pointer-events: none;
+}
+
+.netz-knoten:hover > rect:first-child,
+.netz-knoten:focus-visible > rect:first-child {
+  stroke: var(--text);
+}
+
+.netz-knoten:focus {
+  outline: none;
+}
+
+.netz-knoten.gedimmt {
+  opacity: 0.22;
+}
+
+.netzplan.gewaehlt .netz-kante {
+  opacity: 0.06;
+}
+
+.netzplan.gewaehlt .netz-knoten {
+  opacity: 0.3;
+}
+
+.netzplan.gewaehlt .netz-kante.aktiv,
+.netzplan.gewaehlt .netz-knoten.aktiv {
+  opacity: 1;
+}
+
+.netz-knoten.mitte > rect:first-child {
+  fill: var(--bernstein);
+  stroke: var(--bernstein);
+}
+
+.netz-knoten.mitte text {
+  fill: var(--schwarz);
+  font-weight: 700;
+}
+
+.netzplan.ausfall .netz-knoten.aktiv > rect:first-child {
+  stroke: var(--rot);
+  stroke-width: 2;
+}
+
+.netzplan.ausfall .netz-knoten.mitte > rect:first-child {
+  fill: var(--rot);
+}
+
+.netzplan.ausfall .netz-kante.aktiv {
+  stroke: var(--rot);
+  stroke-dasharray: none;
+}
+
+.netz-detail {
+  border-left: 1px solid var(--linie);
+}
+
+.netz-detail h3,
+.kette h3,
+.netz-firmenliste h3 {
+  margin: 16px 0 6px;
+  font-size: 10.5px;
+  font-weight: 400;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--matt);
+}
+
+.zahlen.netz-zahlen {
+  grid-template-columns: 1fr 1fr;
+  margin: 0 0 4px;
+  border: 1px solid var(--linie);
+}
+
+.zahlen.netz-zahlen div:nth-child(n + 3) {
+  border-top: 1px solid var(--linie);
+}
+
+.zahlen.netz-zahlen div:nth-child(odd) {
+  border-left: 0;
+}
+
+.zahlen.netz-zahlen span {
+  white-space: normal;
+}
+
+.netz-rang {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.netz-rang li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  padding: 3px 0;
+  border-bottom: 1px solid var(--linie);
+}
+
+.netz-rang button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: 13px var(--lese);
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-color: var(--linie);
+  text-underline-offset: 3px;
+}
+
+.netz-rang button:hover {
+  text-decoration-color: var(--bernstein);
+}
+
+.netz-rang span {
+  font-size: 11px;
+  white-space: nowrap;
+  color: var(--matt);
+}
+
+.netz-hinweis {
+  margin: 12px 0;
+  padding: 7px 10px;
+  border-left: 3px solid var(--bernstein);
+  background: var(--raster);
+  font: 13px/1.45 var(--lese);
+}
+
+.netz-leise {
+  margin: 8px 0;
+  font: 13px/1.45 var(--lese);
+  color: var(--matt);
+}
+
+.netz-lesehilfe,
+.netz-nennung {
+  max-width: 110ch;
+  margin: 0;
+  padding: 9px 12px;
+  border-top: 1px solid var(--linie);
+  font: 12.5px/1.5 var(--lese);
+  color: var(--matt);
+}
+
+.netz-nennung a,
+.beleg-quellen a {
+  color: var(--blau);
+}
+
+.verbindung {
+  margin: 0 0 6px;
+  border: 1px solid var(--linie);
+  background: var(--raster);
+}
+
+.verbindung summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  padding: 6px 9px;
+  cursor: pointer;
+}
+
+.verbindung-wer {
+  font: 700 13.5px var(--lese);
+}
+
+.netz-art,
+.netz-kreis {
+  padding: 0 5px;
+  border: 1px solid;
+  font-size: 10px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--blau);
+}
+
+.netz-art.energie {
+  color: var(--gruen);
+}
+
+.netz-art.chips {
+  color: var(--violett);
+}
+
+.netz-art.geld {
+  color: var(--bernstein);
+}
+
+.netz-kreis {
+  border-color: var(--bernstein);
+  background: var(--bernstein);
+  color: var(--schwarz);
+}
+
+.verbindung-summe {
+  margin-left: auto;
+  font-size: 11px;
+  white-space: nowrap;
+  color: var(--matt);
+}
+
+.beleg {
+  padding: 7px 9px;
+  border-top: 1px solid var(--linie);
+}
+
+.beleg p {
+  margin: 0;
+  font: 13px/1.45 var(--lese);
+}
+
+.beleg .beleg-abweichung {
+  margin-top: 5px;
+  padding-left: 8px;
+  border-left: 3px solid var(--rot);
+}
+
+.beleg-angaben {
+  margin-top: 3px;
+  font-size: 11px;
+  color: var(--matt);
+}
+
+.beleg-quellen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  font: 12px var(--lese);
+}
+
+.netz-firmenliste {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 0 18px;
+}
+
+.netz-firmenliste h3 {
+  margin-top: 0;
+}
+
+.netz-firmenliste ul {
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+  font: 13px/1.6 var(--lese);
+}
+
+.netz-firmenliste .netz-nennung {
+  grid-column: 1 / -1;
+  padding: 9px 0 0;
+}
+
+.balken u.netz-fuell.energie {
+  background: var(--gruen);
+}
+
+.balken u.netz-fuell.chips {
+  background: var(--violett);
+}
+
+.balken u.netz-fuell.rechner {
+  background: var(--blau);
+}
+
+/* ---------- 28. Firmenseite ---------- */
+
+.firmenname {
+  color: var(--text);
+}
+
+.kette {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 330px) minmax(0, 1fr);
+  align-items: start;
+  gap: 18px;
+  padding: 14px 12px;
+}
+
+.kette h3 {
+  margin-top: 0;
+}
+
+.kette-mitte {
+  position: sticky;
+  top: 12px;
+  padding: 12px;
+  border: 2px solid var(--bernstein);
+  background: var(--feld);
+}
+
+.kette-mitte .zahlen {
+  margin-top: 12px;
+}
+
+.kette-verweise {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+  margin: 6px 0 0;
+}
+
+.kette-portraet {
+  margin: 12px 0 0;
+  font: 13.5px/1.5 var(--lese);
+}
+
+.kette-pfeile {
+  margin: 12px 0 0;
+  font-size: 11px;
+  text-align: center;
+  color: var(--matt);
+}
+
+@media (max-width: 1180px) {
+  .netz-buehne {
+    grid-template-columns: minmax(0, 1fr);
+    height: auto;
+  }
+
+  .netz-huelle {
+    max-height: 70dvh;
+  }
+
+  .netz-detail {
+    max-height: 60dvh;
+    border-top: 1px solid var(--linie);
+    border-left: 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .einstieg-zeile {
+    flex-wrap: wrap;
+  }
+
+  /* Lange Beschriftungen brechen um, statt den Inhalt nach rechts zu schieben. */
+  .umschalter button {
+    max-width: 100%;
+    height: auto;
+    min-height: 26px;
+    white-space: normal;
+    text-align: left;
+  }
+
+  .einstieg-text {
+    order: 3;
+    flex-basis: 100%;
+  }
+
+  /* Auf schmalen Geräten steht die Liste vor dem Plan; der Plan rollt seitlich. */
+  .netz-detail {
+    order: -1;
+    border-top: 0;
+    border-bottom: 1px solid var(--linie);
+  }
+
+  .netz-leiste {
+    gap: 8px 12px;
+  }
+
+  .kette {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .kette-mitte {
+    position: static;
+    order: -1;
+  }
+}
+
+/* ---------- 29. Lesbarkeit: Fließtext in gewöhnlicher Schrift ---------- */
+
+/* Festbreite bleibt für Beschriftung, Zahlen und Tabellen. Absätze und Listen lesen sich in
+   gewöhnlicher Schrift leichter. */
+.inhalt p,
+.inhalt li {
+  font-family: var(--lese);
+}
+
+.vorspann {
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* ---------- 30. Helles Thema ---------- */
+
+/* Folgt der Einstellung des Geräts. Es gibt keinen Schalter und nichts wird gespeichert. */
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --schwarz: #f6f4ea;
+    --feld: #fffdf5;
+    --raster: #eceadb;
+    --linie: #c4c0aa;
+    --text: #1c1e16;
+    --matt: #5c6050;
+    --bernstein: #955800;
+    --gruen: #1e7a2c;
+    --rot: #c0321a;
+    --blau: #1f6391;
+    --violett: #6b3fc4;
+    --marke: #e8c98a;
+    --marke-tief: #fbefd2;
+  }
 }

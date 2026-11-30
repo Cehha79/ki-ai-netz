@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="tr" data-sprache="tr"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="site-version" content="19">
+  <meta name="description" content="ATTENTION (dikkat): Bir model kelimeleri birbirine göre nasıl ağırlıklandırır. Bir dil modelinin nasıl çalıştığı, kendi kullandığın şemalarla.">
+  <title>ATTENTION (dikkat) · Teknoloji · KI/AI-Netz</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 40 40%27%3E%3Crect width=%2740%27 height=%2740%27 fill=%27%230a0b08%27/%3E%3Crect x=%277%27 y=%277%27 width=%2711%27 height=%2711%27 fill=%27%23ffb000%27/%3E%3Crect x=%2722%27 y=%277%27 width=%2711%27 height=%2711%27 fill=%27%2333382a%27/%3E%3Crect x=%277%27 y=%2722%27 width=%2711%27 height=%2711%27 fill=%27%2333382a%27/%3E%3Crect x=%2722%27 y=%2722%27 width=%2711%27 height=%2711%27 fill=%27%23ffb000%27/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../css/leitstand.css?v=30">
+  <link rel="canonical" href="https://cehha79.github.io/ki-ai-netz/tr/technik-attention.html">
+  <link rel="alternate" hreflang="en" href="https://cehha79.github.io/ki-ai-netz/en/technik-attention.html">
+  <link rel="alternate" hreflang="de" href="https://cehha79.github.io/ki-ai-netz/de/technik-attention.html">
+  <link rel="alternate" hreflang="tr" href="https://cehha79.github.io/ki-ai-netz/tr/technik-attention.html">
+  <link rel="alternate" hreflang="x-default" href="https://cehha79.github.io/ki-ai-netz/technik-attention.html">
+  <link rel="alternate" type="application/atom+xml" title="KI/AI-Netz" href="https://cehha79.github.io/ki-ai-netz/tr/feed.xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="KI/AI-Netz">
+  <meta property="og:title" content="ATTENTION (dikkat) · Teknoloji · KI/AI-Netz">
+  <meta property="og:description" content="ATTENTION (dikkat): Bir model kelimeleri birbirine göre nasıl ağırlıklandırır. Bir dil modelinin nasıl çalıştığı, kendi kullandığın şemalarla.">
+  <meta property="og:url" content="https://cehha79.github.io/ki-ai-netz/tr/technik-attention.html">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:image" content="https://cehha79.github.io/ki-ai-netz/assets/vorschau-tr.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0b08">
+</head>
+<body data-bereich="technik"><a class="sprung" href="#inhalt">İçeriğe geç</a>
+  <div class="seite">
+    <aside class="leiste" id="leiste" aria-label="Site gezintisi"><a class="marke" href="index.html"><b>KI/AI-NETZ</b><small>Kontrol merkezi</small></a><nav aria-label="Bölümler"><a href="index.html" title="Başlangıç"><span>01</span><b>Başlangıç</b></a><a href="anbieter.html" title="Sağlayıcılar"><span>02</span><b>Sağlayıcılar</b></a><a href="modelle.html" title="Modeller"><span>03</span><b>Modeller</b></a><a href="technik.html" title="Teknoloji" aria-current="page"><span>04</span><b>Teknoloji</b></a><a href="wissen.html" title="Bilgi"><span>05</span><b>Bilgi</b></a><a href="finanzen.html" title="Finans"><span>06</span><b>Finans</b></a><a href="neuigkeiten.html" title="Haberler"><span>07</span><b>Haberler</b></a><a href="methodik.html" title="Yöntem"><span>08</span><b>Yöntem</b></a></nav><div class="leiste-fuss">Bir MikaTec projesi</div></aside>
+    <div class="rahmen">
+      <header class="kopf" id="kopf"><div class="pfad">KI/AI-NETZ / <b>Teknoloji</b></div><div class="uhr" id="uhr" aria-hidden="true"></div><div class="schalter"><div class="sprachwahl" role="group" aria-label="Dil"><button type="button" lang="de" aria-pressed="false">DE</button><button type="button" lang="en" aria-pressed="false">EN</button><button type="button" lang="tr" aria-pressed="true">TR</button></div><button type="button" aria-pressed="false">Ses kapalı</button><button type="button" aria-pressed="true">Hareket açık</button></div></header>
+      <main class="inhalt" id="inhalt" tabindex="-1">
+        <section class="titel">
+          <h1 id="seitentitel">Teknoloji <span>uygulamalı</span><i class="zeiger" aria-hidden="true"></i></h1>
+          <p class="vorspann" id="seitentext">Bir dil modelinin nasıl çalıştığı, kendi kullandığın şemalarla.</p>
+        </section>
+        <div class="stapel" id="technik"><div class="reiter" role="group" aria-label="Şema seç"><button type="button" aria-pressed="false"><span>04.1</span>Token</button><button type="button" aria-pressed="false"><span>04.2</span>Bağlam penceresi</button><button type="button" aria-pressed="true"><span>04.3</span>ATTENTION (dikkat)</button><button type="button" aria-pressed="false"><span>04.4</span>Difüzyon</button><button type="button" aria-pressed="false"><span>04.5</span>EMBEDDING</button><button type="button" aria-pressed="false"><span>04.6</span>RAG</button><button type="button" aria-pressed="false"><span>04.7</span>Ajanlar ve araçlar</button><button type="button" aria-pressed="false"><span>04.8</span>MCP</button></div><section class="tafel"><h2>[ ATTENTION (dikkat) ]<small>Bir model kelimeleri birbirine göre nasıl ağırlıklandırır</small></h2><div class="schaubild-rumpf"><div class="zwei"><div><h3 class="profil-abschnitt">Örnek cümle</h3><div class="umschalter"><button type="button" aria-pressed="true">… açtı</button><button type="button" aria-pressed="false">… küçüktü</button></div><p class="profil-notiz">Cümlenin sonunu seç ve sağda bir kelimeye tıkla.</p><h3 class="profil-abschnitt">ATTENTION nedir?</h3><p class="erklaerung">Attention, dikkat demektir. Model her kelime için, metindeki diğer her kelimeye ne kadar dikkat etmesi gerektiğini hesaplar. Anlam böylece bir kelimeden diğerine akar: bir zamir neye işaret ettiğini, bir fiil kimin eylemde bulunduğunu öğrenir.</p><h3 class="profil-abschnitt">Örnek neyi gösteriyor</h3><p class="erklaerung">Her iki cümlede de aynı zamir var. İlk cümlede kediye, ikincisinde fareye işaret eder. Fark yalnızca sondaki sıfattadır. Attention, bir modelin bu tür bağlantıları kurduğu mekanizmadır.</p></div><div><h3 class="profil-abschnitt">Bir kelime neye dikkat eder</h3><div class="att-zeile"><button type="button" aria-pressed="false">Kedi</button><button type="button" aria-pressed="false">fareyi</button><button type="button" aria-pressed="false">kovaladı</button><button type="button" aria-pressed="false">,</button><button type="button" aria-pressed="false">çünkü</button><button type="button" aria-pressed="true">o</button><button type="button" aria-pressed="false">açtı</button><button type="button" aria-pressed="false">.</button></div><svg class="att-raum" aria-hidden="true"><line x1="480.8984375" y1="0" x2="24.65625" y2="110" stroke-width="8.3" opacity="1.00"></line><line x1="480.8984375" y1="0" x2="119.8125" y2="110" stroke-width="1.0" opacity="0.23"></line><line x1="480.8984375" y1="0" x2="230.640625" y2="110" stroke-width="1.0" opacity="0.23"></line><line x1="480.8984375" y1="0" x2="321.8828125" y2="110" stroke-width="1.0" opacity="0.23"></line><line x1="480.8984375" y1="0" x2="401.3984375" y2="110" stroke-width="1.0" opacity="0.23"></line><line x1="480.8984375" y1="0" x2="480.8984375" y2="110" stroke-width="2.0" opacity="0.34"></line><line x1="480.8984375" y1="0" x2="556.5" y2="110" stroke-width="3.4" opacity="0.50"></line><line x1="480.8984375" y1="0" x2="632.0859375" y2="110" stroke-width="1.0" opacity="0.23"></line></svg><div class="att-zeile unten"><span style="--staerke: 1.00;">Kedi</span><span style="--staerke: 0.05;">fareyi</span><span style="--staerke: 0.05;">kovaladı</span><span style="--staerke: 0.05;">,</span><span style="--staerke: 0.05;">çünkü</span><span style="--staerke: 0.18;">o</span><span style="--staerke: 0.36;">açtı</span><span style="--staerke: 0.05;">.</span></div><p class="att-warnung">Örnekleme: Ağırlıklar elle belirlenmiştir, bir modelden ölçülmemiştir.</p><h3 class="profil-abschnitt">Seçilen kelimenin ağırlıkları</h3><p class="att-kopf" aria-live="polite"><b>„o“</b> şunlara dikkat eder</p><div class="balken att-balken"><span>Kedi</span><i><u style="--f: #ffb000; --w: 100%;"></u></i><em>55 %</em><span>fareyi</span><i><u style="--f: #ffb000; --w: 5.454545454545455%;"></u></i><em>3 %</em><span>kovaladı</span><i><u style="--f: #ffb000; --w: 5.454545454545455%;"></u></i><em>3 %</em><span>,</span><i><u style="--f: #ffb000; --w: 5.454545454545455%;"></u></i><em>3 %</em><span>çünkü</span><i><u style="--f: #ffb000; --w: 5.454545454545455%;"></u></i><em>3 %</em><span>o</span><i><u style="--f: #ffb000; --w: 18.18181818181818%;"></u></i><em>10 %</em><span>açtı</span><i><u style="--f: #ffb000; --w: 36.36363636363636%;"></u></i><em>20 %</em><span>.</span><i><u style="--f: #ffb000; --w: 5.454545454545455%;"></u></i><em>3 %</em></div><h3 class="profil-abschnitt">Bu gösterimin sınırı</h3><p class="erklaerung">Buradaki ağırlıklar elle belirlenmiştir ve yalnızca ilkeyi gösterir. Gerçek bir model kelimelerle değil token'larla çalışır ve her biri aynı anda birçok dikkat başlığı içeren çok sayıda katmanda hesap yapar; her başlık başka bir şeye dikkat eder. Belirli bir modelin bu cümlede hangi ağırlıkları oluşturduğunu bu sayfa göstermez.</p></div></div></div></section></div>
+        <noscript>
+          <p class="hinweis">Diese Seite braucht JavaScript für Navigation und Inhalte. · This site needs JavaScript for navigation and content. · Bu site gezinti ve içerik için JavaScript gerektirir.</p>
+        </noscript>
+      </main>
+      <footer class="fuss" id="fuss"><span>KI/AI-Netz · Site sürümü 19</span><nav aria-label="Yasal bilgiler ve iletişim"><a href="datenschutz.html">Gizlilik</a><a href="https://mika-tec.com/impressum.html" target="_blank" rel="noopener">Künye</a><a href="https://mika-tec.com/kontakt.html" target="_blank" rel="noopener">İletişim</a><a href="mailto:info@mika-tec.com?subject=Feedback%20zu%20KI%2FAI%20-%20Netz">Geri bildirim</a><a href="https://paypal.me/mikatec" target="_blank" rel="noopener">Bağış</a><a href="https://www.mika-tec.com" lang="de" target="_blank" rel="noopener">MikaTec</a></nav></footer>
+    </div>
+  </div>
+  <script src="../js/texte.js?v=23"></script>
+  <script src="../js/bereiche.js?v=18"></script>
+  <script src="../js/klang.js?v=3"></script>
+  <script src="../js/rahmen.js?v=7"></script>
+  <script src="../js/hilfen.js?v=5"></script>
+  <script src="../daten/anbieter.js?v=2"></script>
+  <script src="../daten/modelle.js?v=2"></script>
+  <script src="../js/technik-token.js?v=3"></script>
+  <script src="../js/technik-kontext.js?v=3"></script>
+  <script src="../js/technik-attention.js?v=2"></script>
+  <script src="../js/technik-agenten.js?v=3"></script>
+  <script src="../js/technik-rag.js?v=2"></script>
+  <script src="../js/technik-mcp.js?v=1"></script>
+  <script src="../js/technik-diffusion.js?v=1"></script>
+  <script src="../js/technik-embeddings.js?v=2"></script>
+  <script src="../js/reiter.js?v=2"></script>
+
+
+</body></html>

@@ -10,6 +10,8 @@ window.KI_FINANZ_QUELLEN = {
   anthropicSerieH: { name: "Anthropic: Series H", url: "https://www.anthropic.com/news/series-h", datum: "2026-05-28", art: "primaer" },
   anthropicBlatt: { name: "Anthropic: IPO fact sheet", url: "https://ipo.anthropic.com/documents/us/factsheet.pdf", datum: null, art: "primaer" },
   cnbcAnthropic: { name: "CNBC: Anthropic sets price range", url: "https://www.cnbc.com/2026/11/10/anthropic-sets-price-range-of-70-to-78-in-upcoming-ipo.html", datum: "2026-11-10", art: "presse" },
+  anthropicPreis: { name: "Anthropic: Pricing of initial public offering", url: "https://www.anthropic.com/news/anthropic-prices-initial-public-offering", datum: "2026-11-18", art: "primaer" },
+  anthropicAbschluss: { name: "Anthropic: Closing of initial public offering", url: "https://www.anthropic.com/news/ipo-close", datum: "2026-11-20", art: "primaer" },
   alJazeeraOpenai: { name: "Al Jazeera: OpenAI files for US initial public offering", url: "https://www.aljazeera.com/economy/2026/6/8/tech-giant-openai-files-for-us-initial-public-offering", datum: "2026-06-08", art: "presse" },
   secSpacex: { name: "SEC EDGAR: SpaceX, prospectus 424B4", url: "https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/0001628280-26-042639-index.htm", datum: "2026-06-12", art: "primaer" },
   kqedSpacex: { name: "KQED: SpaceX IPO", url: "https://www.kqed.org/news/12087212/spacex-blasts-off-with-a-record-breaking-75-billion-ipo", datum: null, art: "presse" },
@@ -18,7 +20,7 @@ window.KI_FINANZ_QUELLEN = {
   cerebrasIpo: { name: "Cerebras: Pricing of initial public offering", url: "https://cerebras.ai/press-release/cerebras-systems-announces-pricing-of-initial-public-offering", datum: "2026-05-13", art: "primaer" },
   coreweaveIpo: { name: "CoreWeave: Pricing of initial public offering", url: "https://coreweave.com/news/coreweave-announces-pricing-of-initial-public-offering", datum: "2025-03-27", art: "primaer" },
   coreweaveQ3: { name: "CoreWeave: Third quarter 2026 results", url: "https://investors.coreweave.com/news/news-details/2026/CoreWeave-Reports-Strong-Third-Quarter-2026-Results/default.aspx", datum: "2026-11-10", art: "primaer" },
-  nvidiaQ2: { name: "NVIDIA: Results for second quarter fiscal 2027", url: "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-second-quarter-fiscal-2027", datum: "2026-08-26", art: "primaer" },
+  nvidiaQ3: { name: "NVIDIA: Results for third quarter fiscal 2027", url: "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027", datum: "2026-11-17", art: "primaer" },
   metaQ3: { name: "SEC EDGAR: Meta, third quarter 2026 results", url: "https://www.sec.gov/Archives/edgar/data/0001326801/000162828026066700/meta-09302026xexhibit991.htm", datum: "2026-10-21", art: "primaer" },
   cnbcAlphabet: { name: "CNBC: Alphabet Q3 2026 earnings", url: "https://www.cnbc.com/2026/10/28/alphabet-googl-earnings-q3-2026.html", datum: "2026-10-28", art: "presse" },
   cnbcAmazon: { name: "CNBC: Amazon Q3 2026 earnings", url: "https://www.cnbc.com/2026/10/29/amazon-amzn-q3-earnings-report-2026.html", datum: "2026-10-29", art: "presse" },
@@ -44,8 +46,8 @@ window.KI_BOERSE = [
     text: { de: "Anysphere, das Unternehmen hinter Cursor, gehört seit dem 14.08.2026 zu SpaceX; an der Börse ist der Mutterkonzern.", en: "Anysphere, the company behind Cursor, has been part of SpaceX since 14 August 2026; the listed company is the parent.", tr: "Cursor'ın arkasındaki şirket Anysphere, 14.08.2026'dan beri SpaceX'e bağlı; borsada işlem gören ana şirkettir." } },
   { anbieter: "openai", status: "eingereicht", eingereicht: "2026-06-08", quellen: ["alJazeeraOpenai"],
     text: { de: "Vertraulich bei der US-Börsenaufsicht eingereicht. OpenAI nennt keinen Zeitplan.", en: "Filed confidentially with the US securities regulator. OpenAI has given no timeline.", tr: "ABD sermaye piyasası kurumuna gizli başvuru yapıldı. OpenAI bir takvim açıklamadı." } },
-  { anbieter: "anthropic", status: "laeuft", platz: "Nasdaq", kuerzel: "ANT", handel: "2026-11-19", erwartet: true, spanne: [70, 78], waehrung: "USD", aktien: 825000000, quellen: ["anthropicBlatt", "cnbcAnthropic"],
-    text: { de: "Preisfestsetzung für den 18.11.2026 und erster Handelstag für den 19.11.2026 erwartet, vorbehaltlich der Freigabe durch die Aufsicht.", en: "Pricing expected for 18 November 2026 and first day of trading for 19 November 2026, subject to regulatory clearance.", tr: "Fiyat belirlemenin 18.11.2026'da, ilk işlem gününün 19.11.2026'da olması bekleniyor; düzenleyici onayına bağlıdır." } }
+  { anbieter: "anthropic", status: "notiert", platz: "Nasdaq", kuerzel: "ANT", handel: "2026-11-19", preis: 83, waehrung: "USD", aktien: 980000000, quellen: ["anthropicPreis", "anthropicAbschluss"],
+    text: { de: "Ausgabepreis am 18.11.2026 festgesetzt. Die Banken haben ihre Option auf weitere 147 Mio. Aktien voll ausgeübt; insgesamt wurden 1,127 Mrd. Aktien verkauft. Bruttoerlös rund 93,5 Mrd. USD, davon rund 91,6 Mrd. USD für Anthropic.", en: "Offering price set on 18 November 2026. The underwriters exercised their option for a further 147 million shares in full; 1.127 billion shares were sold in total. Gross proceeds of about USD 93.5 billion, of which about USD 91.6 billion went to Anthropic.", tr: "Halka arz fiyatı 18.11.2026'da belirlendi. Aracı kurumlar 147 milyon ek hisse için opsiyonlarını tamamen kullandı; toplam 1,127 milyar hisse satıldı. Brüt gelir yaklaşık 93,5 milyar USD, bunun yaklaşık 91,6 milyar USD'si Anthropic'e gitti." } }
 ];
 
 // Finanzierungsrunden und Börsengänge mit Bewertung. betrag und bewertung in Milliarden der
@@ -55,8 +57,8 @@ window.KI_BOERSE = [
 window.KI_RUNDEN = [
   { anbieter: "anthropic", datum: "2026-05-28", art: { de: "Finanzierungsrunde Series H", en: "Series H funding round", tr: "Series H yatırım turu" }, betrag: 65, bewertung: 965, waehrung: "USD", quellen: ["anthropicSerieH"],
     geldgeber: { de: "Angeführt von Altimeter Capital, Dragoneer, Greenoaks und Sequoia Capital. Enthält 15 Mrd. USD früher zugesagter Mittel von Cloud-Konzernen, davon 5 Mrd. USD von Amazon.", en: "Led by Altimeter Capital, Dragoneer, Greenoaks and Sequoia Capital. Includes USD 15 billion of previously committed funds from cloud companies, of which USD 5 billion from Amazon.", tr: "Altimeter Capital, Dragoneer, Greenoaks ve Sequoia Capital öncülük etti. Bulut şirketlerinin daha önce taahhüt ettiği 15 milyar USD'yi içerir; bunun 5 milyar USD'si Amazon'dandır." } },
-  { anbieter: "anthropic", datum: "2026-11-10", boersengang: true, art: { de: "Börsengang, oberes Ende der Preisspanne", en: "IPO, top of the price range", tr: "Halka arz, fiyat aralığının üst sınırı" }, betrag: 64.35, betragBis: true, bewertung: 1405, bewertungBis: true, waehrung: "USD", quellen: ["cnbcAnthropic"],
-    geldgeber: { de: "Dazu eine Privatplatzierung über 26 Mrd. USD an AMD, Broadcom, Google, Micron, Microsoft, Nvidia und TSMC.", en: "Plus a private placement of USD 26 billion to AMD, Broadcom, Google, Micron, Microsoft, Nvidia and TSMC.", tr: "Ayrıca AMD, Broadcom, Google, Micron, Microsoft, Nvidia ve TSMC'ye 26 milyar USD'lik özel plasman." } },
+  { anbieter: "anthropic", datum: "2026-11-18", boersengang: true, art: { de: "Börsengang", en: "IPO", tr: "Halka arz" }, betrag: 93.5, betragRund: true, bewertung: null, waehrung: "USD", quellen: ["anthropicPreis", "anthropicAbschluss"],
+    geldgeber: { de: "980 Mio. Aktien zu je 83 USD und 147 Mio. Aktien aus der voll ausgeübten Mehrzuteilung. Dazu eine Privatplatzierung über rund 26,0 Mrd. USD an AMD, Broadcom, Google, Micron, Microsoft, NVIDIA und TSMC Partners; zusammen rund 119,5 Mrd. USD.", en: "980 million shares at USD 83 each and 147 million shares from the fully exercised over-allotment option. Plus a private placement of about USD 26.0 billion to AMD, Broadcom, Google, Micron, Microsoft, NVIDIA and TSMC Partners; about USD 119.5 billion in total.", tr: "Her biri 83 USD'den 980 milyon hisse ve tamamen kullanılan ek satış opsiyonundan 147 milyon hisse. Ayrıca AMD, Broadcom, Google, Micron, Microsoft, NVIDIA ve TSMC Partners'a yaklaşık 26,0 milyar USD'lik özel plasman; toplam yaklaşık 119,5 milyar USD." } },
   { anbieter: "openai", datum: "2026-06-08", datumBericht: true, art: { de: "Finanzierungsrunde Anfang 2026, laut Presse", en: "Funding round in early 2026, according to press reports", tr: "2026 başındaki yatırım turu, basına göre" }, betrag: 110, bewertung: 840, waehrung: "USD", quellen: ["alJazeeraOpenai"],
     geldgeber: { de: "Getragen von SoftBank, Amazon und Nvidia. Das Datum ist das des Berichts; OpenAIs eigene Mitteilung war nicht abrufbar.", en: "Backed by SoftBank, Amazon and Nvidia. The date is that of the report; OpenAI's own announcement could not be retrieved.", tr: "SoftBank, Amazon ve Nvidia destekledi. Tarih, haberin tarihidir; OpenAI'nin kendi duyurusuna erişilemedi." } },
   { anbieter: "xai", datum: "2026-06-12", boersengang: true, art: { de: "Börsengang von SpaceX, dem Mutterkonzern", en: "IPO of SpaceX, the parent company", tr: "Ana şirket SpaceX'in halka arzı" }, betrag: 75, bewertung: 1750, bewertungRund: true, waehrung: "USD", quellen: ["kqedSpacex", "secSpacex"],
@@ -73,7 +75,7 @@ window.KI_RUNDEN = [
 window.KI_ZEITRAEUME = {
   q3: { de: "3. Quartal 2026", en: "Q3 2026", tr: "2026 3. çeyrek" },
   neun: { de: "Januar bis September 2026", en: "January to September 2026", tr: "Ocak–Eylül 2026" },
-  nvidiaQ2: { de: "2. Quartal des Geschäftsjahrs 2027 (bis 26.07.2026)", en: "Q2 of fiscal year 2027 (to 26 July 2026)", tr: "2027 mali yılının 2. çeyreği (26.07.2026'ya kadar)" },
+  nvidiaQ3: { de: "3. Quartal des Geschäftsjahrs 2027 (bis 25.10.2026)", en: "Q3 of fiscal year 2027 (to 25 October 2026)", tr: "2027 mali yılının 3. çeyreği (25.10.2026'ya kadar)" },
   jahr: { de: "Gesamtjahr 2026, Ausblick der Firma", en: "Full year 2026, company outlook", tr: "2026 yılının tamamı, şirket öngörüsü" },
   stichtag: { de: "Stand 30.09.2026", en: "As of 30 September 2026", tr: "30.09.2026 itibarıyla" }
 };
@@ -89,8 +91,8 @@ window.KI_KENNZAHLEN = [
   { anbieter: "anthropic", groesse: "umsatz", wert: 33.24, zeitraum: "neun", quelle: "cnbcAnthropic" },
   { anbieter: "anthropic", groesse: "verlust", wert: 104, zeitraum: "neun", quelle: "cnbcAnthropic",
     hinweis: { de: "überwiegend Wertänderungen von Wandelanleihen und Derivaten", en: "mostly changes in the value of convertible notes and derivatives", tr: "çoğunlukla dönüştürülebilir tahvil ve türev araçların değer değişimleri" } },
-  { anbieter: "nvidia", groesse: "umsatz", wert: 96.2, zeitraum: "nvidiaQ2", quelle: "nvidiaQ2" },
-  { anbieter: "nvidia", groesse: "rechenzentren", wert: 89.0, zeitraum: "nvidiaQ2", quelle: "nvidiaQ2" },
+  { anbieter: "nvidia", groesse: "umsatz", wert: 115.8, zeitraum: "nvidiaQ3", quelle: "nvidiaQ3" },
+  { anbieter: "nvidia", groesse: "rechenzentren", wert: 107.6, zeitraum: "nvidiaQ3", quelle: "nvidiaQ3" },
   { anbieter: "coreweave", groesse: "umsatz", wert: 3.661, zeitraum: "q3", quelle: "coreweaveQ3" },
   { anbieter: "coreweave", groesse: "verlust", wert: 0.709, zeitraum: "q3", quelle: "coreweaveQ3" },
   { anbieter: "coreweave", groesse: "auftragsbestand", wert: 132.5, zeitraum: "stichtag", quelle: "coreweaveQ3" },

@@ -14,6 +14,11 @@
   const bereich = [...bereiche, ...nebenseiten].find(eintrag => eintrag.id === document.body.dataset.bereich) || bereiche[0];
   const versionsangabe = document.querySelector('meta[name="site-version"]');
   const seitenversion = versionsangabe ? versionsangabe.content : "";
+  // Gebaute Seiten (werkzeuge/bauen.mjs) liegen in einem Ordner je Sprache und nennen die Sprache
+  // am html-Element. Gemeinsame Dateien liegen dann eine Ebene höher.
+  const gebaut = sprachen.includes(document.documentElement.dataset.sprache);
+  const wurzel = gebaut ? "../" : "";
+  const dateiname = window.location.pathname.split("/").pop() || "index.html";
 
   // Einstellungen liegen im Browserspeicher. Ist er gesperrt, bleibt die Seite trotzdem bedienbar.
   function lesen(schluessel) {
@@ -32,12 +37,22 @@
     }
   }
 
-  // Die Sprache kommt aus der Adresse (?lang=tr), sonst aus dem Speicher, sonst ist sie Deutsch.
+  // Die Sprache kommt bei gebauten Seiten aus dem Ordner, sonst aus der Adresse (?lang=tr), sonst
+  // aus dem Speicher, sonst ist sie Deutsch.
   const adressSprache = new URLSearchParams(window.location.search).get("lang");
   const gespeicherteSprache = lesen("kiatlas-lang");
   const gespeicherteBewegung = lesen("kiatlas-bewegung");
-  let sprache = sprachen.includes(adressSprache) ? adressSprache : sprachen.includes(gespeicherteSprache) ? gespeicherteSprache : "de";
-  if (sprachen.includes(adressSprache)) merken("kiatlas-lang", sprache);
+  let sprache = gebaut ? document.documentElement.dataset.sprache : sprachen.includes(adressSprache) ? adressSprache : sprachen.includes(gespeicherteSprache) ? gespeicherteSprache : "de";
+  if (gebaut || sprachen.includes(adressSprache)) merken("kiatlas-lang", sprache);
+  // Eine gebaute Seite trägt den fertigen Inhalt schon im HTML, damit Suchmaschinen ihn lesen
+  // können. Die Skripte bauen ihn neu auf; vorher werden die vorbereiteten Plätze geleert.
+  if (gebaut) {
+    for (const kennung of ["leiste", "kopf", "fuss", document.body.dataset.bereich]) {
+      const platz = $(kennung);
+      if (platz) platz.replaceChildren();
+    }
+    for (const alt of document.querySelectorAll("body > .sprung")) alt.remove();
+  }
   let bewegung = gespeicherteBewegung === "an" || (gespeicherteBewegung !== "aus" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
   // T liest einen Text der Oberfläche nach seinem Schlüssel, L liest ein Feld mit den drei Sprachen.
@@ -150,7 +165,9 @@
 
   function titelBauen() {
     document.documentElement.lang = sprache;
-    document.title = (bereich.id === "start" ? "" : L(bereich.name) + " · ") + "KI/AI-Netz";
+    document.title = bereich.id === "start" ? "KI/AI-Netz · " + L(bereich.titel) + " " + L(bereich.akzent) : L(bereich.name) + " · KI/AI-Netz";
+    const beschreibung = document.querySelector('meta[name="description"]');
+    if (beschreibung) beschreibung.content = L(bereich.text);
     const zeiger = el("i", "zeiger");
     zeiger.setAttribute("aria-hidden", "true");
     $("seitentitel").replaceChildren(document.createTextNode(L(bereich.titel) + " "), el("span", "", L(bereich.akzent)), zeiger);
@@ -198,6 +215,11 @@
 
   function spracheSetzen(kennung) {
     if (!sprachen.includes(kennung) || kennung === sprache) return;
+    // Gebaute Seiten wechseln die Sprache über die Adresse: dieselbe Seite im Nachbarordner.
+    if (gebaut) {
+      window.location.href = "../" + kennung + "/" + dateiname + window.location.hash;
+      return;
+    }
     sprache = kennung;
     merken("kiatlas-lang", sprache);
     allesBauen();
@@ -221,6 +243,13 @@
     el,
     tafel,
     bereich,
+    wurzel,
+    gebaut,
+    // Liest eine Farbe aus den Grundwerten der Gestaltung, damit Schaubilder dem hellen und dem
+    // dunklen Thema folgen.
+    farbe: name => window.getComputedStyle(document.documentElement).getPropertyValue("--" + name).trim(),
+    // Adresse der Seite einer Firma: in der gebauten Fassung eine eigene Datei je Firma.
+    firmaAdresse: kennung => gebaut ? "firma-" + kennung + ".html" : "firma.html?id=" + encodeURIComponent(kennung),
     sprache: () => sprache,
     bewegung: () => bewegung
   };

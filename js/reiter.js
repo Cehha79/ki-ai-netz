@@ -2,6 +2,8 @@
 // in der der gewählte Baustein steht. Jeder Baustein liegt in einer eigenen Datei (js/<seite>-<name>.js) und
 // trägt sich in KI_SCHAUBILDER ein.
 // Der Platz auf der Seite trägt als id die Kennung des Bereichs.
+// In der gebauten Fassung hat jeder Baustein eine eigene Datei (technik-kontext.html), damit
+// Suchmaschinen ihn finden; der erste Baustein steht auf der Seite des Bereichs selbst.
 // Braucht js/rahmen.js; diese Datei wird nach den Bausteinen geladen.
 (() => {
   "use strict";
@@ -13,11 +15,18 @@
   const vorhanden = bereich.bausteine.filter(baustein => schaubilder[baustein.id]);
   if (!ziel || !vorhanden.length) return;
 
-  const ausAdresse = () => decodeURIComponent(window.location.hash.slice(1));
+  const gebaut = window.Rahmen.gebaut;
+  const ausDatei = new RegExp("^" + bereich.id + "-([a-z0-9]+)\\.html$").exec(window.location.pathname.split("/").pop() || "");
+  const ausAdresse = () => decodeURIComponent(window.location.hash.slice(1)) || (gebaut && ausDatei ? ausDatei[1] : "");
+  const dateiVon = id => id === vorhanden[0].id ? bereich.datei : bereich.datei.replace(".html", "-" + id + ".html");
   let aktiv = schaubilder[ausAdresse()] ? ausAdresse() : vorhanden[0].id;
 
   function waehlen(id, vonHand) {
     if (!schaubilder[id]) return;
+    if (gebaut && vonHand) {
+      window.location.href = dateiVon(id);
+      return;
+    }
     aktiv = id;
     bauen();
     if (!vonHand) return;
@@ -52,6 +61,10 @@
     kasten.append(rumpf);
     ziel.replaceChildren(reiter, kasten);
     schaubilder[aktiv].bauen(rumpf);
+    // Titel und Beschreibung nennen den gewählten Baustein.
+    document.title = L(baustein.name) + " · " + L(bereich.name) + " · KI/AI-Netz";
+    const beschreibung = document.querySelector('meta[name="description"]');
+    if (beschreibung) beschreibung.content = L(baustein.name) + ": " + L(baustein.text) + ". " + L(bereich.text);
   }
 
   document.addEventListener("sprachwechsel", bauen);

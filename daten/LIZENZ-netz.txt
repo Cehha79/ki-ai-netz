@@ -1,0 +1,19 @@
+Quellen des Abhängigkeitsgraphen (daten/abhaengigkeiten.js und daten/offen/)
+
+1. AI Compute Deal Ledger, Regards of Wallstreet
+   https://www.regardsofwallstreet.com/data/ai-deals
+   Lizenz: Creative Commons Attribution 4.0 International (CC BY 4.0)
+   https://creativecommons.org/licenses/by/4.0/
+   Zitierweise laut Quelle: AI Compute Deal Ledger, Regards of Wallstreet,
+   https://www.regardsofwallstreet.com/data/ai-deals
+
+2. Epoch AI, "Data on AI data centers"
+   https://epoch.ai/data/data-centers
+   Lizenz: Creative Commons Attribution 4.0 International (CC BY 4.0)
+   Zitierweise laut Quelle: Epoch AI, 'Data on AI data centers'. Published online at epoch.ai.
+   Retrieved from 'https://epoch.ai/data/data-centers' [online resource].
+
+Aenderungen gegenueber den Quellen: Die Eintraege wurden zu Verbindungen zwischen Firmen
+zusammengefasst, Firmennamen vereinheitlicht und Notizen gekuerzt. Der Hersteller eines Chips
+ist aus dem Chip-Typ abgeleitet und so gekennzeichnet. Eigene Angaben stammen aus den jeweils
+genannten Mitteilungen und Geschaeftsberichten der Firmen.

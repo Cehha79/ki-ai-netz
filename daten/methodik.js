@@ -25,6 +25,13 @@ window.KI_DATENARTEN = [
     pflege: { de: "Mit einem Skript abgerufen. Es meldet neue und entfallene Modelle und geänderte Preise. models.dev kann den Anbietern hinterherhinken.", en: "Retrieved with a script. It reports new and removed models and changed prices. models.dev can lag behind the providers.", tr: "Bir betikle alınır. Betik yeni ve kaldırılan modelleri ve değişen fiyatları bildirir. models.dev sağlayıcıların gerisinde kalabilir." }
   },
   {
+    id: "abhaengigkeiten", rhythmus: "woche", seite: "index.html",
+    name: { de: "Abhängigkeiten", en: "Dependencies", tr: "Bağımlılıklar" },
+    einheit: { de: "Verbindungen", en: "connections", tr: "bağlantı" },
+    quelle: { de: "AI Compute Deal Ledger (Regards of Wallstreet) und Epoch AI, Data on AI data centers, beide unter CC BY 4.0; dazu eigene Angaben aus Mitteilungen und Geschäftsberichten der Firmen.", en: "AI Compute Deal Ledger (Regards of Wallstreet) and Epoch AI, Data on AI data centers, both under CC BY 4.0; plus our own figures from the companies' announcements and annual reports.", tr: "AI Compute Deal Ledger (Regards of Wallstreet) ve Epoch AI, Data on AI data centers; ikisi de CC BY 4.0 lisanslı. Ayrıca şirketlerin duyurularından ve faaliyet raporlarından kendi bilgilerimiz." },
+    pflege: { de: "Mit einem Skript abgerufen und zu Verbindungen zwischen Firmen zusammengefasst. Fremde Angaben stehen laut Quelle; die 15 größten Verträge sind in einer Stichprobe nachgelesen. Eigene Angaben sind an der Quelle geprüft.", en: "Retrieved with a script and combined into connections between companies. Third-party figures are shown as stated by their source; the 15 largest contracts have been verified in a sample check. Our own figures are checked at the source.", tr: "Bir betikle alınır ve şirketler arası bağlantılar hâlinde birleştirilir. Üçüncü taraf bilgileri kaynağın belirttiği şekliyle yer alır; en büyük 15 sözleşme örnek kontrolle doğrulanmıştır. Kendi bilgilerimiz kaynağında kontrol edilmiştir." }
+  },
+  {
     id: "beziehungen", rhythmus: "anlass", seite: "index.html",
     name: { de: "Beziehungen", en: "Relationships", tr: "İlişkiler" },
     einheit: { de: "Beziehungen", en: "relationships", tr: "ilişki" },
@@ -69,6 +76,10 @@ window.KI_DATENARTEN = [
 ];
 
 window.KI_GRENZEN = [
+  {
+    titel: { de: "Abhängigkeiten nur, soweit belegt", en: "Dependencies only as far as documented", tr: "Bağımlılıklar yalnızca belgelendiği ölçüde" },
+    text: { de: "Der Plan zeigt nur Verbindungen, zu denen eine Quelle vorliegt. Verträge mit ungenanntem Partner fehlen, ebenso alles, was Firmen nicht offenlegen. Die Zahl der Firmen, die an einer Firma hängen, sagt nichts über die Stärke der Abhängigkeit.", en: "The plan shows only connections for which there is a source. Contracts with an unnamed partner are missing, as is everything companies do not disclose. The number of companies that depend on a company says nothing about the strength of the dependency.", tr: "Plan yalnızca kaynağı bulunan bağlantıları gösterir. Ortağı açıklanmayan sözleşmeler ve şirketlerin açıklamadığı her şey eksiktir. Bir şirkete bağımlı şirketlerin sayısı, bağımlılığın gücü hakkında bir şey söylemez." }
+  },
   {
     titel: { de: "Nicht vollständig", en: "Not complete", tr: "Eksiksiz değil" },
     text: { de: "Die Website zeigt eine Auswahl von Anbietern. Es gibt weit mehr Firmen und Modelle, als hier stehen.", en: "The website shows a selection of providers. There are far more companies and models than appear here.", tr: "Site, sağlayıcılardan bir seçki gösterir. Burada yer alanlardan çok daha fazla şirket ve model vardır." }

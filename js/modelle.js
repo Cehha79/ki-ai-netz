@@ -330,7 +330,7 @@
     const gewaehlt = vergleich.includes(schluessel(modell));
     const eintrag = nachKennung.get(modell.anbieter);
     const halb = gewaehlt ? 5.5 : 3;
-    const marke = svgKnoten("rect", { x: x - halb, y: y - halb, width: halb * 2, height: halb * 2, fill: gewaehlt ? "#ffb000" : farben[eintrag.gruppe], class: "punkt" + (gewaehlt ? " gewaehlt" : "") });
+    const marke = svgKnoten("rect", { x: x - halb, y: y - halb, width: halb * 2, height: halb * 2, fill: gewaehlt ? window.Rahmen.farbe("bernstein") : farben[eintrag.gruppe], class: "punkt" + (gewaehlt ? " gewaehlt" : "") });
     marke.append(svgKnoten("title", {}, modell.name + " · " + eintrag.name + " · " + angabe));
     marke.addEventListener("click", () => vergleichUmschalten(schluessel(modell)));
     return marke;
@@ -366,7 +366,7 @@
         const hoch = y - 12 - stufe * 13;
         stufe++;
         diagramm.append(
-          svgKnoten("line", { x1: x, y1: y, x2: x, y2: hoch + 3, stroke: "#ffb000" }),
+          svgKnoten("line", { x1: x, y1: y, x2: x, y2: hoch + 3, stroke: window.Rahmen.farbe("bernstein") }),
           svgKnoten("text", { x: nachLinks ? x - 5 : x + 5, y: hoch, "text-anchor": nachLinks ? "end" : "start", class: "betont", lang: "en" }, modell.name)
         );
       }

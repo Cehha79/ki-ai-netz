@@ -207,7 +207,7 @@
     teile.push(quellen);
 
     const zumPlan = el("a", "profil-verweis", T("profil.imPlan") + " →");
-    zumPlan.href = "index.html#" + eintrag.id;
+    zumPlan.href = "index.html#firma=" + eintrag.id;
     teile.push(zumPlan);
     profil.replaceChildren(...teile);
   }

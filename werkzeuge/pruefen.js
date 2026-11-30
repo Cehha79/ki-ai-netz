@@ -356,7 +356,7 @@ if (!gibtEs("daten/methodik.js")) {
 } else {
   const daten = {};
   new Function("window", lies("daten/methodik.js"))(daten);
-  const bekannteArten = ["anbieter", "spitzenmodelle", "modelle", "beziehungen", "abos", "finanzen", "glossar", "logos", "schaubilder"];
+  const bekannteArten = ["anbieter", "spitzenmodelle", "modelle", "abhaengigkeiten", "beziehungen", "abos", "finanzen", "glossar", "logos", "schaubilder"];
   for (const art of daten.KI_DATENARTEN || []) {
     const ort = "methodik." + art.id;
     if (!bekannteArten.includes(art.id)) melden(ort + ": für diese Datenart kennt js/methodik.js weder Umfang noch Prüfdatum");
@@ -392,6 +392,101 @@ if (!gibtEs("daten/datenschutz.js")) {
   if (!(hinweise.abschnitte || []).length) melden("datenschutz: Abschnitte fehlen");
 }
 
+// 12. Abhängigkeitsgraph: eigene Angaben, erzeugte Datei und offene Daten.
+const netzEigen = laden("daten/netz-eigen.js", "KI_NETZ_EIGEN");
+const netz = gibtEs("daten/abhaengigkeiten.js") ? laden("daten/abhaengigkeiten.js", "KI_NETZ") : null;
+const netzStand = netz ? laden("daten/abhaengigkeiten.js", "KI_NETZ_STAND") : null;
+const istTag = wert => /^\d{4}-\d{2}-\d{2}$/.test(wert || "");
+{
+  sprachenPruefen(netzEigen.schichten, "netz-eigen.schichten");
+  if (!istTag(netzEigen.geprueftAm)) melden("netz-eigen: geprueftAm fehlt oder ist kein Datum");
+  const schichtIds = new Set(netzEigen.schichten.map(s => s.id));
+  for (const [kennung, fest] of Object.entries(netzEigen.firmen)) if (!schichtIds.has(fest.schicht)) melden("netz-eigen: unbekannte Schicht bei " + kennung);
+  sprachenPruefen(netzEigen.stichprobe.abweichend, "netz-eigen.stichprobe.abweichend");
+  if (!istTag(netzEigen.stichprobe.geprueftAm)) melden("netz-eigen: Datum der Stichprobe fehlt");
+  netzEigen.kanten.forEach((kante, nummer) => {
+    const ort = "netz-eigen.kanten[" + nummer + "] " + kante.von + " → " + kante.nach;
+    if (!["chips", "rechner", "energie", "geld"].includes(kante.art)) melden(ort + ": unbekannte Art „" + kante.art + "“");
+    if (!istTag(kante.datum)) melden(ort + ": Datum fehlt");
+    if (typeof kante.gesichert !== "boolean") melden(ort + ": gesichert fehlt");
+    if (!kante.quelle || !/^https:\/\//.test(kante.quelle.url || "") || !kante.quelle.name) melden(ort + ": Quelle fehlt");
+    sprachenPruefen({ text: kante.text || { de: "" } }, ort);
+  });
+}
+if (!netz) melden("daten/abhaengigkeiten.js fehlt: node werkzeuge/abhaengigkeiten-holen.js laufen lassen");
+else {
+  for (const feld of ["erzeugt", "ledger", "epoch", "eigen"]) if (!istTag(netzStand[feld])) melden("abhaengigkeiten: Stand „" + feld + "“ fehlt");
+  if (netzStand.eigen !== netzEigen.geprueftAm) melden("abhaengigkeiten.js ist älter als netz-eigen.js: Werkzeug neu laufen lassen");
+  const netzFirmen = new Map(netz.firmen.map(firma => [firma.id, firma]));
+  if (netzFirmen.size !== netz.firmen.length) melden("abhaengigkeiten: Firma doppelt");
+  for (const firma of netz.firmen) {
+    if (!netz.schichten[firma.schicht]) melden("abhaengigkeiten: Schicht fehlt bei " + firma.id);
+    if (typeof firma.x !== "number" || typeof firma.y !== "number") melden("abhaengigkeiten: Lage fehlt bei " + firma.id);
+    if (firma.anbieter && !anbieter.some(eintrag => eintrag.id === firma.anbieter)) melden("abhaengigkeiten: unbekannter Anbieter bei " + firma.id);
+  }
+  const verbunden = new Set();
+  netz.kanten.forEach(kante => {
+    const ort = "abhaengigkeiten: " + kante.von + " → " + kante.nach;
+    if (!netzFirmen.has(kante.von) || !netzFirmen.has(kante.nach)) melden(ort + ": Firma unbekannt");
+    if (!["chips", "rechner", "energie", "geld"].includes(kante.art)) melden(ort + ": unbekannte Art");
+    if (!kante.belege.length) melden(ort + ": ohne Beleg");
+    verbunden.add(kante.von);
+    verbunden.add(kante.nach);
+    for (const beleg of kante.belege) {
+      if (!["ledger", "epoch", "eigen"].includes(beleg.h)) melden(ort + ": unbekannte Herkunft");
+      if (!beleg.quellen.some(quelle => /^https?:\/\//.test(quelle.u))) hinweise.push(ort + ": Beleg ohne abrufbare Quelle (" + beleg.h + ")");
+      if (beleg.h === "eigen") sprachenPruefen({ text: beleg.text }, ort);
+      if (beleg.h === "ledger" && !texte["netzTyp." + beleg.typ]) melden(ort + ": Text für Vertragsart „" + beleg.typ + "“ fehlt");
+      if (beleg.h === "ledger" && !texte["netzStatus." + beleg.status]) melden(ort + ": Text für Status „" + beleg.status + "“ fehlt");
+      if (beleg.h === "epoch" && !texte["netzVertrauen." + beleg.vertrauen]) melden(ort + ": Text für Einstufung „" + beleg.vertrauen + "“ fehlt");
+    }
+  });
+  for (const firma of netz.firmen) if (!verbunden.has(firma.id)) melden("abhaengigkeiten: Firma ohne Verbindung: " + firma.id);
+  for (const datei of ["daten/offen/abhaengigkeiten.json", "daten/offen/abhaengigkeiten.csv", "daten/LIZENZ-netz.txt"]) if (!gibtEs(datei)) melden("fehlt: " + datei);
+}
+
+// 13. Gebaute Fassung in docs/: jede Seite in drei Sprachen, Sprachverweise, Sitemap, Alter.
+let gebauteSeiten = 0;
+if (!gibtEs("docs")) hinweise.push("docs/ fehlt: node werkzeuge/bauen.mjs baut die veröffentlichte Fassung");
+else if (netz) {
+  const bauSprachen = ["en", "de", "tr"];
+  const dateien = [
+    ...alleSeiten.map(seite => seite.datei),
+    ...bereiche.flatMap(bereich => bereich.bausteine.filter(baustein => baustein.id).slice(1).map(baustein => bereich.datei.replace(".html", "-" + baustein.id + ".html"))),
+    ...netz.firmen.map(firma => "firma-" + firma.id + ".html")
+  ];
+  const sitemap = gibtEs("docs/sitemap.xml") ? lies("docs/sitemap.xml") : "";
+  if (!sitemap) melden("docs/sitemap.xml fehlt");
+  for (const sprache of bauSprachen) {
+    for (const datei of dateien) {
+      const ort = "docs/" + sprache + "/" + datei;
+      if (!gibtEs(ort)) {
+        melden(ort + " fehlt");
+        continue;
+      }
+      gebauteSeiten += 1;
+      const seite = lies(ort);
+      if (!seite.includes('<html lang="' + sprache + '"')) melden(ort + ": Sprache am html-Element stimmt nicht");
+      if (!seite.includes('data-sprache="' + sprache + '"')) melden(ort + ": data-sprache fehlt");
+      if (seite.includes("data-fehler=")) melden(ort + ": beim Bauen ist ein Fehler aufgetreten");
+      if ((seite.match(/rel="alternate" hreflang="/g) || []).length !== 4) melden(ort + ": Sprachverweise unvollständig");
+      const eigene = seite.match(/<link rel="canonical" href="([^"]+)">/);
+      if (!eigene) melden(ort + ": canonical fehlt");
+      else if (!sitemap.includes("<loc>" + eigene[1] + "</loc>")) melden(ort + ": Adresse fehlt in der Sitemap");
+      if (!seite.includes('property="og:image"')) melden(ort + ": Vorschaubild fehlt");
+      if (/(?:src|href)="(?:css|js|daten|assets)\//.test(seite)) melden(ort + ": Pfad ohne ../ zu gemeinsamen Dateien");
+    }
+    if (!gibtEs("docs/" + sprache + "/feed.xml")) melden("docs/" + sprache + "/feed.xml fehlt");
+    if (!gibtEs("docs/assets/vorschau-" + sprache + ".jpg")) hinweise.push("Vorschaubild fehlt: node werkzeuge/bauen.mjs --bilder");
+  }
+  for (const seite of alleSeiten) if (!gibtEs("docs/" + seite.datei)) melden("docs/" + seite.datei + " (Weiche) fehlt");
+  // Die gebaute Fassung muss jünger sein als jede Quelle, sonst zeigt sie einen alten Stand.
+  const alter = datei => fs.statSync(path.join(wurzel, datei)).mtimeMs;
+  const quellen = [...alleSeiten.map(seite => seite.datei), ...["css", "js", "daten"].flatMap(ordner => fs.readdirSync(path.join(wurzel, ordner)).filter(name => /\.(js|css)$/.test(name)).map(name => ordner + "/" + name))];
+  const juengste = quellen.reduce((a, b) => alter(a) > alter(b) ? a : b);
+  if (gibtEs("docs/en/index.html") && alter(juengste) > alter("docs/en/index.html")) melden("docs/ ist älter als " + juengste + ": node werkzeuge/bauen.mjs laufen lassen");
+}
+
 const bausteine = bereiche.reduce((summe, bereich) => summe + bereich.bausteine.length, 0);
 console.log("Geprüft: " + bereiche.length + " Bereiche, " + nebenseiten.length + " Nebenseite, " + bausteine + " Bausteine, " + Object.keys(texte).length + " Texte der Oberfläche, " + anbieter.length + " Anbieter, " + beziehungen.length + " Beziehungen, " + modelle.length + " Modelle, " + abos.length + " Abos, " + glossar.length + " Begriffe, " + finanzQuellen + " Finanzquellen, drei Sprachen.");
 for (const [datei, seiten] of versionen) console.log("  " + datei + "  ?v=" + [...new Set(seiten.values())].join(","));
@@ -401,4 +496,5 @@ if (fehler.length) {
   for (const eintrag of fehler) console.log("  - " + eintrag);
   process.exit(1);
 }
+if (netz) console.log("Abhängigkeitsgraph: " + netz.firmen.length + " Firmen, " + netz.kanten.length + " Verbindungen, " + netz.kanten.reduce((summe, kante) => summe + kante.belege.length, 0) + " Belege. Gebaute Seiten: " + gebauteSeiten + ".");
 console.log("Keine Fehler.");

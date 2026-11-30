@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cehha79.github.io/ki-ai-netz/sitemap.xml

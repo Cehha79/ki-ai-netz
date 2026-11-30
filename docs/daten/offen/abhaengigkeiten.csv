@@ -1,0 +1,219 @@
+from,to,type,circular,origin,detail,amount_usd,mw,date,status_or_confidence,source
+ai-xpv-platform,anthropic,compute,false,epoch,user: Anthropic Lake Mariner,,210,,likely,https://investors.terawulf.com/news-events/press-releases/detail/132/terawulf-reports-fourth-quarter-and-full-year-2025-results
+ai-xpv-platform,anthropic,compute,false,epoch,user: Anthropic Abernathy,,,,likely,https://www.sec.gov/Archives/edgar/data/1083301/000110465925102858/tm2529509d1_8k.htm
+ai-xpv-platform,anthropic,compute,false,epoch,user: Anthropic River Bend,,,,confident,https://www.prnewswire.com/news-releases/hut-8-signs-15-year-245-mw-ai-data-center-lease-at-river-bend-campus-with-total-contract-value-of-7-0-billion-302644600.html
+akamai,anthropic,compute,false,ledger,cloud_services,11600000000,,2026-09-24,binding,https://www.sec.gov/Archives/edgar/data/0001086222/000119312526401048/d288154dex991.htm
+aker-asa,nscale,money,false,epoch,investor: Microsoft Narvik Norway,,,,likely,https://www.nscale.com/press-releases/nscale-microsoft-norway
+alliant-energy,meta,power,false,epoch,power: QTS Cedar Rapids,,,,speculative,https://cdn.misoenergy.org/NEW%20LOAD%20ANNOUNCEMENTS%20IN%20MISO%20REGIONS%2012062024684954.pdf
+amazon,anthropic,money,true,ledger,compute_equity,25000000000,,2026-04-20,binding,https://www.cnbc.com/2026/04/20/amazon-invest-up-to-25-billion-in-anthropic-part-of-ai-infrastructure.html
+amazon,anthropic,money,true,ledger,compute_equity,4000000000,,2024-11-22,binding,https://www.cnbc.com/2024/11/22/amazon-to-invest-another-4-billion-in-anthropic-openais-biggest-rival.html
+amazon,anthropic,compute,true,ledger,cloud_services,110000000000,,2026-04-20,binding,https://www.anthropic.com/news/anthropic-amazon-compute
+amazon,anthropic,compute,true,epoch,user: Anthropic-Amazon New Carlisle,,1037,,confident,https://drive.google.com/file/d/1BKiTFNUk2KDaUaiHG7fz0KlkNSBTHzbb/view?usp=sharing
+amazon,anthropic,compute,true,epoch,user: Amazon Madison Mega Site,,284,,speculative,https://drive.google.com/file/d/1lhSF8TBA7fNWsN4Onj-nfL7X_-BN573r/view?usp=sharing
+amazon,anthropic,compute,true,epoch,user: Amazon Ridgeland,,228,,speculative,https://drive.google.com/file/d/1dQ5Pxl7rQAHLvHoTYrpOX32WAolo46d7/view?usp=sharing
+amazon,anthropic,compute,true,epoch,user: AWS Berwick,,108,,speculative,https://www.nytimes.com/2025/06/24/technology/amazon-ai-data-centers.html
+amazon,anthropic,compute,true,own,Computing capacity of up to 5 gigawatts,,,2026-05-28,checked at source,https://www.anthropic.com/news/series-h
+amazon,openai,money,false,own,Funding round of March 2026,,,2026-03-31,press or not checked directly,https://openai.com/index/accelerating-the-next-phase-ai/
+amd,anthropic,chips,true,ledger,chip_purchase,,2000,2026-07-22,binding,https://ir.amd.com/news-events/press-releases/detail/1292/amd-and-anthropic-announce-strategic-partnership-to-deploy-up-to-2-gigawatts-of-amd-instinct-mi450-series-gpus
+amd,anthropic,money,true,ledger,compute_equity,5000000000,,2026-07-22,binding,https://ir.amd.com/news-events/press-releases/detail/1292/amd-and-anthropic-announce-strategic-partnership-to-deploy-up-to-2-gigawatts-of-amd-instinct-mi450-series-gpus
+amd,anthropic,money,true,own,Private placement alongside the IPO,,,2026-11-20,checked at source,https://www.anthropic.com/news/ipo-close
+american-electric-power,meta,power,false,epoch,power: Meta Prometheus,,676,,confident,https://engineering.fb.com/2025/09/29/data-infrastructure/metas-infrastructure-evolution-and-the-advent-of-ai/
+american-electric-power,oracle,power,false,epoch,power: OpenAI Stargate Abilene,,824,,confident,https://drive.google.com/file/d/1oHWA9vmpvFOh-LvDy5fgq_wq5ITuxd1r/view?usp=sharing
+asml,intel,chips,false,own,Sole supplier of EUV lithography tools,,,2026-01-23,checked at source,https://www.sec.gov/Archives/edgar/data/50863/000005086326000011/intc-20251227.htm
+asml,micron,chips,false,own,"Purchase orders for multiple EUV tools (statement by Micron's CEO, 2021)",,,2021-07-01,press or not checked directly,https://www.theregister.com/2021/07/01/micron_announces_euv_fabs_by/
+asml,samsung,chips,false,own,EUV lithography; High NA EUV planned for DRAM volume manufacturing by 2028,,,2026-09-08,checked at source,https://news.samsung.com/global/samsung-electronics-and-asml-expand-strategic-collaboration-for-next-generation-semiconductor-manufacturing
+asml,sk-hynix,chips,false,own,High NA EUV lithography system EXE:5200B at the M16 fab,,,2025-09-03,checked at source,https://news.skhynix.com/sk-hynix-introduces-industrys-first-commercial-high-na-euv/
+asml,tsmc,chips,false,own,Equipment supplier honoured by TSMC (EUV not named in the quote),,,2026-11-17,checked at source,https://pr.tsmc.com/english/news/3355
+avangrid,meta,power,false,epoch,power: Meta-QTS Hillsboro 2,,180,,likely,https://q.com/data-centers/hillsboro-2/
+bitdeer,volta,compute,false,ledger,capacity_lease,4700000000,121,2026-08-04,binding,https://ir.bitdeer.com/news-releases/news-release-details/bitdeer-announces-47-billion-16-year-aihpc-data-center-lease
+blackstone,ai-xpv-platform,money,false,epoch,investor: Anthropic Lake Mariner,,210,,confident,https://investors.terawulf.com/news-events/press-releases/detail/132/terawulf-reports-fourth-quarter-and-full-year-2025-results
+blackstone,ai-xpv-platform,money,false,epoch,investor: Anthropic Abernathy,,,,confident,https://www.sec.gov/Archives/edgar/data/1083301/000110465925102858/tm2529509d1_8k.htm
+bloom-energy,oracle,power,false,epoch,power: OpenAI Stargate New Mexico,,,,confident,https://projectjupitertogether.com/
+blue-owl-capital,coreweave,money,false,epoch,investor: CoreWeave Lancaster Greenfield site,,,,confident,https://investors.coreweave.com/news/news-details/2025/CoreWeave-Announces-Multi-Billion-Dollar-Commitment-to-AI-Infrastructure-in-Pennsylvania/default.aspx
+broadcom,anthropic,chips,true,ledger,chip_purchase,161200000000,,2026-10-26,binding,https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
+broadcom,anthropic,money,true,own,Private placement alongside the IPO,,,2026-11-20,checked at source,https://www.anthropic.com/news/ipo-close
+broadcom,anthropic,compute,true,own,"Chips for the TPU capacity, together with Google",,,2026-05-28,checked at source,https://www.anthropic.com/news/series-h
+cipher-mining,anthropic,compute,false,epoch,user: Anthropic Barber Lake,,,,confident,https://www.globenewswire.com/news-release/2025/09/25/3156107/0/en/Cipher-Mining-Signs-168-MW-10-Year-AI-Hosting-Agreement-with-Fluidstack.html
+cisco,g42,money,false,epoch,investor: OpenAI Stargate UAE,,,,likely,https://www.khaleejtimes.com/uae/stargate-uae-phase-1-in-two-years
+core-scientific,amd,compute,false,ledger,capacity_lease,14000000000,530,2026-07-28,binding,https://investors.corescientific.com/news-events/press-releases/detail/138/core-scientific-and-amd-announce-infrastructure-partnership
+core42,g42,compute,false,epoch,user: Core42 Lake Mariner,,58,,likely,https://investors.terawulf.com/news-events/press-releases/detail/99/terawulf-to-deliver-over-70-mw-of-data-center
+coreweave,jane-street,compute,true,ledger,cloud_services,6000000000,,2026-04-15,binding,https://www.sec.gov/Archives/edgar/data/0001769628/000176962826000167/ex991.htm
+coreweave,meta,compute,false,ledger,cloud_services,21000000000,,2026-04-09,binding,https://www.cnbc.com/2026/04/09/meta-commits-to-spending-additional-21-billion-with-coreweave-.html
+coreweave,meta,compute,false,ledger,cloud_services,14200000000,,2025-09-30,binding,https://www.cnbc.com/2025/09/30/coreweave-meta-deal-ai.html
+coreweave,openai,compute,true,ledger,cloud_services,6500000000,,2025-09-25,binding,https://investors.coreweave.com/news/news-details/2025/CoreWeave-Expands-Agreement-with-OpenAI-by-up-to-6-5B/default.aspx
+coreweave,openai,compute,true,ledger,cloud_services,4000000000,,2025-05-14,binding,https://www.bloomberg.com/news/articles/2025-05-15/openai-expands-coreweave-tie-up-with-new-4-billion-cloud-deal
+coreweave,openai,compute,true,ledger,cloud_services,11900000000,,2025-03-10,binding,https://investors.coreweave.com/news/news-details/2025/CoreWeave-Announces-Agreement-with-OpenAI-to-Deliver-AI-Infrastructure/default.aspx
+coreweave,openai,compute,true,epoch,user: CoreWeave Denton TX,,262,,likely,https://investors.corescientific.com/news-events/press-releases/detail/110/core-scientific-and-coreweave-announce-1-2-billion-expansion-at-denton-tx-site
+coreweave,openai,compute,true,epoch,user: Coreweave Helios,,132,,speculative,https://investor.galaxy.com/news/news-details/2025/Galaxy-Announces-Third-Quarter-2025-Financial-Results/default.aspx
+coreweave,openai,compute,true,epoch,user: CoreWeave Ellendale ND,,68,,speculative,https://ir.applieddigital.com/news-events/press-releases/detail/123/applied-digital-announces-250mw-ai-data-center-lease-with
+coreweave,openai,compute,true,epoch,user: CoreWeave Chester VA,,82,,speculative,https://www.datacenterdynamics.com/en/news/chirisa-secures-200-million-loan-to-fit-out-virginia-data-center-for-coreweave/
+coreweave,openai,compute,true,epoch,user: CoreWeave Marble NC,,65,,speculative,https://investors.corescientific.com/sec-filings/all-sec-filings/content/0001628280-26-031246/q1fy26earningsdeck.htm
+coreweave,openai,compute,true,epoch,user: CoreWeave Norway,,42,,speculative,https://bulkinfrastructure.com/newsroom/coreweave-partners-with-bulk-infrastructure
+coreweave,openai,compute,true,epoch,user: CoreWeave Dalton 1 & 2,,28,,speculative,https://corescientific.com/high-density-data-centers/dalton-ga-dnn1-2/
+coreweave,openai,compute,true,epoch,user: CoreWeave Lancaster Greenfield site,,,,speculative,https://investors.coreweave.com/news/news-details/2025/CoreWeave-Announces-Multi-Billion-Dollar-Commitment-to-AI-Infrastructure-in-Pennsylvania/default.aspx
+coreweave,openai,compute,true,epoch,user: CoreWeave Muskogee OK,,,,speculative,https://investors.corescientific.com/news-events/press-releases/detail/99/core-scientific-and-port-muskogee-break-ground-on-100-mw-hpc-data-center
+dell,iren,chips,false,ledger,chip_purchase,5800000000,,2025-11-03,binding,https://iren.gcs-web.com/news-releases/news-release-details/iren-secures-97bn-ai-cloud-contract-microsoft
+digi-power-x,cerebras,compute,false,ledger,capacity_lease,1100000000,40,2026-05-08,binding,https://www.sec.gov/Archives/edgar/data/1854368/000121390026053566/ea0289585-8k_digi.htm
+duos-technologies,axe-compute,compute,false,ledger,capacity_lease,500000000,55,2026-08-17,binding,https://www.globenewswire.com/news-release/2026/08/17/3346084/12618/en/duos-technologies-signs-five-year-55-mw-hosting-agreements-with-axe-compute-valued-at-over-500-million.html
+duos-technologies,axe-compute,compute,false,ledger,capacity_lease,111000000,10,2026-07-16,binding,https://www.globenewswire.com/news-release/2026/07/16/3328431/0/en/duos-edge-ai-signs-five-year-10-mw-colocation-agreement-with-investment-grade-hyperscaler-valued-at-111-million-in-contracted-revenue.html
+engie,google,power,false,epoch,power: Google Waltham Cross,,88,,confident,https://datacenters.google/locations/waltham-cross/
+entergy,amazon,power,false,epoch,power: Amazon Ridgeland,,228,,confident,https://drive.google.com/file/d/1dQ5Pxl7rQAHLvHoTYrpOX32WAolo46d7/view?usp=sharing
+entergy,meta,power,false,epoch,power: Meta Hyperion,,,,confident,https://datacenters.atmeta.com/richland-parish-data-center/
+fabrinet,nvidia,chips,false,own,"Assembly, testing and packaging of final products",,,2026-02-25,checked at source,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
+first-solar,meta,power,false,epoch,power: Meta Huntsville,,146,,confident,https://plateauexcavation.com/projects/huntsville-meta-data-center-meta-project-ferris/
+g42,openai,compute,false,epoch,user: OpenAI Stargate UAE,,,,likely,https://www.khaleejtimes.com/uae/stargate-uae-phase-1-in-two-years
+galaxy-digital,coreweave,compute,false,ledger,capacity_lease,15000000000,526,2025-03-28,binding,https://www.prnewswire.com/news-releases/galaxy-completes-phase-i-of-its-helios-data-center-campus-delivering-133-megawatts-of-critical-it-load-to-coreweave-302818664.html
+georgia-power,microsoft,power,false,epoch,power: Microsoft Fairwater Atlanta,,636,,confident,https://drive.google.com/file/d/1p7aY9syz319IcEuyukgIIvzmhTNKRS6p/view?usp=sharing
+google,ai-xpv-platform,money,false,epoch,investor: Anthropic Lake Mariner,,210,,confident,https://investors.terawulf.com/news-events/press-releases/detail/132/terawulf-reports-fourth-quarter-and-full-year-2025-results
+google,ai-xpv-platform,money,false,epoch,investor: Anthropic Abernathy,,,,confident,https://www.sec.gov/Archives/edgar/data/1083301/000110465925102858/tm2529509d1_8k.htm
+google,anthropic,money,true,own,Private placement alongside the IPO,,,2026-11-20,checked at source,https://www.anthropic.com/news/ipo-close
+google,anthropic,compute,true,ledger,cloud_services,121300000000,,2026-10-26,binding,https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
+google,anthropic,compute,true,ledger,cloud_services,,1000,2025-10-23,binding,https://www.googlecloudpresscorner.com/2025-10-23-Anthropic-to-Expand-Use-of-Google-Cloud-TPUs-and-Services
+google,anthropic,compute,true,own,"5 gigawatts of TPU capacity, together with Broadcom",,,2026-05-28,checked at source,https://www.anthropic.com/news/series-h
+google,core42,money,false,epoch,investor: Core42 Lake Mariner,,58,,confident,https://investors.terawulf.com/news-events/press-releases/detail/99/terawulf-to-deliver-over-70-mw-of-data-center
+hive-digital,cohere,compute,false,ledger,cloud_services,220000000,,2026-06-18,binding,https://www.sec.gov/Archives/edgar/data/0001720424/000106299326003293/exhibit99-1.htm
+hon-hai,nvidia,chips,false,own,"Assembly, testing and packaging of final products",,,2026-02-25,checked at source,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
+hon-hai,nvidia,chips,false,own,"Manufacturing plant for AI supercomputers in Houston, Texas",,,2025-04-14,checked at source,https://blogs.nvidia.com/blog/nvidia-manufacture-american-made-ai-supercomputers-us/
+huawei,bytedance,chips,false,epoch,chips: VNET Bayin Ulanqab,,221,,derived from chip type,
+ibm,together-ai,compute,false,ledger,cloud_services,240000000,,2026-08-11,binding,https://newsroom.ibm.com/2026-08-11-IBM-and-Together-AI-Sign-Multi-Year-Agreement-to-Scale-Open-Source-AI-Inference-with-NVIDIA-AI-Infrastructure-on-IBM-Cloud
+idaho-power-company,meta,power,false,epoch,power: Meta Kuna,,152,,confident,https://datacenters.atmeta.com/wp-content/uploads/2025/02/Meta_s-Kuna-Data-Center.pdf
+iren,microsoft,compute,false,ledger,cloud_services,9700000000,200,2025-11-03,binding,https://iren.gcs-web.com/news-releases/news-release-details/iren-secures-97bn-ai-cloud-contract-microsoft
+iren,nvidia,compute,true,ledger,cloud_services,3400000000,60,2026-05-07,binding,https://www.globenewswire.com/news-release/2026/05/07/3290760/0/en/iren-secures-3-4bn-ai-cloud-contract-with-nvidia.html
+jane-street,coreweave,money,true,ledger,compute_equity,1000000000,,2026-04-15,binding,https://www.sec.gov/Archives/edgar/data/0001769628/000176962826000167/ex991.htm
+lambda,anthropic,compute,true,ledger,cloud_services,6400000000,,2026-10-26,binding,https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
+lambda,anthropic,compute,true,ledger,cloud_services,34900000000,,2026-08-31,binding,https://www.bloomberg.com/news/articles/2026-08-31/anthropic-seals-35-billion-cloud-deal-with-nvidia-backed-lambda
+mgx,openai,money,true,ledger,build_contract,500000000000,10000,2025-01-21,framework,https://openai.com/index/announcing-the-stargate-project/
+micron,anthropic,money,false,own,Private placement alongside the IPO,,,2026-11-20,checked at source,https://www.anthropic.com/news/ipo-close
+micron,nvidia,chips,false,own,Supply of memory chips,,,2026-02-25,checked at source,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
+micron,nvidia,chips,false,own,HBM4 memory for the NVIDIA Vera Rubin platform,,,2026-03-16,checked at source,https://investors.micron.com/news/press-release/2026/Micron-in-High-Volume-Production-of-HBM4-Designed-for-NVIDIA-Vera-Rubin-PCIe-Gen6-SSD-and-SOCAMM2-03-16-2026/default.aspx
+microsoft,anthropic,money,true,ledger,compute_equity,15000000000,,2025-11-18,binding,https://blogs.microsoft.com/blog/2025/11/18/microsoft-nvidia-and-anthropic-announce-strategic-partnerships/
+microsoft,anthropic,money,true,own,Private placement alongside the IPO,,,2026-11-20,checked at source,https://www.anthropic.com/news/ipo-close
+microsoft,anthropic,compute,true,ledger,cloud_services,47200000000,,2025-11-18,binding,https://blogs.microsoft.com/blog/2025/11/18/microsoft-nvidia-and-anthropic-announce-strategic-partnerships/
+microsoft,openai,money,true,own,Funding round of March 2026,,,2026-03-31,press or not checked directly,https://openai.com/index/accelerating-the-next-phase-ai/
+microsoft,openai,compute,true,epoch,user: Microsoft Fairwater Atlanta,,636,,likely,https://drive.google.com/file/d/1p7aY9syz319IcEuyukgIIvzmhTNKRS6p/view?usp=sharing
+microsoft,openai,compute,true,epoch,user: Microsoft Fairwater Wisconsin,,369,,likely,https://blogs.microsoft.com/blog/2025/09/18/inside-the-worlds-most-powerful-ai-datacenter/
+microsoft,openai,compute,true,epoch,user: Microsoft Goodyear,,202,,likely,https://gis.maricopa.gov/aqd/recordsviewer/#
+microsoft,openai,compute,true,epoch,user: Microsoft Project Osmium,,190,,speculative,https://newsletter.semianalysis.com/p/microsofts-ai-strategy-deconstructed
+mlgw,spacexai,power,false,epoch,power: Colossus 1,,340,,confident,https://drive.google.com/file/d/17WAFThn95X85ebzA_e19R1zYycwFzAl2/view?usp=sharing
+nebius,microsoft,compute,false,ledger,cloud_services,17400000000,,2025-09-08,binding,https://nebius.com/newsroom/nebius-announces-multi-billion-dollar-agreement-with-microsoft-for-ai-infrastructure
+nebius,microsoft,compute,false,epoch,user: Microsoft-Nebius New Jersey,,50,,likely,https://nebius.com/newsroom/nebius-accelerates-us-expansion-adding-up-to-300-mw-capacity-at-new-data-center-in-new-jersey
+nebius,microsoft,compute,false,epoch,user: Nebius Mantsala,,75,,speculative,https://nebius.com/newsroom/nebius-to-triple-capacity-at-finland-data-center-to-75-mw
+nextera-energy-resources,meta,power,false,epoch,power: Meta Huntsville,,146,,confident,https://plateauexcavation.com/projects/huntsville-meta-data-center-meta-project-ferris/
+nscale,anthropic,compute,false,ledger,cloud_services,44600000000,460,2026-08-26,binding,https://www.bloomberg.com/news/articles/2026-08-26/anthropic-to-pay-nscale-45-billion-for-ai-computing-power
+nscale,microsoft,compute,false,epoch,user: Start Campus Sines Data Campus,,33,,confident,https://www.startcampus.pt/sines
+nscale,microsoft,compute,false,epoch,user: Microsoft Narvik Norway,,,,likely,https://www.nscale.com/press-releases/nscale-microsoft-norway
+nvidia,alibaba,chips,false,epoch,chips: Alibaba Zhangbei,,169,,derived from chip type,
+nvidia,amazon,chips,false,epoch,chips: AWS New Albany,,213,,derived from chip type,https://newalbanyohio.org/community-development/project-updates/
+nvidia,anthropic,money,true,ledger,compute_equity,15000000000,,2025-11-18,binding,https://blogs.microsoft.com/blog/2025/11/18/microsoft-nvidia-and-anthropic-announce-strategic-partnerships/
+nvidia,anthropic,money,true,own,Private placement alongside the IPO,,,2026-11-20,checked at source,https://www.anthropic.com/news/ipo-close
+nvidia,bytedance,chips,false,epoch,chips: Bridge Data Centres MY06,,243,,derived from chip type,https://www.bridgedatacentres.com/bridge-data-centres-and-bca-international-to-partner-to-promote-green-data-centers-globally/
+nvidia,core42,chips,false,epoch,chips: Core42 Lake Mariner,,58,,derived from chip type,https://investors.terawulf.com/news-events/press-releases/detail/99/terawulf-to-deliver-over-70-mw-of-data-center
+nvidia,coreweave,chips,false,epoch,chips: CoreWeave Denton TX,,262,,derived from chip type,https://investors.corescientific.com/news-events/press-releases/detail/110/core-scientific-and-coreweave-announce-1-2-billion-expansion-at-denton-tx-site
+nvidia,coreweave,chips,false,epoch,chips: Coreweave Helios,,132,,derived from chip type,https://investor.galaxy.com/news/news-details/2025/Galaxy-Announces-Third-Quarter-2025-Financial-Results/default.aspx
+nvidia,coreweave,chips,false,epoch,chips: CoreWeave Ellendale ND,,68,,derived from chip type,https://ir.applieddigital.com/news-events/press-releases/detail/123/applied-digital-announces-250mw-ai-data-center-lease-with
+nvidia,coreweave,chips,false,epoch,chips: CoreWeave Chester VA,,82,,derived from chip type,https://www.datacenterdynamics.com/en/news/chirisa-secures-200-million-loan-to-fit-out-virginia-data-center-for-coreweave/
+nvidia,coreweave,chips,false,epoch,chips: CoreWeave Marble NC,,65,,derived from chip type,https://investors.corescientific.com/sec-filings/all-sec-filings/content/0001628280-26-031246/q1fy26earningsdeck.htm
+nvidia,coreweave,chips,false,epoch,chips: CoreWeave Norway,,42,,derived from chip type,https://bulkinfrastructure.com/newsroom/coreweave-partners-with-bulk-infrastructure
+nvidia,coreweave,chips,false,epoch,chips: CoreWeave Dalton 1 & 2,,28,,derived from chip type,https://corescientific.com/high-density-data-centers/dalton-ga-dnn1-2/
+nvidia,coreweave,chips,false,epoch,chips: CoreWeave Muskogee OK,,,,derived from chip type,https://investors.corescientific.com/news-events/press-releases/detail/99/core-scientific-and-port-muskogee-break-ground-on-100-mw-hpc-data-center
+nvidia,coreweave,compute,false,own,Vera Rubin NVL72 runs in the CoreWeave Cloud,,,2026-09-30,checked at source,https://coreweave.com/news/coreweave-delivers-nvidia-vera-rubin-nvl72-performance-at-production-scale-starting-with-cognition
+nvidia,firmus,chips,false,epoch,chips: Southgate Melbourne,,41,,derived from chip type,https://firmus.co/newsroom/southgate-expansion
+nvidia,g42,chips,true,epoch,chips: OpenAI Stargate UAE,,,,derived from chip type,https://www.khaleejtimes.com/uae/stargate-uae-phase-1-in-two-years
+nvidia,g42,money,true,epoch,investor: OpenAI Stargate UAE,,,,likely,https://www.khaleejtimes.com/uae/stargate-uae-phase-1-in-two-years
+nvidia,google,chips,false,epoch,chips: Goodnight,,,,derived from chip type,https://www.co.armstrong.tx.us/upload/page/5361/Amended_Restated_Consolidated%20Second%20Property%20Tax%20Abatement%20Agreement%20%20GNDC1_ArmstrongCounty.pdf
+nvidia,huawei,chips,false,epoch,chips: Huawei Wuhu,,197,,derived from chip type,
+nvidia,meta,chips,false,epoch,chips: Meta Prometheus,,676,,derived from chip type,https://engineering.fb.com/2025/09/29/data-infrastructure/metas-infrastructure-evolution-and-the-advent-of-ai/
+nvidia,meta,chips,false,epoch,chips: Meta Rosemount,,178,,derived from chip type,https://datacenters.atmeta.com/2024/03/hello-rosemount/
+nvidia,meta,chips,false,epoch,chips: Meta Jeffersonville,,178,,derived from chip type,https://datacenters.atmeta.com/wp-content/uploads/2025/02/Meta_s-Jeffersonville-Data-Center.pdf
+nvidia,meta,chips,false,epoch,chips: Meta Temple,,178,,derived from chip type,https://jedunn.com/projects/meta-temple-data-center/
+nvidia,meta,chips,false,epoch,chips: Meta Montgomery,,153,,derived from chip type,https://datacenters.atmeta.com/2024/05/hello-montgomery/
+nvidia,meta,chips,false,epoch,chips: Meta Kuna,,152,,derived from chip type,https://datacenters.atmeta.com/wp-content/uploads/2025/02/Meta_s-Kuna-Data-Center.pdf
+nvidia,meta,chips,false,epoch,chips: Meta Cheyenne,,152,,derived from chip type,https://datacenters.atmeta.com/2024/07/hello-cheyenne/
+nvidia,meta,chips,false,epoch,chips: Meta Huntsville,,146,,derived from chip type,https://plateauexcavation.com/projects/huntsville-meta-data-center-meta-project-ferris/
+nvidia,meta,chips,false,epoch,chips: Meta Eagle Mountain,,133,,derived from chip type,https://www.facebook.com/EagleMountainDataCenter/posts/517902967007646
+nvidia,meta,chips,false,epoch,chips: Meta Aiken,,129,,derived from chip type,https://datacenters.atmeta.com/2024/08/hello-south-carolina/
+nvidia,meta,chips,false,epoch,chips: Meta Los Lunas,,118,,derived from chip type,https://datacenters.atmeta.com/wp-content/uploads/2025/02/Meta_s-Los-Lunas-Data-Center.pdf
+nvidia,meta,chips,false,epoch,chips: Meta-QTS Hillsboro 2,,180,,derived from chip type,https://q.com/data-centers/hillsboro-2/
+nvidia,meta,chips,false,epoch,chips: Meta Gallatin,,87,,derived from chip type,https://datacenters.atmeta.com/wp-content/uploads/2025/02/Meta_s-Gallatin-Data-Center.pdf
+nvidia,meta,chips,false,epoch,chips: Meta Sarpy,,80,,derived from chip type,https://datacenters.atmeta.com/asset/sarpy-data-center-info-sheet/
+nvidia,meta,chips,false,epoch,chips: Meta Bowling Green,,,,derived from chip type,https://drive.google.com/drive/folders/12Cz7AlZt4fJfWevNAWTfq8IyLfNHpajz
+nvidia,meta,chips,false,epoch,chips: Meta Hyperion,,,,derived from chip type,https://datacenters.atmeta.com/richland-parish-data-center/
+nvidia,meta,chips,false,epoch,chips: QTS Cedar Rapids,,,,derived from chip type,https://cdn.misoenergy.org/NEW%20LOAD%20ANNOUNCEMENTS%20IN%20MISO%20REGIONS%2012062024684954.pdf
+nvidia,meta,chips,false,epoch,chips: QTS Eagle Mountain,,,,derived from chip type,https://q.com/data-centers/eagle-mountain/
+nvidia,microsoft,chips,true,epoch,chips: Microsoft Fairwater Atlanta,,636,,derived from chip type,https://drive.google.com/file/d/1p7aY9syz319IcEuyukgIIvzmhTNKRS6p/view?usp=sharing
+nvidia,microsoft,chips,true,epoch,chips: Microsoft Fairwater Wisconsin,,369,,derived from chip type,https://blogs.microsoft.com/blog/2025/09/18/inside-the-worlds-most-powerful-ai-datacenter/
+nvidia,microsoft,chips,true,epoch,chips: Microsoft Goodyear,,202,,derived from chip type,https://gis.maricopa.gov/aqd/recordsviewer/#
+nvidia,microsoft,chips,true,epoch,chips: Microsoft Project Osmium,,190,,derived from chip type,https://newsletter.semianalysis.com/p/microsofts-ai-strategy-deconstructed
+nvidia,microsoft,chips,true,epoch,chips: Microsoft SAT40,,75,,derived from chip type,https://www.tdlr.texas.gov/TABS/Search/Project/TABS2023013247
+nvidia,microsoft,chips,true,epoch,chips: Microsoft SAT14,,47,,derived from chip type,https://www.tdlr.texas.gov/TABS/Search/Project/TABS2021019142
+nvidia,microsoft,money,true,epoch,investor: Crusoe Abilene Expansion,,,,confident,https://www.bloomberg.com/news/articles/2026-03-06/oracle-and-openai-end-plans-to-expand-flagship-data-center
+nvidia,mistral,chips,true,epoch,chips: Mistral Bruyères-le-Châtel,,31,,derived from chip type,https://mistral.ai/products/compute/
+nvidia,mistral,money,true,own,"Existing investor, took part in the Series D",,,2026-09-08,checked at source,https://mistral.ai/news/mistral-makes-sovereign-open-weight-ai-to-frontier/
+nvidia,nebius,chips,false,epoch,chips: Microsoft-Nebius New Jersey,,50,,derived from chip type,https://nebius.com/newsroom/nebius-accelerates-us-expansion-adding-up-to-300-mw-capacity-at-new-data-center-in-new-jersey
+nvidia,nebius,chips,false,epoch,chips: Nebius Mantsala,,75,,derived from chip type,https://nebius.com/newsroom/nebius-to-triple-capacity-at-finland-data-center-to-75-mw
+nvidia,nscale,chips,false,epoch,chips: Start Campus Sines Data Campus,,33,,derived from chip type,https://www.startcampus.pt/sines
+nvidia,nscale,chips,false,epoch,chips: Nscale Keflavik,,5.11,,derived from chip type,https://www.nscale.com/press-releases/nscale-and-verne
+nvidia,openai,money,true,ledger,backstop_guarantee,105000000000,4250,2026-08-17,binding,https://nvidianews.nvidia.com/news/nvidia-guarantees-sb-energy-s-ports-pike-technology-campus-in-ohio-to-exclusively-host-nvidia-ai-compute
+nvidia,openai,money,true,ledger,compute_equity,100000000000,10000,2025-09-22,loi_mou,https://nvidianews.nvidia.com/news/openai-and-nvidia-announce-strategic-partnership-to-deploy-10gw-of-nvidia-systems
+nvidia,openai,money,true,own,Funding round of March 2026,,,2026-03-31,press or not checked directly,https://openai.com/index/accelerating-the-next-phase-ai/
+nvidia,oracle,chips,false,epoch,chips: OpenAI Stargate Abilene,,824,,derived from chip type,https://drive.google.com/file/d/1oHWA9vmpvFOh-LvDy5fgq_wq5ITuxd1r/view?usp=sharing
+nvidia,oracle,chips,false,epoch,chips: Oracle Batam,,72,,derived from chip type,https://www.linkedin.com/posts/digitaltransformation-datacenter-ugcPost-7264614420276744194-aQSa/
+nvidia,spacexai,chips,false,epoch,chips: Colossus 2,,1246,,derived from chip type,https://www.wsj.com/tech/elon-musk-xai-memphis-tennessee-power-dec4c70d
+nvidia,spacexai,chips,false,epoch,chips: Colossus 1,,340,,derived from chip type,https://drive.google.com/file/d/17WAFThn95X85ebzA_e19R1zYycwFzAl2/view?usp=sharing
+nvidia,spacexai,chips,false,epoch,chips: xAI QTS Atlanta,,17.32971,,derived from chip type,https://www.developfultoncounty.com/meetings-and-minutes_239_547601452.pdf
+openai,oracle,money,true,epoch,investor: OpenAI Stargate Abilene,,824,,confident,https://drive.google.com/file/d/1oHWA9vmpvFOh-LvDy5fgq_wq5ITuxd1r/view?usp=sharing
+openai,oracle,money,true,epoch,investor: OpenAI Stargate Shackelford,,,,confident,https://vantage-dc.com/data-center-locations/north-america/shackelford-county-tx
+openai,reve,money,false,own,Stake in Reve,,,2026-07-27,checked at source,https://blog.reve.com/posts/a-new-chapter-for-reve/
+oracle,g42,money,false,epoch,investor: OpenAI Stargate UAE,,,,likely,https://www.khaleejtimes.com/uae/stargate-uae-phase-1-in-two-years
+oracle,meta,compute,false,ledger,cloud_services,,,2025-10-16,binding,https://www.cnbc.com/2025/10/16/oracle-confirms-meta-cloud-deal-.html
+oracle,openai,compute,true,ledger,cloud_services,300000000000,4500,2025-09-10,binding,https://www.bloomberg.com/news/features/2025-12-12/oracle-s-300-billion-openai-deal-has-investors-worried-about-its-ai-spending
+oracle,openai,compute,true,ledger,build_contract,500000000000,10000,2025-01-21,framework,https://openai.com/index/announcing-the-stargate-project/
+oracle,openai,compute,true,epoch,user: OpenAI Stargate Abilene,,824,,confident,https://drive.google.com/file/d/1oHWA9vmpvFOh-LvDy5fgq_wq5ITuxd1r/view?usp=sharing
+oracle,openai,compute,true,epoch,user: OpenAI Stargate Michigan,,,,confident,https://www.related-digital.com/michigan
+oracle,openai,compute,true,epoch,user: OpenAI Stargate New Mexico,,,,confident,https://projectjupitertogether.com/
+oracle,openai,compute,true,epoch,user: OpenAI Stargate Shackelford,,,,confident,https://vantage-dc.com/data-center-locations/north-america/shackelford-county-tx
+oracle,openai,compute,true,epoch,user: OpenAI Stargate Wisconsin,,,,confident,https://vantage-dc.com/data-center-locations/north-america/port-washington-wisconsin
+oracle,tencent,compute,false,epoch,user: Oracle Batam,,72,,speculative,https://www.linkedin.com/posts/digitaltransformation-datacenter-ugcPost-7264614420276744194-aQSa/
+portland-general-electric,meta,power,false,epoch,power: Meta-QTS Hillsboro 2,,180,,likely,https://q.com/data-centers/hillsboro-2/
+qualcomm,amazon,chips,false,ledger,chip_purchase,60000000000,,2026-09-08,binding,https://www.sec.gov/Archives/edgar/data/804328/000110465926105718/tm2623289d1_8k.htm
+riot,anthropic,compute,false,ledger,capacity_lease,28000000000,910,2026-11-04,binding,https://www.riotplatforms.com/riot-platforms-reports-third-quarter-2026-financial-results-and-strategic-highlights/
+riot,anthropic,compute,false,ledger,capacity_lease,9100000000,191,2026-08-10,binding,https://www.riotplatforms.com/riot-platforms-reports-second-quarter-2026-financial-results-and-strategic-highlights/
+samsung,nvidia,chips,false,own,Foundry production of semiconductor wafers (second foundry),,,2026-02-25,checked at source,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
+samsung,nvidia,chips,false,own,"Supply of HBM memory (HBM3E, HBM4)",,,2025-10-30,checked at source,https://nvidianews.nvidia.com/news/samsung-ai-factory
+samsung,qualcomm,chips,false,own,Foundry supply of integrated circuits,,,2026-11-04,checked at source,https://www.sec.gov/Archives/edgar/data/804328/000080432826000128/qcom-20260927.htm
+sb-energy,openai,compute,true,ledger,capacity_lease,439000000000,8800,2026-09-02,binding,https://www.sec.gov/Archives/edgar/data/2133037/000162828026059639/sbenergy-sx1.htm
+sb-energy,softbank,compute,true,ledger,capacity_lease,439000000000,8800,2026-09-02,binding,https://www.sec.gov/Archives/edgar/data/2133037/000162828026059639/sbenergy-sx1.htm
+serena,google,power,false,epoch,power: Goodnight,,,,speculative,https://www.co.armstrong.tx.us/upload/page/5361/Amended_Restated_Consolidated%20Second%20Property%20Tax%20Abatement%20Agreement%20%20GNDC1_ArmstrongCounty.pdf
+shell-energy-europe,google,power,false,epoch,power: Google Waltham Cross,,88,,confident,https://datacenters.google/locations/waltham-cross/
+sk-hynix,nvidia,chips,false,own,Supply of memory chips,,,2026-02-25,checked at source,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
+sk-hynix,nvidia,chips,false,own,Long-term partnership for AI memory including HBM,,,2026-07-24,checked at source,https://nvidianews.nvidia.com/news/sk-group-and-nvidia-expand-strategic-partnership-across-ai-factories-and-next-generation-memory
+softbank,g42,money,false,epoch,investor: OpenAI Stargate UAE,,,,likely,https://www.khaleejtimes.com/uae/stargate-uae-phase-1-in-two-years
+softbank,openai,money,true,ledger,build_contract,500000000000,10000,2025-01-21,framework,https://openai.com/index/announcing-the-stargate-project/
+softbank,openai,compute,true,epoch,user: OpenAI Stargate Lordstown,,,,confident,https://www.datacenterdynamics.com/en/news/openai-announces-five-more-us-stargate-data-centers-with-oracle-and-softbank/
+softbank,openai,compute,true,epoch,user: OpenAI Stargate Milam,,,,confident,https://www.datacenterdynamics.com/en/news/softbanks-sb-energy-to-build-and-operate-openais-12gw-stargate-data-center-in-milam-county-texas/
+softbank,oracle,money,false,epoch,investor: OpenAI Stargate Abilene,,824,,confident,https://drive.google.com/file/d/1oHWA9vmpvFOh-LvDy5fgq_wq5ITuxd1r/view?usp=sharing
+spacexai,anthropic,compute,false,ledger,cloud_services,120500000000,,2026-10-26,binding,https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
+spacexai,anthropic,compute,false,epoch,user: Colossus 2,,1246,,confident,https://www.wsj.com/tech/elon-musk-xai-memphis-tennessee-power-dec4c70d
+spacexai,anthropic,compute,false,epoch,user: Colossus 1,,340,,confident,https://drive.google.com/file/d/17WAFThn95X85ebzA_e19R1zYycwFzAl2/view?usp=sharing
+spacexai,anthropic,compute,false,own,"GPU capacity at SpaceX, the parent company",,,2026-05-28,checked at source,https://www.anthropic.com/news/series-h
+spacexai,cursor,money,true,own,"SpaceX, the parent company, acquired Anysphere (Cursor)",,,2026-08-14,checked at source,https://cursor.com/blog/joining-spacex
+spacexai,cursor,compute,true,epoch,user: Colossus 2,,1246,,confident,https://www.wsj.com/tech/elon-musk-xai-memphis-tennessee-power-dec4c70d
+spacexai,google,compute,false,ledger,cloud_services,30000000000,,2026-06-05,binding,https://www.cnbc.com/2026/06/05/google-to-pay-spacex-920-million-a-month-for-xai-compute-capacity.html
+spacexai,reflection,compute,true,ledger,cloud_services,6300000000,,2026-06-22,binding,https://www.cnbc.com/2026/06/22/spacex-ai-colossus-data-center-reflection.html
+spacexai,reflection,compute,true,epoch,user: Colossus 2,,1246,,confident,https://www.wsj.com/tech/elon-musk-xai-memphis-tennessee-power-dec4c70d
+tennessee-valley-authority,meta,power,false,epoch,power: Meta Huntsville,,146,,confident,https://plateauexcavation.com/projects/huntsville-meta-data-center-meta-project-ferris/
+terawulf,anthropic,compute,false,ledger,capacity_lease,19000000000,401,2026-07-06,binding,https://investors.terawulf.com/news-events/press-releases/detail/142/terawulf-announces-anthropic-lease-at-justified-data-campus-and-sale-of-majority-interest-in-abernathy-joint-venture-to-fluidstack
+tsmc,amd,chips,false,own,"Wafer production for HPC, FPGA and adaptive SoC products",,,2026-02-04,checked at source,https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm
+tsmc,anthropic,money,false,own,"Private placement alongside the IPO, via TSMC Partners",,,2026-11-20,checked at source,https://www.anthropic.com/news/ipo-close
+tsmc,broadcom,chips,false,own,Outsourced front-end wafer manufacturing,,,2025-12-18,checked at source,https://www.sec.gov/Archives/edgar/data/1730168/000173016825000121/avgo-20251102.htm
+tsmc,cerebras,chips,false,own,Wafer supply for Cerebras chips,,,2026-08-12,checked at source,https://www.sec.gov/Archives/edgar/data/2021728/000162828026056186/cbrsannouncesfinancialresu.htm
+tsmc,intel,chips,false,own,Manufacturing of certain Intel products and compute die,,,2026-01-23,checked at source,https://www.sec.gov/Archives/edgar/data/50863/000005086326000011/intc-20251227.htm
+tsmc,nvidia,chips,false,own,Foundry production of NVIDIA's semiconductor wafers,,,2026-02-25,checked at source,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
+tsmc,qualcomm,chips,false,own,Foundry supply of integrated circuits,,,2026-11-04,checked at source,https://www.sec.gov/Archives/edgar/data/804328/000080432826000128/qcom-20260927.htm
+volta,anthropic,compute,false,ledger,cloud_services,10000000000,133,2026-08-04,binding,https://www.businesswire.com/news/home/20260804493428/en/Volta-Emerges-From-Stealth-With-$10-Billion-AI-Lab-Partnership-and-$5-Billion-AI-Infrastructure-Program
+we-energies,microsoft,power,false,epoch,power: Microsoft Fairwater Wisconsin,,369,,confident,https://blogs.microsoft.com/blog/2025/09/18/inside-the-worlds-most-powerful-ai-datacenter/
+williams,meta,power,false,epoch,power: Meta Prometheus,,676,,confident,https://engineering.fb.com/2025/09/29/data-infrastructure/metas-infrastructure-evolution-and-the-advent-of-ai/
+williams,meta,power,false,epoch,power: Meta Eagle Mountain,,133,,confident,https://www.facebook.com/EagleMountainDataCenter/posts/517902967007646
+williams,meta,power,false,epoch,power: Meta Bowling Green,,,,confident,https://drive.google.com/drive/folders/12Cz7AlZt4fJfWevNAWTfq8IyLfNHpajz
+wistron,nvidia,chips,false,own,"Assembly, testing and packaging of final products",,,2026-02-25,checked at source,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
+wistron,nvidia,chips,false,own,"Manufacturing plant for AI supercomputers in Dallas, Texas",,,2025-04-14,checked at source,https://blogs.nvidia.com/blog/nvidia-manufacture-american-made-ai-supercomputers-us/

@@ -1,0 +1,289 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>https://cehha79.github.io/ki-ai-netz/de/neuigkeiten.html</id>
+  <title>KI/AI-Netz: Meldungen</title>
+  <updated>2026-11-20T00:00:00Z</updated>
+  <author><name>KI/AI-Netz</name></author>
+  <link rel="self" href="https://cehha79.github.io/ki-ai-netz/de/feed.xml"/>
+  <link rel="alternate" href="https://cehha79.github.io/ki-ai-netz/de/"/>
+  <entry>
+    <id>https://cehha79.github.io/ki-ai-netz/meldung/2026-11-20/google-anthropic/0</id>
+    <title>Google → Anthropic: Privatplatzierung zum Börsengang</title>
+    <updated>2026-11-20T00:00:00Z</updated>
+    <link rel="alternate" href="https://cehha79.github.io/ki-ai-netz/de/neuigkeiten.html"/>
+    <link rel="related" href="https://www.anthropic.com/news/ipo-close"/>
+  </entry>
+  <entry>
+    <id>https://cehha79.github.io/ki-ai-netz/meldung/2026-11-20/microsoft-anthropic/1</id>
+    <title>Microsoft → Anthropic: Privatplatzierung zum Börsengang</title>
+    <updated>2026-11-20T00:00:00Z</updated>
+    <link rel="alternate" href="https://cehha79.github.io/ki-ai-netz/de/neuigkeiten.html"/>
+    <link rel="related" href="https://www.anthropic.com/news/ipo-close"/>
+  </entry>
+  <entry>
+    <id>https://cehha79.github.io/ki-ai-netz/meldung/2026-11-20/nvidia-anthropic/2</id>
+    <title>NVIDIA → Anthropic: Privatplatzierung zum Börsengang</title>
+    <updated>2026-11-20T00:00:00Z</updated>
+    <link rel="alternate" href="https://cehha79.github.io/ki-ai-netz/de/neuigkeiten.html"/>
+    <link rel="related" href="https://www.anthropic.com/news/ipo-close"/>
+  </entry>
+  <entry>
+    <id>https://cehha79.github.io/ki-ai-netz/meldung/2026-11-20/amd-anthropic/3</id>
+    <title>AMD → Anthropic: Privatplatzierung zum Börsengang</title>
+    <updated>2026-11-20T00:00:00Z</updated>
+    <link rel="alternate" href="https://cehha79.github.io/ki-ai-netz/de/neuigkeiten.html"/>
+    <link rel="related" href="https://www.anthropic.com/news/ipo-close"/>
+  </entry>
+  <entry>
+    <id>https://cehha79.github.io/ki-ai-netz/meldung/2026-11-20/broadcom-anthropic/4</id>
+    <title>Broadcom → Anthropic: Privatplatzierung zum Börsengang</title>
+    <updated>2026-11-20T00:00:00Z</updated>
+    <link rel="alternate" href="https://cehha79.github.io/ki-ai-netz/de/neuigkeiten.html"/>
+    <link rel="related" href="https://www.anthropic.com/news/ipo-close"/>
+  </entry>
+  <entry>
+    <id>https://cehha79.github.io/ki-ai-netz/meldung/2026-11-19/anthropic/5</id>
+    <title>Anthropic: Erster Handelstag an der Nasdaq (ANT), Ausgabepreis je Aktie 83 USD</title>
+    <updated>2026-11-19T00:00:00Z</updated>
+    <link rel="alternate" href="https://cehha79.github.io/ki-ai-netz/de/neuigkeiten.html"/>
+    <link rel="related" href="https://www.anthropic.com/news/anthropic-prices-initial-public-offering"/>
+  </entry>
+  <entry>
+    <id>https://cehha79.github.io/ki-ai-netz/meldung/2026-11-17/openai/6</id>
+    <title>OpenAI: GPT-6.2 Astra veröffentlicht</title>
+    <updated>2026-11-17T00:00:00Z</updated>
+    <link rel="alternate" href="https://cehha79.github.io/ki-ai-netz/de/neuigkeiten.html"/>
+    <link rel="related" href="https://developers.openai.com/api/docs/changelog"/>
+  </entry>
+  <entry>
+    <id>https://cehha79.github.io/ki-ai-netz/meldung/2026-11-16/qwen/7</id>
+    <title>Qwen: Qwen4-Max veröffentlicht</title>
+    <updated>2026-11-16T00:00:00Z</updated>
+    <link rel="alternate" href="https://cehha79.github.io/ki-ai-netz/de/neuigkeiten.html"/>
+    <link rel="related" href="https://www.alibabacloud.com/help/en/model-studio/qwen4-max"/>
+  </entry>
+  <entry>
+    <id>https://cehha79.github.io/ki-ai-netz/meldung/2026-11-10/google/8</id>
+    <title>Google: Gemini 4 Carbon veröffentlicht</title>
+    <updated>2026-11-10T00:00:00Z</updated>
+    <link rel="alternate" href="https://cehha79.github.io/ki-ai-netz/de/neuigkeiten.html"/>
+    <link rel="related" href="https://aistudio.google.com/docs/changelog"/>
+  </entry>
+  <entry>
+    <id>https://cehha79.github.io/ki-ai-netz/meldung/2026-11-09/anthropic/9</id>
+    <title>Anthropic: Claude Fable 5.2 veröffentlicht</title>
+    <updated>2026-11-09T00:00:00Z</updated>
+    <link rel="alternate" href="https://cehha79.github.io/ki-ai-netz/de/neuigkeiten.html"/>
+    <link rel="related" href="https://platform.claude.com/docs/en/models/fable-5-2/overview"/>
+  </entry>
+  <entry>
+    <id>https://cehha79.github.io/ki-ai-netz/meldung/2026-11-05/thinking/10</id>
+    <title>Thinking M.: Inkling 2 Small veröffentlicht</title>
+    <updated>2026-11-05T00:00:00Z</updated>
+    <link rel="alternate" href="https://cehha79.github.io/ki-ai-netz/de/neuigkeiten.html"/>
+    <link rel="related" href="https://thinkingmachines.ai/news/inkling-2-small/"/>
+  </entry>
+  <entry>
+    <id>https://cehha79.github.io/ki-ai-netz/meldung/2026-11-04/tencent/11</id>
+    <title>Tencent: Hy4 veröffentlicht</title>
+    <updated>2026-11-04T00:00:00Z</updated>
+    <link rel="alternate" href="https://cehha79.github.io/ki-ai-netz/de/neuigkeiten.html"/>
+    <link rel="related" href="https://hy.tencent.ai/research/hy4"/>
+  </entry>
+  <entry>
+    <id>https://cehha79.github.io/ki-ai-netz/meldung/2026-10-24/moonshot/12</id>
+    <title>Moonshot: Kimi K3.1 Pro veröffentlicht</title>
+    <updated>2026-10-24T00:00:00Z</updated>
+    <link rel="alternate" href="https://cehha79.github.io/ki-ai-netz/de/neuigkeiten.html"/>
+    <link rel="related" href="https://www.moonshot.ai"/>
+  </entry>
+  <entry>
+    <id>https://cehha79.github.io/ki-ai-netz/meldung/2026-10-16/reflection/13</id>
+    <title>Reflection: Beam veröffentlicht</title>
+    <updated>2026-10-16T00:00:00Z</updated>
+    <link rel="alternate" href="https://cehha79.github.io/ki-ai-netz/de/neuigkeiten.html"/>
+    <link rel="related" href="https://reflection.ai/blog/beam-is-available"/>
+  </entry>
+  <entry>
+    <id>https://cehha79.github.io/ki-ai-netz/meldung/2026-10-12/meta/14</id>
+    <title>Meta: Muse Wonder veröffentlicht</title>
+    <updated>2026-10-12T00:00:00Z</updated>
+    <link rel="alternate" href="https://cehha79.github.io/ki-ai-netz/de/neuigkeiten.html"/>
+    <link rel="related" href="https://about.fb.com/news/2026/10/introducing-muse-wonder/"/>
+  </entry>
+  <entry>
+    <id>https://cehha79.github.io/ki-ai-netz/meldung/2026-10-06/mistral/15</id>
+    <title>Mistral: Mistral Large 4 veröffentlicht</title>
+    <updated>2026-10-06T00:00:00Z</updated>
+    <link rel="alternate" href="https://cehha79.github.io/ki-ai-netz/de/neuigkeiten.html"/>
+    <link rel="related" href="https://docs.mistral.ai/resources/changelogs"/>
+  </entry>
+  <entry>
+    <id>https://cehha79.github.io/ki-ai-netz/meldung/2026-09-30/coreweave/16</id>
+    <title>CoreWeave: Vera Rubin NVL72 (CoreWeave Cloud) veröffentlicht</title>
+    <updated>2026-09-30T00:00:00Z</updated>
+    <link rel="alternate" href="https://cehha79.github.io/ki-ai-netz/de/neuigkeiten.html"/>
+    <link rel="related" href="https://coreweave.com/news/coreweave-delivers-nvidia-vera-rubin-nvl72-performance-at-production-scale-starting-with-cognition"/>
+  </entry>
+  <entry>
+    <id>https://cehha79.github.io/ki-ai-netz/meldung/2026-09-30/nvidia-coreweave/17</id>
+    <title>NVIDIA → CoreWeave: Vera Rubin NVL72 läuft in der CoreWeave Cloud</title>
+    <updated>2026-09-30T00:00:00Z</updated>
+    <link rel="alternate" href="https://cehha79.github.io/ki-ai-netz/de/neuigkeiten.html"/>
+    <link rel="related" href="https://coreweave.com/news/coreweave-delivers-nvidia-vera-rubin-nvl72-performance-at-production-scale-starting-with-cognition"/>
+  </entry>
+  <entry>
+    <id>https://cehha79.github.io/ki-ai-netz/meldung/2026-09-28/elevenlabs/18</id>
+    <title>ElevenLabs: Eleven v4 veröffentlicht</title>
+    <updated>2026-09-28T00:00:00Z</updated>
+    <link rel="alternate" href="https://cehha79.github.io/ki-ai-netz/de/neuigkeiten.html"/>
+    <link rel="related" href="https://elevenlabs.io/blog/eleven-v4"/>
+  </entry>
+  <entry>
+    <id>https://cehha79.github.io/ki-ai-netz/meldung/2026-09-22/xiaomi/19</id>
+    <title>Xiaomi: MiMo-V2.6-Pro veröffentlicht</title>
+    <updated>2026-09-22T00:00:00Z</updated>
+    <link rel="alternate" href="https://cehha79.github.io/ki-ai-netz/de/neuigkeiten.html"/>
+    <link rel="related" href="https://mimo.mi.com/docs/en-US/news/latest/v2-6"/>
+  </entry>
+  <entry>
+    <id>https://cehha79.github.io/ki-ai-netz/meldung/2026-09-21/xai/20</id>
+    <title>SpaceXSI: Grok 4.7 veröffentlicht</title>
+    <updated>2026-09-21T00:00:00Z</updated>
+    <link rel="alternate" href="https://cehha79.github.io/ki-ai-netz/de/neuigkeiten.html"/>
+    <link rel="related" href="https://x.ai/news/grok-4-7"/>
+  </entry>
+  <entry>
+    <id>https://cehha79.github.io/ki-ai-netz/meldung/2026-09-20/stepfun/21</id>
+    <title>StepFun: Step 5 Preview veröffentlicht</title>
+    <updated>2026-09-20T00:00:00Z</updated>
+    <link rel="alternate" href="https://cehha79.github.io/ki-ai-netz/de/neuigkeiten.html"/>
+    <link rel="related" href="https://huggingface.co/stepfun-ai/Step-5-Preview"/>
+  </entry>
+  <entry>
+    <id>https://cehha79.github.io/ki-ai-netz/meldung/2026-09-10/deepseek/22</id>
+    <title>DeepSeek: DeepSeek V4.1-Flash veröffentlicht</title>
+    <updated>2026-09-10T00:00:00Z</updated>
+    <link rel="alternate" href="https://cehha79.github.io/ki-ai-netz/de/neuigkeiten.html"/>
+    <link rel="related" href="https://api-docs.deepseek.com/news/news260910"/>
+  </entry>
+  <entry>
+    <id>https://cehha79.github.io/ki-ai-netz/meldung/2026-09-09/suno/23</id>
+    <title>Suno: Suno v6 veröffentlicht</title>
+    <updated>2026-09-09T00:00:00Z</updated>
+    <link rel="alternate" href="https://cehha79.github.io/ki-ai-netz/de/neuigkeiten.html"/>
+    <link rel="related" href="https://suno.com/release-notes/introducing-v6"/>
+  </entry>
+  <entry>
+    <id>https://cehha79.github.io/ki-ai-netz/meldung/2026-09-08/nvidia-mistral/24</id>
+    <title>NVIDIA → Mistral: Bisheriger Geldgeber, beteiligt an der Series D</title>
+    <updated>2026-09-08T00:00:00Z</updated>
+    <link rel="alternate" href="https://cehha79.github.io/ki-ai-netz/de/neuigkeiten.html"/>
+    <link rel="related" href="https://mistral.ai/news/mistral-makes-sovereign-open-weight-ai-to-frontier/"/>
+  </entry>
+  <entry>
+    <id>https://cehha79.github.io/ki-ai-netz/meldung/2026-09-08/mistral/25</id>
+    <title>Mistral: Finanzierungsrunde Series D: 3 Mrd. EUR, Bewertung &gt; 21 Mrd. EUR</title>
+    <updated>2026-09-08T00:00:00Z</updated>
+    <link rel="alternate" href="https://cehha79.github.io/ki-ai-netz/de/neuigkeiten.html"/>
+    <link rel="related" href="https://mistral.ai/news/mistral-makes-sovereign-open-weight-ai-to-frontier/"/>
+  </entry>
+  <entry>
+    <id>https://cehha79.github.io/ki-ai-netz/meldung/2026-08-25/ibm/26</id>
+    <title>IBM: Granite 4.2 veröffentlicht</title>
+    <updated>2026-08-25T00:00:00Z</updated>
+    <link rel="alternate" href="https://cehha79.github.io/ki-ai-netz/de/neuigkeiten.html"/>
+    <link rel="related" href="https://research.ibm.com/blog/introducing-granite-4-2"/>
+  </entry>
+  <entry>
+    <id>https://cehha79.github.io/ki-ai-netz/meldung/2026-08-18/zai/27</id>
+    <title>Z.ai: GLM-5.3 veröffentlicht</title>
+    <updated>2026-08-18T00:00:00Z</updated>
+    <link rel="alternate" href="https://cehha79.github.io/ki-ai-netz/de/neuigkeiten.html"/>
+    <link rel="related" href="https://docs.z.ai/release-notes/new-released"/>
+  </entry>
+  <entry>
+    <id>https://cehha79.github.io/ki-ai-netz/meldung/2026-08-18/cerebras/28</id>
+    <title>Cerebras: CS-4 (WSE-3 Turbo) veröffentlicht</title>
+    <updated>2026-08-18T00:00:00Z</updated>
+    <link rel="alternate" href="https://cehha79.github.io/ki-ai-netz/de/neuigkeiten.html"/>
+    <link rel="related" href="https://www.cerebras.ai/press-release/cerebras-unveils-cs-4-up-to-30-times-faster-than-gpu-based-solutions-3347356"/>
+  </entry>
+  <entry>
+    <id>https://cehha79.github.io/ki-ai-netz/meldung/2026-08-14/xai-cursor/29</id>
+    <title>SpaceXSI → Cursor: SpaceX, der Mutterkonzern, hat Anysphere (Cursor) übernommen</title>
+    <updated>2026-08-14T00:00:00Z</updated>
+    <link rel="alternate" href="https://cehha79.github.io/ki-ai-netz/de/neuigkeiten.html"/>
+    <link rel="related" href="https://cursor.com/blog/joining-spacex"/>
+  </entry>
+  <entry>
+    <id>https://cehha79.github.io/ki-ai-netz/meldung/2026-07-27/openai-reve/30</id>
+    <title>OpenAI → Reve: Beteiligung an Reve</title>
+    <updated>2026-07-27T00:00:00Z</updated>
+    <link rel="alternate" href="https://cehha79.github.io/ki-ai-netz/de/neuigkeiten.html"/>
+    <link rel="related" href="https://blog.reve.com/posts/a-new-chapter-for-reve/"/>
+  </entry>
+  <entry>
+    <id>https://cehha79.github.io/ki-ai-netz/meldung/2026-07-24/midjourney/31</id>
+    <title>Midjourney: Midjourney V8.2 veröffentlicht</title>
+    <updated>2026-07-24T00:00:00Z</updated>
+    <link rel="alternate" href="https://cehha79.github.io/ki-ai-netz/de/neuigkeiten.html"/>
+    <link rel="related" href="https://docs.midjourney.com/hc/en-us/articles/32199405667853-Version"/>
+  </entry>
+  <entry>
+    <id>https://cehha79.github.io/ki-ai-netz/meldung/2026-07-23/bfl/32</id>
+    <title>BFL: FLUX 3 veröffentlicht</title>
+    <updated>2026-07-23T00:00:00Z</updated>
+    <link rel="alternate" href="https://cehha79.github.io/ki-ai-netz/de/neuigkeiten.html"/>
+    <link rel="related" href="https://bfl.ai/blog/flux-3"/>
+  </entry>
+  <entry>
+    <id>https://cehha79.github.io/ki-ai-netz/meldung/2026-07-23/amd/33</id>
+    <title>AMD: Instinct MI455X veröffentlicht</title>
+    <updated>2026-07-23T00:00:00Z</updated>
+    <link rel="alternate" href="https://cehha79.github.io/ki-ai-netz/de/neuigkeiten.html"/>
+    <link rel="related" href="https://newsroom.amd.com/news/aai-2026-mi400-instinct-update/"/>
+  </entry>
+  <entry>
+    <id>https://cehha79.github.io/ki-ai-netz/meldung/2026-07-09/reve/34</id>
+    <title>Reve: Reve 2.1 veröffentlicht</title>
+    <updated>2026-07-09T00:00:00Z</updated>
+    <link rel="alternate" href="https://cehha79.github.io/ki-ai-netz/de/neuigkeiten.html"/>
+    <link rel="related" href="https://blog.reve.com/posts/launching-reve-2.1/"/>
+  </entry>
+  <entry>
+    <id>https://cehha79.github.io/ki-ai-netz/meldung/2026-06-23/bytedance/35</id>
+    <title>ByteDance: Doubao Seed 2.1 Pro veröffentlicht</title>
+    <updated>2026-06-23T00:00:00Z</updated>
+    <link rel="alternate" href="https://cehha79.github.io/ki-ai-netz/de/neuigkeiten.html"/>
+    <link rel="related" href="https://seed.bytedance.com/blog/seed2-1-officially-released-advancing-ai-productivity"/>
+  </entry>
+  <entry>
+    <id>https://cehha79.github.io/ki-ai-netz/meldung/2026-06-12/xai/36</id>
+    <title>SpaceXSI: Erster Handelstag des Mutterkonzerns an der Nasdaq (SPCX), Ausgabepreis je Aktie 135 USD</title>
+    <updated>2026-06-12T00:00:00Z</updated>
+    <link rel="alternate" href="https://cehha79.github.io/ki-ai-netz/de/neuigkeiten.html"/>
+    <link rel="related" href="https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/0001628280-26-042639-index.htm"/>
+  </entry>
+  <entry>
+    <id>https://cehha79.github.io/ki-ai-netz/meldung/2026-06-09/luma/37</id>
+    <title>Luma AI: Ray3.2 veröffentlicht</title>
+    <updated>2026-06-09T00:00:00Z</updated>
+    <link rel="alternate" href="https://cehha79.github.io/ki-ai-netz/de/neuigkeiten.html"/>
+    <link rel="related" href="https://lumalabs.ai/news/introducing-ray-3-2"/>
+  </entry>
+  <entry>
+    <id>https://cehha79.github.io/ki-ai-netz/meldung/2026-06-08/apple/38</id>
+    <title>Apple: AFM 3 Cloud Pro veröffentlicht</title>
+    <updated>2026-06-08T00:00:00Z</updated>
+    <link rel="alternate" href="https://cehha79.github.io/ki-ai-netz/de/neuigkeiten.html"/>
+    <link rel="related" href="https://machinelearning.apple.com/research/introducing-third-generation-of-apple-foundation-models"/>
+  </entry>
+  <entry>
+    <id>https://cehha79.github.io/ki-ai-netz/meldung/2026-06-08/openai/39</id>
+    <title>OpenAI: Börsengang vertraulich eingereicht</title>
+    <updated>2026-06-08T00:00:00Z</updated>
+    <link rel="alternate" href="https://cehha79.github.io/ki-ai-netz/de/neuigkeiten.html"/>
+    <link rel="related" href="https://www.aljazeera.com/economy/2026/6/8/tech-giant-openai-files-for-us-initial-public-offering"/>
+  </entry>
+</feed>

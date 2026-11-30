@@ -7,7 +7,7 @@
 
   const quellen = {
     anthropicRunde: { name: "Anthropic: Series H", url: "https://www.anthropic.com/news/series-h" },
-    anthropicBoersengang: { name: "CNBC: Anthropic sets price range", url: "https://www.cnbc.com/2026/11/10/anthropic-sets-price-range-of-70-to-78-in-upcoming-ipo.html" },
+    anthropicAbschluss: { name: "Anthropic: Closing of initial public offering", url: "https://www.anthropic.com/news/ipo-close" },
     openaiRunde: { name: "OpenAI: Accelerating the next phase of AI", url: "https://openai.com/index/accelerating-the-next-phase-ai/" },
     cursorSpacex: { name: "Cursor Blog: Cursor is now a part of SpaceX", url: "https://cursor.com/blog/joining-spacex" },
     reveOpenai: { name: "Reve Blog: A New Chapter for Reve", url: "https://blog.reve.com/posts/a-new-chapter-for-reve/" },
@@ -50,11 +50,11 @@
       text: { de: "GPU-Kapazität bei SpaceX, dem Mutterkonzern", en: "GPU capacity at SpaceX, the parent company", tr: "Ana şirket SpaceX'te GPU kapasitesi" },
       quelle: quellen.anthropicRunde
     },
-    { von: "google", nach: "anthropic", art: "geld", datum: "2026-11-10", gesichert: true, text: platzierung, quelle: quellen.anthropicBoersengang },
-    { von: "microsoft", nach: "anthropic", art: "geld", datum: "2026-11-10", gesichert: true, text: platzierung, quelle: quellen.anthropicBoersengang },
-    { von: "nvidia", nach: "anthropic", art: "geld", datum: "2026-11-10", gesichert: true, text: platzierung, quelle: quellen.anthropicBoersengang },
-    { von: "amd", nach: "anthropic", art: "geld", datum: "2026-11-10", gesichert: true, text: platzierung, quelle: quellen.anthropicBoersengang },
-    { von: "broadcom", nach: "anthropic", art: "geld", datum: "2026-11-10", gesichert: true, text: platzierung, quelle: quellen.anthropicBoersengang },
+    { von: "google", nach: "anthropic", art: "geld", datum: "2026-11-20", gesichert: true, text: platzierung, quelle: quellen.anthropicAbschluss },
+    { von: "microsoft", nach: "anthropic", art: "geld", datum: "2026-11-20", gesichert: true, text: platzierung, quelle: quellen.anthropicAbschluss },
+    { von: "nvidia", nach: "anthropic", art: "geld", datum: "2026-11-20", gesichert: true, text: platzierung, quelle: quellen.anthropicAbschluss },
+    { von: "amd", nach: "anthropic", art: "geld", datum: "2026-11-20", gesichert: true, text: platzierung, quelle: quellen.anthropicAbschluss },
+    { von: "broadcom", nach: "anthropic", art: "geld", datum: "2026-11-20", gesichert: true, text: platzierung, quelle: quellen.anthropicAbschluss },
     { von: "amazon", nach: "openai", art: "geld", datum: "2026-03-31", gesichert: false, text: runde, quelle: quellen.openaiRunde },
     { von: "nvidia", nach: "openai", art: "geld", datum: "2026-03-31", gesichert: false, text: runde, quelle: quellen.openaiRunde },
     { von: "microsoft", nach: "openai", art: "geld", datum: "2026-03-31", gesichert: false, text: runde, quelle: quellen.openaiRunde },

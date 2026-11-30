@@ -7,22 +7,27 @@ window.KI_BEREICHE = [
     datei: "index.html",
     nr: "01",
     name: { de: "Start", en: "Start", tr: "Başlangıç" },
-    titel: { de: "Die KI-Welt", en: "The AI world", tr: "Yapay zekâ dünyası" },
-    akzent: { de: "auf einen Blick", en: "at a glance", tr: "tek bakışta" },
+    titel: { de: "Wer hängt in der KI-Branche", en: "Who depends on whom", tr: "Yapay zekâda kim" },
+    akzent: { de: "von wem ab?", en: "in AI?", tr: "kime bağımlı?" },
     text: {
-      de: "Anbieter, Modelle, Geld und Technik als ein zusammenhängendes Lagebild. Jede Angabe mit Quelle und Datum.",
-      en: "Providers, models, money and technology as one connected picture. Every figure with source and date.",
-      tr: "Sağlayıcılar, modeller, para ve teknoloji tek bir bütün resimde. Her bilgi kaynağı ve tarihiyle."
+      de: "Strom, Chips, Rechenleistung und Geld: welche Firma der KI-Branche von welcher abhängt. Jede Verbindung mit Quelle und Datum.",
+      en: "Power, chips, computing capacity and money: which company in the AI industry depends on which. Every connection with source and date.",
+      tr: "Elektrik, çipler, işlem gücü ve para: yapay zekâ sektöründe hangi şirket hangisine bağımlı. Her bağlantı kaynağı ve tarihiyle."
     },
     bausteine: [
       {
         name: { de: "Schichtenplan", en: "Layer plan", tr: "Katman planı" },
-        text: { de: "Alle Anbieter in festen Ebenen, Verbindungen als Leitungen", en: "All providers in fixed layers, connections as lines", tr: "Tüm sağlayıcılar sabit katmanlarda, bağlantılar hat olarak" },
+        text: { de: "Firmen in acht Schichten von Kapital bis Labor, Verbindungen mit Belegen", en: "Companies in eight layers from capital to lab, connections with evidence", tr: "Sermayeden laboratuvara sekiz katmanda şirketler, kanıtlı bağlantılar" },
+        stand: "fertig"
+      },
+      {
+        name: { de: "Einstieg", en: "Introduction", tr: "Giriş" },
+        text: { de: "Vier Schritte durch den Plan", en: "Four steps through the plan", tr: "Planda dört adım" },
         stand: "fertig"
       },
       {
         name: { de: "Lage", en: "Status", tr: "Durum" },
-        text: { de: "Kennzahlen nach Gruppe und Land", en: "Key figures by group and country", tr: "Gruba ve ülkeye göre temel sayılar" },
+        text: { de: "Kennzahlen nach Schicht und Art der Verbindung", en: "Key figures by layer and type of connection", tr: "Katmana ve bağlantı türüne göre temel sayılar" },
         stand: "fertig"
       },
       {
@@ -32,7 +37,7 @@ window.KI_BEREICHE = [
       },
       {
         name: { de: "Suche", en: "Search", tr: "Arama" },
-        text: { de: "Anbieter, Modell oder Land finden", en: "Find a provider, model or country", tr: "Sağlayıcı, model veya ülke bul" },
+        text: { de: "Firma im Plan finden", en: "Find a company in the plan", tr: "Planda şirket bul" },
         stand: "fertig"
       }
     ]
@@ -331,6 +336,20 @@ window.KI_BEREICHE = [
 // Seiten außerhalb der acht Bereiche. Sie stehen nicht in der Seitenleiste und haben keine
 // Bausteine; Titel, Akzent und Vorspann sind aufgebaut wie bei einem Bereich.
 window.KI_NEBENSEITEN = [
+  {
+    id: "firma",
+    datei: "firma.html",
+    nr: "",
+    name: { de: "Firma", en: "Company", tr: "Şirket" },
+    titel: { de: "Firmen", en: "Companies", tr: "Şirketler" },
+    akzent: { de: "und ihre Abhängigkeiten", en: "and their dependencies", tr: "ve bağımlılıkları" },
+    text: {
+      de: "Von wem eine Firma der KI-Branche Strom, Chips, Rechenleistung oder Geld bekommt und an wen sie etwas gibt. Jede Verbindung mit Quelle.",
+      en: "From whom a company in the AI industry gets power, chips, computing capacity or money, and to whom it gives something. Every connection with its source.",
+      tr: "Yapay zekâ sektöründeki bir şirketin elektriği, çipleri, işlem gücünü veya parayı kimden aldığı ve kime verdiği. Her bağlantı kaynağıyla."
+    },
+    bausteine: []
+  },
   {
     id: "datenschutz",
     datei: "datenschutz.html",

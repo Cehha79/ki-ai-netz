@@ -82,8 +82,8 @@ window.KI_SCHAUBILDER.abrechnung = (() => {
       balken.append(el("span", "", T(text)), bahn, wert);
       return { fuellung, wert };
     };
-    const balkenAbo = zeile("abr.balkenAbo", "#ffb000");
-    const balkenApi = zeile("abr.balkenApi", "#7fb4d6");
+    const balkenAbo = zeile("abr.balkenAbo", window.Rahmen.farbe("bernstein"));
+    const balkenApi = zeile("abr.balkenApi", window.Rahmen.farbe("blau"));
     const meldung = el("p", "fenstermeldung");
     meldung.setAttribute("aria-live", "polite");
     const zahlen = el("div", "zahlen vier");

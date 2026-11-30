@@ -2,6 +2,15 @@
 // version: Nummer der Seitenversion, soweit sie für diesen Stand belegt ist, sonst null.
 window.KI_PROTOKOLL = [
   {
+    datum: "2026-11-30", version: "19",
+    titel: { de: "Neuausrichtung: Wer hängt von wem ab", en: "New focus: who depends on whom", tr: "Yeni odak: kim kime bağımlı" },
+    text: {
+      de: "Die Startseite zeigt jetzt die Abhängigkeiten der KI-Branche als Schichtenplan: Kapital, Maschinen, Fertigung, Chips, Strom, Rechenzentren, Cloud-Konzerne und Labore, jede Verbindung mit ihren Belegen. Jede Firma hat eine eigene Seite. Jede Seite gibt es unter eigener Adresse in Englisch, Deutsch und Türkisch; der Inhalt steht im HTML. Der Graph lässt sich als JSON und CSV herunterladen. Die Website folgt dem hellen oder dunklen Thema des Geräts; der Klang ist aus, bis er eingeschaltet wird.",
+      en: "The start page now shows the dependencies of the AI industry as a layer plan: capital, equipment, manufacturing, chips, power, data centres, cloud groups and labs, every connection with its evidence. Every company has its own page. Every page exists under its own address in English, German and Turkish; the content is in the HTML. The graph can be downloaded as JSON and CSV. The website follows the device's light or dark theme; sound is off until it is switched on.",
+      tr: "Başlangıç sayfası artık yapay zekâ sektörünün bağımlılıklarını katman planı olarak gösteriyor: sermaye, makineler, üretim, çipler, elektrik, veri merkezleri, bulut şirketleri ve laboratuvarlar; her bağlantı kanıtlarıyla. Her şirketin kendi sayfası var. Her sayfa İngilizce, Almanca ve Türkçe olarak kendi adresinde bulunuyor; içerik HTML'de yer alıyor. Grafik JSON ve CSV olarak indirilebilir. Site, cihazın açık ya da koyu temasını izliyor; ses, açılana kadar kapalı."
+    }
+  },
+  {
     datum: "2026-11-17", version: "18",
     titel: { de: "Übersichtstafeln entfernt", en: "Overview panels removed", tr: "Genel bakış panoları kaldırıldı" },
     text: {

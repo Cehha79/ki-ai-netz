@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en" data-sprache="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="site-version" content="19">
+  <meta name="description" content="API: Keys, calls and cost per token. What subscriptions and APIs cost, where the limits are and how billing works.">
+  <title>API · Knowledge · KI/AI-Netz</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 40 40%27%3E%3Crect width=%2740%27 height=%2740%27 fill=%27%230a0b08%27/%3E%3Crect x=%277%27 y=%277%27 width=%2711%27 height=%2711%27 fill=%27%23ffb000%27/%3E%3Crect x=%2722%27 y=%277%27 width=%2711%27 height=%2711%27 fill=%27%2333382a%27/%3E%3Crect x=%277%27 y=%2722%27 width=%2711%27 height=%2711%27 fill=%27%2333382a%27/%3E%3Crect x=%2722%27 y=%2722%27 width=%2711%27 height=%2711%27 fill=%27%23ffb000%27/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../css/leitstand.css?v=30">
+  <link rel="canonical" href="https://cehha79.github.io/ki-ai-netz/en/wissen-api.html">
+  <link rel="alternate" hreflang="en" href="https://cehha79.github.io/ki-ai-netz/en/wissen-api.html">
+  <link rel="alternate" hreflang="de" href="https://cehha79.github.io/ki-ai-netz/de/wissen-api.html">
+  <link rel="alternate" hreflang="tr" href="https://cehha79.github.io/ki-ai-netz/tr/wissen-api.html">
+  <link rel="alternate" hreflang="x-default" href="https://cehha79.github.io/ki-ai-netz/wissen-api.html">
+  <link rel="alternate" type="application/atom+xml" title="KI/AI-Netz" href="https://cehha79.github.io/ki-ai-netz/en/feed.xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="KI/AI-Netz">
+  <meta property="og:title" content="API · Knowledge · KI/AI-Netz">
+  <meta property="og:description" content="API: Keys, calls and cost per token. What subscriptions and APIs cost, where the limits are and how billing works.">
+  <meta property="og:url" content="https://cehha79.github.io/ki-ai-netz/en/wissen-api.html">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:image" content="https://cehha79.github.io/ki-ai-netz/assets/vorschau-en.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0b08">
+</head>
+<body data-bereich="wissen"><a class="sprung" href="#inhalt">Skip to content</a>
+  <div class="seite">
+    <aside class="leiste" id="leiste" aria-label="Site navigation"><a class="marke" href="index.html"><b>KI/AI-NETZ</b><small>Control room</small></a><nav aria-label="Sections"><a href="index.html" title="Start"><span>01</span><b>Start</b></a><a href="anbieter.html" title="Providers"><span>02</span><b>Providers</b></a><a href="modelle.html" title="Models"><span>03</span><b>Models</b></a><a href="technik.html" title="Technology"><span>04</span><b>Technology</b></a><a href="wissen.html" title="Knowledge" aria-current="page"><span>05</span><b>Knowledge</b></a><a href="finanzen.html" title="Finance"><span>06</span><b>Finance</b></a><a href="neuigkeiten.html" title="News"><span>07</span><b>News</b></a><a href="methodik.html" title="Method"><span>08</span><b>Method</b></a></nav><div class="leiste-fuss">A project by MikaTec</div></aside>
+    <div class="rahmen">
+      <header class="kopf" id="kopf"><div class="pfad">KI/AI-NETZ / <b>Knowledge</b></div><div class="uhr" id="uhr" aria-hidden="true"></div><div class="schalter"><div class="sprachwahl" role="group" aria-label="Language"><button type="button" lang="de" aria-pressed="false">DE</button><button type="button" lang="en" aria-pressed="true">EN</button><button type="button" lang="tr" aria-pressed="false">TR</button></div><button type="button" aria-pressed="false">Sound off</button><button type="button" aria-pressed="true">Motion on</button></div></header>
+      <main class="inhalt" id="inhalt" tabindex="-1">
+        <section class="titel">
+          <h1 id="seitentitel">Knowledge <span>for practice</span><i class="zeiger" aria-hidden="true"></i></h1>
+          <p class="vorspann" id="seitentext">What subscriptions and APIs cost, where the limits are and how billing works.</p>
+        </section>
+        <div class="stapel" id="wissen"><div class="reiter" role="group" aria-label="Choose a diagram"><button type="button" aria-pressed="false"><span>05.1</span>Limits</button><button type="button" aria-pressed="false"><span>05.2</span>Billing</button><button type="button" aria-pressed="true"><span>05.3</span>API</button><button type="button" aria-pressed="false"><span>05.4</span>Cost calculator</button><button type="button" aria-pressed="false"><span>05.5</span>Glossary</button></div><section class="tafel"><h2>[ API ]<small>Keys, calls and cost per token</small></h2><div class="schaubild-rumpf"><div class="zwei"><div><h3 class="profil-abschnitt">Build a request</h3><div class="filterzeile schlicht"><select lang="en" aria-label="Model"><option value="claude-fable-5-2">Claude Fable 5.2 · claude-fable-5-2</option><option value="claude-haiku-5-5">Claude Haiku 5.5 · claude-haiku-5-5</option><option value="claude-sonnet-5-5">Claude Sonnet 5.5 · claude-sonnet-5-5</option><option value="claude-opus-5-5">Claude Opus 5.5 · claude-opus-5-5</option><option value="claude-fable-5-1">Claude Fable 5.1 · claude-fable-5-1</option><option value="claude-opus-5">Claude Opus 5 · claude-opus-5</option><option value="claude-sonnet-5">Claude Sonnet 5 · claude-sonnet-5</option><option value="claude-fable-5">Claude Fable 5 · claude-fable-5</option><option value="claude-opus-4-8">Claude Opus 4.8 · claude-opus-4-8</option><option value="claude-opus-4-7">Claude Opus 4.7 · claude-opus-4-7</option><option value="claude-sonnet-4-6">Claude Sonnet 4.6 · claude-sonnet-4-6</option><option value="claude-opus-4-6">Claude Opus 4.6 · claude-opus-4-6</option><option value="claude-opus-4-5-20251101">Claude Opus 4.5 · claude-opus-4-5-20251101</option><option value="claude-opus-4-5">Claude Opus 4.5 (latest) · claude-opus-4-5</option><option value="claude-haiku-4-5-20251001">Claude Haiku 4.5 · claude-haiku-4-5-20251001</option><option value="claude-haiku-4-5">Claude Haiku 4.5 (latest) · claude-haiku-4-5</option></select></div><textarea class="eingabe niedrig" maxlength="2000" aria-label="Your question"></textarea><label class="regler"><span class="regler-kopf">Cap on the answer (max_tokens)<b>1,024 tokens</b></span><input type="range" min="256" max="16000" step="256"></label><h3 class="profil-abschnitt">What is an API?</h3><p class="erklaerung">API stands for application programming interface. Through it, your own program calls a model: it sends a request to the provider's address and receives the answer as data. There is no chat window involved.</p><h3 class="profil-abschnitt">The key</h3><p class="erklaerung">The API key identifies the program to the provider, like a password for the account. Anyone who knows it can send requests at the account's expense. It therefore never belongs in a website's code, in a public repository or in a chat.</p></div><div><h3 class="profil-abschnitt">The request</h3><pre class="sicht ganz">POST https://api.anthropic.com/v1/messages
+x-api-key: YOUR_KEY
+anthropic-version: 2026-10-21
+content-type: application/json
+
+{
+  "model": "claude-fable-5-2",
+  "max_tokens": 1024,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Explain in two sentences what a token is."
+    }
+  ]
+}</pre><h3 class="profil-abschnitt">The response (structure)</h3><pre class="sicht ganz">{
+  "type": "message",
+  "role": "assistant",
+  "model": "claude-fable-5-2",
+  "content": [{ "type": "text", "text": "The model's answer appears here." }],
+  "stop_reason": "end_turn",
+  "usage": { "input_tokens": 11, "output_tokens": ≤ 1024 }
+}</pre><div class="zahlen vier drei"><div><b>11</b><span>Input, estimated</span></div><div><b>1,024</b><span>Output, at most</span></div><div><b>0.041</b><span>Cost at most (USD)</span></div></div><p class="profil-notiz">The input is roughly estimated at four characters per token. The real number is in the response under “usage”; billing is based on it.</p><p class="profil-notiz">Prices in US dollars per 1 million tokens according to models.dev, base rate.</p></div></div><div class="breit"><h3 class="profil-abschnitt">Four steps</h3><ol class="ablauf offen"><li class="nutzer"><b>1 · Create a key</b><span>Set up an account in the provider's developer area, add a payment method or credit, and generate a key.</span></li><li class="aufruf"><b>2 · Send the request</b><span>The program sends the chosen model, the cap on the answer and the messages.</span></li><li class="werkzeug"><b>3 · Read the response</b><span>What comes back is the text and the consumption: tokens read and written.</span></li><li class="modell"><b>4 · Billing</b><span>Consumption times the model's price, separately for input and output. You pay for actual consumption.</span></li></ol></div><div class="zwei"><div><h3 class="profil-abschnitt">The limits of the API</h3><p class="erklaerung">There is no weekly limit as with a subscription. Instead, rate limits apply: at Anthropic these are requests per minute, input tokens per minute and output tokens per minute, plus a monthly spend limit. Anyone above them receives error 429 and has to wait. The limits rise with the account's usage tier.</p></div><div><h3 class="profil-abschnitt">Paying less</h3><p class="erklaerung">Two ways lower the cost. Prompt caching: a repeated beginning of the input is stored temporarily; at Anthropic, storing costs 1.25 times and each further read one tenth of the input price, one twentieth on Opus 5.5 and Sonnet 5.5. Batch: those who do not need an answer right away send requests together and pay half at Anthropic. The two can be combined.</p></div></div><div class="zwei"><div><h3 class="profil-abschnitt">Limits of this view</h3><p class="erklaerung">The request shows Anthropic's format; other providers structure their requests similarly, with different addresses and field names. This page sends nothing: the request is only displayed. The number of input tokens is estimated, and the response shows the structure only.</p></div><div><h3 class="profil-abschnitt">Sources</h3><ul class="quellenliste"><li><span lang="en">Anthropic · </span><a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener" lang="en">Pricing (API)</a></li><li><span lang="en">Anthropic · </span><a href="https://platform.claude.com/docs/en/api/rate-limits" target="_blank" rel="noopener" lang="en">Rate limits (API)</a></li></ul></div></div></div></section></div>
+        <noscript>
+          <p class="hinweis">Diese Seite braucht JavaScript für Navigation und Inhalte. · This site needs JavaScript for navigation and content. · Bu site gezinti ve içerik için JavaScript gerektirir.</p>
+        </noscript>
+      </main>
+      <footer class="fuss" id="fuss"><span>KI/AI-Netz · Site version 19</span><nav aria-label="Legal and contact"><a href="datenschutz.html">Privacy</a><a href="https://mika-tec.com/impressum.html" target="_blank" rel="noopener">Legal notice</a><a href="https://mika-tec.com/kontakt.html" target="_blank" rel="noopener">Contact</a><a href="mailto:info@mika-tec.com?subject=Feedback%20zu%20KI%2FAI%20-%20Netz">Feedback</a><a href="https://paypal.me/mikatec" target="_blank" rel="noopener">Donate</a><a href="https://www.mika-tec.com" lang="de" target="_blank" rel="noopener">MikaTec</a></nav></footer>
+    </div>
+  </div>
+  <script src="../js/texte.js?v=23"></script>
+  <script src="../js/bereiche.js?v=18"></script>
+  <script src="../js/klang.js?v=3"></script>
+  <script src="../js/rahmen.js?v=7"></script>
+  <script src="../js/hilfen.js?v=5"></script>
+  <script src="../daten/anbieter.js?v=2"></script>
+  <script src="../daten/abos.js?v=3"></script>
+  <script src="../daten/modelle.js?v=2"></script>
+  <script src="../daten/glossar.js?v=2"></script>
+  <script src="../js/wissen-limits.js?v=2"></script>
+  <script src="../js/wissen-abrechnung.js?v=3"></script>
+  <script src="../js/wissen-api.js?v=3"></script>
+  <script src="../js/wissen-kostenrechner.js?v=2"></script>
+  <script src="../js/wissen-glossar.js?v=1"></script>
+  <script src="../js/reiter.js?v=2"></script>
+
+
+</body></html>

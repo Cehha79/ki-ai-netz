@@ -11,7 +11,7 @@ window.KI_SCHAUBILDER.boerse = (() => {
   const Klang = window.Klang;
   const eintraege = window.KI_BOERSE || [];
   const datenstand = window.KI_FINANZEN_STAND || {};
-  const farben = { notiert: "#86f58f", mutter: "#7fb4d6", laeuft: "#ffb000", eingereicht: "#d8dbc9" };
+  const farben = { notiert: window.Rahmen.farbe("gruen"), mutter: window.Rahmen.farbe("blau"), laeuft: window.Rahmen.farbe("bernstein"), eingereicht: window.Rahmen.farbe("text") };
   // Die Zeitachse reicht vom 01.01.2025 bis zum 31.12.2026.
   const anfang = Date.UTC(2025, 0, 1), ende = Date.UTC(2026, 11, 31);
   const stelle = datum => {
@@ -59,9 +59,9 @@ window.KI_SCHAUBILDER.boerse = (() => {
         karte.append(svgKnoten("line", { x1: x, y1: 14, x2: x, y2: 104, class: "gitter" }));
         if (viertel < 8) karte.append(svgKnoten("text", { x: x + 4, y: 120, class: viertel % 4 === 0 ? "betont" : "matt" }, viertel % 4 === 0 ? String(2025 + viertel / 4) : "Q" + (viertel % 4 + 1)));
       }
-      karte.append(svgKnoten("line", { x1: 20, y1: 104.5, x2: 580, y2: 104.5, stroke: "#33382a" }));
+      karte.append(svgKnoten("line", { x1: 20, y1: 104.5, x2: 580, y2: 104.5, stroke: window.Rahmen.farbe("linie") }));
       const heute = stelle(datenstand.geprueftAm);
-      karte.append(svgKnoten("line", { x1: heute, y1: 14, x2: heute, y2: 104, stroke: "#ff5a3c", "stroke-dasharray": "2 3" }), svgKnoten("text", { x: heute - 4, y: 11, "text-anchor": "end", class: "matt" }, T("boe.stand")));
+      karte.append(svgKnoten("line", { x1: heute, y1: 14, x2: heute, y2: 104, stroke: window.Rahmen.farbe("rot"), "stroke-dasharray": "2 3" }), svgKnoten("text", { x: heute - 4, y: 11, "text-anchor": "end", class: "matt" }, T("boe.stand")));
       // Marken, die sich überdecken würden, rücken eine Zeile höher.
       const belegt = [];
       eintraege.forEach((eintrag, nummer) => {
@@ -74,8 +74,8 @@ window.KI_SCHAUBILDER.boerse = (() => {
         const gruppe = svgKnoten("g", { class: "punkt" + (eintrag.anbieter === gewaehlt ? " gewaehlt" : ""), tabindex: "0", role: "button", "aria-label": Finanz.anbieter.get(eintrag.anbieter).name });
         gruppe.append(
           svgKnoten("line", { x1: x, y1: y + 16, x2: x, y2: 104, stroke: farben[eintrag.status] }),
-          svgKnoten("rect", { x: x - 8, y, width: 16, height: 16, fill: eintrag.erwartet ? "#0a0b08" : farben[eintrag.status], stroke: farben[eintrag.status] }),
-          svgKnoten("text", { x, y: y + 12, "text-anchor": "middle", style: "fill:" + (eintrag.erwartet ? farben[eintrag.status] : "#0a0b08") + ";font-weight:700" }, String(nummer + 1))
+          svgKnoten("rect", { x: x - 8, y, width: 16, height: 16, fill: eintrag.erwartet ? window.Rahmen.farbe("schwarz") : farben[eintrag.status], stroke: farben[eintrag.status] }),
+          svgKnoten("text", { x, y: y + 12, "text-anchor": "middle", style: "fill:" + (eintrag.erwartet ? farben[eintrag.status] : window.Rahmen.farbe("schwarz")) + ";font-weight:700" }, String(nummer + 1))
         );
         gruppe.addEventListener("click", () => waehlen(eintrag.anbieter));
         gruppe.addEventListener("keydown", ereignis => {

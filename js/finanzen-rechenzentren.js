@@ -49,7 +49,7 @@ window.KI_SCHAUBILDER.rechenzentren = (() => {
       for (const zeile of reihe) {
         const bahn = el("i");
         const fuellung = el("u");
-        fuellung.style.setProperty("--f", "#ffb000");
+        fuellung.style.setProperty("--f", window.Rahmen.farbe("bernstein"));
         fuellung.style.setProperty("--w", ((zeile.bis || zeile.wert) / groesste * 100) + "%");
         bahn.append(fuellung);
         zeilen.push(Finanz.firma(zeile.anbieter), bahn, el("em", "", Finanz.kennzahlText(zeile)));
