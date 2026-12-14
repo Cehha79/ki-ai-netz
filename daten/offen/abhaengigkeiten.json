@@ -7,7 +7,7 @@
   "Epoch AI, Data on AI data centers, https://epoch.ai/data/data-centers (CC BY 4.0)"
  ],
  "note": "Records with origin 'ledger' or 'epoch' are shown as stated by their source and were not verified one by one. Chip makers on 'epoch' records are derived from the chip type. Not investment advice.",
- "generated": "2026-11-30",
+ "generated": "2026-12-14",
  "sources_as_of": {
   "ledger": "2026-11-27",
   "epoch": "2026-11-30",
@@ -1935,7 +1935,7 @@
     {
      "origin": "ledger",
      "deal_type": "compute_equity",
-     "amount_usd": 15000000000,
+     "amount_usd": null,
      "mw": null,
      "date": "2025-11-18",
      "status": "binding",
@@ -2245,7 +2245,7 @@
     {
      "origin": "ledger",
      "deal_type": "compute_equity",
-     "amount_usd": 15000000000,
+     "amount_usd": null,
      "mw": null,
      "date": "2025-11-18",
      "status": "binding",
@@ -3449,7 +3449,7 @@
     {
      "origin": "ledger",
      "deal_type": "capacity_lease",
-     "amount_usd": 439000000000,
+     "amount_usd": null,
      "mw": 8800,
      "date": "2026-09-02",
      "status": "binding",
@@ -3470,7 +3470,7 @@
     {
      "origin": "ledger",
      "deal_type": "capacity_lease",
-     "amount_usd": 439000000000,
+     "amount_usd": null,
      "mw": 8800,
      "date": "2026-09-02",
      "status": "binding",

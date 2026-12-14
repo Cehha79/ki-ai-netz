@@ -39,7 +39,7 @@ window.KI_DATENARTEN = [
     pflege: { de: "Von Hand. Jede Beziehung hat Datum und Quelle. Ließ sich die Quelle nicht direkt abrufen, ist das vermerkt.", en: "By hand. Every relationship has a date and a source. If the source could not be retrieved directly, that is noted.", tr: "Elle. Her ilişkinin tarihi ve kaynağı vardır. Kaynağa doğrudan erişilemediyse bu belirtilir." }
   },
   {
-    id: "abos", rhythmus: "monat", seite: "wissen.html#limits",
+    id: "abos", rhythmus: "monat", seite: "abos.html",
     name: { de: "Abos und Limits", en: "Plans and limits", tr: "Abonelikler ve limitler" },
     einheit: { de: "Abos", en: "plans", tr: "abonelik" },
     quelle: { de: "Preis- und Hilfeseiten der Anbieter.", en: "The providers' pricing and help pages.", tr: "Sağlayıcıların fiyat ve yardım sayfaları." },

@@ -2,6 +2,15 @@
 // version: Nummer der Seitenversion, soweit sie für diesen Stand belegt ist, sonst null.
 window.KI_PROTOKOLL = [
   {
+    datum: "2026-12-14", version: "20",
+    titel: { de: "Neuer Bereich: Abos und Limits", en: "New section: plans and limits", tr: "Yeni bölüm: abonelikler ve sınırlar" },
+    text: {
+      de: "Wie viel ein KI-Abo erlaubt, wann die Grenze wieder frei wird und was danach geht, im Bild erklärt: mit Becher, Fass und Kanister. Je eine Seite für Claude, ChatGPT, Gemini, Grok, Copilot, Perplexity, Mistral, DeepSeek und Meta AI, dazu ein Vergleich und eine Seite über Abrechnung und API. „Limits“ und „Abrechnung“ sind aus dem Bereich „Wissen“ dorthin umgezogen; alte Adressen leiten weiter. Berichtigt: Bei zwei Verträgen mit mehreren Parteien (Microsoft und NVIDIA mit Anthropic, SB Energy mit OpenAI und SoftBank) stand die Gesamtsumme an jeder einzelnen Verbindung. Der Betrag wird dort nicht mehr gezeigt, die Begründung steht am Beleg.",
+      en: "How much an AI plan allows, when the limit resets and what you can do after that, explained in pictures: with a cup, a barrel and a canister. One page each for Claude, ChatGPT, Gemini, Grok, Copilot, Perplexity, Mistral, DeepSeek and Meta AI, plus a comparison and a page on billing and the API. “Limits” and “Billing” have moved there from the “Knowledge” section; old addresses redirect. Corrected: for two contracts with several parties (Microsoft and NVIDIA with Anthropic, SB Energy with OpenAI and SoftBank) the total amount was shown on each individual connection. The amount is no longer shown there; the reason is given with the evidence.",
+      tr: "Bir yapay zekâ aboneliğinin ne kadarına izin verdiği, sınırın ne zaman sıfırlandığı ve sonrasında ne yapılabileceği bardak, fıçı ve bidonla resimli olarak anlatılıyor. Claude, ChatGPT, Gemini, Grok, Copilot, Perplexity, Mistral, DeepSeek ve Meta AI için birer sayfa, ayrıca bir karşılaştırma ile faturalama ve API sayfası var. “Limitler” ve “Faturalama”, “Bilgi” bölümünden buraya taşındı; eski adresler yönlendiriyor. Düzeltildi: Çok taraflı iki sözleşmede (Microsoft ve NVIDIA ile Anthropic, SB Energy ile OpenAI ve SoftBank) toplam tutar her bir bağlantıda ayrı ayrı görünüyordu. Tutar artık orada gösterilmiyor; gerekçesi kanıtın yanında yazıyor."
+    }
+  },
+  {
     datum: "2026-11-30", version: "19",
     titel: { de: "Neuausrichtung: Wer hängt von wem ab", en: "New focus: who depends on whom", tr: "Yeni odak: kim kime bağımlı" },
     text: {

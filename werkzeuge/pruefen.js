@@ -23,6 +23,7 @@ const texte = laden("js/texte.js", "KI_TEXTE");
 const bereiche = laden("js/bereiche.js", "KI_BEREICHE");
 // Nebenseiten wie die Datenschutzseite haben denselben Aufbau wie ein Bereich, aber keine Bausteine.
 const nebenseiten = laden("js/bereiche.js", "KI_NEBENSEITEN") || [];
+const umzuege = laden("js/bereiche.js", "KI_UMZUEGE") || [];
 const alleSeiten = [...bereiche, ...nebenseiten];
 const sprachen = ["de", "en", "tr"];
 
@@ -246,15 +247,40 @@ if (!gibtEs(aboDatei)) {
     if (!istVerhaeltnis(abo.fenster) || !istVerhaeltnis(abo.woche)) melden(ort + ": „fenster“ oder „woche“ hat einen ungültigen Wert");
     sprachenPruefen({ fensterText: abo.fensterText || { de: "" }, wocheText: abo.wocheText || { de: "" }, hinweis: abo.hinweis }, ort);
   }
-  (daten.KI_ABO_VERGLEICH || []).forEach((zeile, nummer) => {
-    const ort = "abos.vergleich[" + nummer + "]";
-    sprachenPruefen({ frage: zeile.frage || { de: "" }, antworten: zeile.antworten }, ort);
-    for (const kennung of Object.keys(zeile.antworten || {})) if (!kennungenDerAnbieter.has(kennung)) melden(ort + ": Anbieter „" + kennung + "“ steht nicht in daten/anbieter.js");
-  });
   const quellen = daten.KI_ABO_QUELLEN || [];
   if (!quellen.length) melden("abos: Quellen fehlen");
   for (const quelle of quellen) if (!quelle.name || !/^https:\/\//.test(quelle.url || "") || !kennungenDerAnbieter.has(quelle.anbieter)) melden("abos: Quelle ohne Namen, gültige Adresse oder bekannten Anbieter");
   for (const quelle of quellen) if (!Array.isArray(quelle.fuer) || !quelle.fuer.length) melden("abos: Quelle ohne Zuordnung zu einem Baustein: " + quelle.name);
+}
+
+// 8a. Abos und Limits: je KI ein Baustein, bekannter Anbieter und bekannte Abos, Texte in drei Sprachen, Quellen und Prüfdatum.
+const limitsDatei = "daten/limits.js";
+let limits = {};
+if (!gibtEs(limitsDatei)) {
+  melden("Datendatei fehlt: " + limitsDatei);
+} else {
+  limits = laden(limitsDatei, "KI_LIMITS") || {};
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(laden(limitsDatei, "KI_LIMITS_STAND") || "")) melden("limits: Prüfdatum fehlt in KI_LIMITS_STAND");
+  sprachenPruefen(limits, "limits");
+  const bausteinKennungen = new Set((bereiche.find(bereich => bereich.id === "abos") || { bausteine: [] }).bausteine.map(baustein => baustein.id));
+  for (const [kennung, angaben] of Object.entries(limits)) {
+    const ort = "limits." + kennung;
+    if (!bausteinKennungen.has(kennung)) melden(ort + ": kein Baustein mit dieser Kennung im Bereich „abos“");
+    if (!anbieter.some(eintrag => eintrag.id === angaben.anbieter)) melden(ort + ": Anbieter steht nicht in daten/anbieter.js");
+    const eigene = new Set(abos.filter(abo => abo.anbieter === angaben.anbieter).map(abo => abo.id));
+    if (!eigene.size) melden(ort + ": kein Abo dieses Anbieters in daten/abos.js");
+    if (angaben.start && !eigene.has(angaben.start)) melden(ort + ": „start“ nennt ein unbekanntes Abo");
+    for (const topf of angaben.toepfe || []) {
+      for (const abo of [...(topf.abos || []), ...Object.keys(topf.groesse || {})]) if (!eigene.has(abo)) melden(ort + ": Behälter nennt ein unbekanntes Abo: " + abo);
+    }
+    for (const feld of ["kurz", "kennzahlen", "toepfe", "vergleich", "voll", "moeglichkeiten", "wissen", "offen", "ansehen", "quellen"]) if (!angaben[feld] || angaben[feld].length === 0) melden(ort + ": Angabe „" + feld + "“ fehlt");
+    for (const quelle of angaben.quellen || []) if (!quelle.name || !/^https:\/\//.test(quelle.url || "")) melden(ort + ": Quelle ohne Namen oder gültige Adresse");
+  }
+  for (const quelle of laden(limitsDatei, "KI_GUTHABEN_QUELLEN") || []) if (!quelle.name || !/^https:\/\//.test(quelle.url || "") || !anbieter.some(eintrag => eintrag.id === quelle.anbieter)) melden("limits: Quelle von „Abrechnung und API“ ohne Namen, gültige Adresse oder bekannten Anbieter");
+}
+// Die Skripte des Bereichs tragen ihre Texte selbst; jeder braucht alle drei Sprachen.
+for (const datei of skripte.filter(name => name.startsWith("abos-"))) {
+  for (const treffer of lies("js/" + datei).matchAll(/\{ de: "(?:[^"\\]|\\.)*"(.{0,6})/g)) if (!treffer[1].startsWith(", en: ")) melden(datei + ": Text nur auf Deutsch: " + treffer[0].slice(0, 60));
 }
 
 // 8b. Finanzdaten: bekannte Anbieter und Quellen, Datumsangaben, Texte in drei Sprachen.
@@ -441,6 +467,21 @@ else {
       if (beleg.h === "epoch" && !texte["netzVertrauen." + beleg.vertrauen]) melden(ort + ": Text für Einstufung „" + beleg.vertrauen + "“ fehlt");
     }
   });
+  // Steht ein Betrag mit demselben Datum an mehreren Verbindungen, ist es oft die Gesamtsumme eines Vertrags mit mehreren
+  // Parteien; sie darf dann an keiner Verbindung voll stehen. Nachlesen und in netz-eigen.js unter „abweichend“ klären.
+  const gleicheBetraege = new Map();
+  for (const kante of netz.kanten) {
+    for (const beleg of kante.belege) {
+      if (!beleg.wert) continue;
+      const schluessel = beleg.datum + "|" + beleg.wert;
+      if (!gleicheBetraege.has(schluessel)) gleicheBetraege.set(schluessel, new Set());
+      gleicheBetraege.get(schluessel).add(kante.von + " → " + kante.nach);
+    }
+  }
+  for (const [schluessel, orte] of gleicheBetraege) {
+    const [datum, wert] = schluessel.split("|");
+    if (orte.size > 1) hinweise.push("abhaengigkeiten: Betrag " + wert / 1e9 + " Mrd. USD vom " + datum + " steht an " + orte.size + " Verbindungen: " + [...orte].join(", "));
+  }
   for (const firma of netz.firmen) if (!verbunden.has(firma.id)) melden("abhaengigkeiten: Firma ohne Verbindung: " + firma.id);
   for (const datei of ["daten/offen/abhaengigkeiten.json", "daten/offen/abhaengigkeiten.csv", "daten/LIZENZ-netz.txt"]) if (!gibtEs(datei)) melden("fehlt: " + datei);
 }
@@ -476,6 +517,12 @@ else if (netz) {
       if (!seite.includes('property="og:image"')) melden(ort + ": Vorschaubild fehlt");
       if (/(?:src|href)="(?:css|js|daten|assets)\//.test(seite)) melden(ort + ": Pfad ohne ../ zu gemeinsamen Dateien");
     }
+    for (const umzug of umzuege) {
+      const ort = "docs/" + sprache + "/" + umzug.bereich + "-" + umzug.baustein + ".html";
+      const nach = umzug.nach.replace(/\.html#(.+)$/, "-$1.html");
+      if (!gibtEs(ort) || !lies(ort).includes("url=" + nach + '"')) melden(ort + ": Weiterleitung nach " + nach + " fehlt");
+      if (!dateien.includes(nach)) melden("bereiche.js: KI_UMZUEGE nennt ein Ziel, das es nicht gibt: " + nach);
+    }
     if (!gibtEs("docs/" + sprache + "/feed.xml")) melden("docs/" + sprache + "/feed.xml fehlt");
     if (!gibtEs("docs/assets/vorschau-" + sprache + ".jpg")) hinweise.push("Vorschaubild fehlt: node werkzeuge/bauen.mjs --bilder");
   }
@@ -497,7 +544,7 @@ for (const bereich of bereiche) {
 for (const gruppe of leistengruppen) if (!texte["nav." + gruppe]) melden("Text fehlt: nav." + gruppe);
 
 const bausteine = bereiche.reduce((summe, bereich) => summe + bereich.bausteine.length, 0);
-console.log("Geprüft: " + bereiche.length + " Bereiche, " + nebenseiten.length + " Nebenseite, " + bausteine + " Bausteine, " + Object.keys(texte).length + " Texte der Oberfläche, " + anbieter.length + " Anbieter, " + beziehungen.length + " Beziehungen, " + modelle.length + " Modelle, " + abos.length + " Abos, " + glossar.length + " Begriffe, " + finanzQuellen + " Finanzquellen, drei Sprachen.");
+console.log("Geprüft: " + bereiche.length + " Bereiche, " + nebenseiten.length + " Nebenseite, " + bausteine + " Bausteine, " + Object.keys(texte).length + " Texte der Oberfläche, " + anbieter.length + " Anbieter, " + beziehungen.length + " Beziehungen, " + modelle.length + " Modelle, " + abos.length + " Abos, " + Object.keys(limits).length + " KIs mit Limits, " + glossar.length + " Begriffe, " + finanzQuellen + " Finanzquellen, drei Sprachen.");
 for (const [datei, seiten] of versionen) console.log("  " + datei + "  ?v=" + [...new Set(seiten.values())].join(","));
 for (const hinweis of hinweise) console.log("Hinweis: " + hinweis);
 if (fehler.length) {

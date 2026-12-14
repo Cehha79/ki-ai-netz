@@ -20,6 +20,16 @@ window.KI_NETZ_EIGEN = {
       "amazon-anthropic-investment-2026-04", "meta-coreweave-expansion-2026-04"
     ],
     abweichend: {
+      "sb-energy-contracted-backlog-2026-09": {
+        de: "Gesamtbestand aller Verträge von SB Energy: rund 439 Mrd. USD und 8,8 GW. Davon entfallen rund 8,0 GW auf OpenAI, der Rest auf SoftBank. Eine Aufteilung des Betrags auf die beiden Kunden nennt die Quelle nicht, deshalb zählt er bei keiner der Verbindungen.",
+        en: "Total backlog of all SB Energy contracts: about USD 439 billion and 8.8 GW. About 8.0 GW of it is for OpenAI, the rest for SoftBank. The source does not split the amount between the two customers, so it is not counted for either connection.",
+        tr: "SB Energy'nin tüm sözleşmelerinin toplamı: yaklaşık 439 milyar USD ve 8,8 GW. Bunun yaklaşık 8,0 GW'ı OpenAI'a, kalanı SoftBank'a ait. Kaynak, tutarın iki müşteri arasındaki dağılımını belirtmiyor; bu nedenle tutar iki bağlantının hiçbirinde sayılmıyor."
+      },
+      "msft-nvda-anthropic-investment-2025-11": {
+        de: "Laut gemeinsamer Mitteilung: Microsoft bis zu 5 Mrd. USD, NVIDIA bis zu 10 Mrd. USD. Die Mitteilung belegt keine Auszahlung.",
+        en: "According to the joint announcement: Microsoft up to USD 5 billion, NVIDIA up to USD 10 billion. The announcement does not confirm any payment.",
+        tr: "Ortak açıklamaya göre Microsoft en fazla 5 milyar USD, NVIDIA en fazla 10 milyar USD yatırım taahhüt etti. Açıklama, ödeme yapıldığını doğrulamıyor."
+      },
       "meta-oracle-cloud-2025-10": {
         de: "Stichprobe vom 30.11.2026: Die Quelle belegt den Vertrag, aber keinen Betrag. Die im Ledger genannten 20 Mrd. USD stehen dort nur als Pressebericht über Gespräche und werden deshalb nicht gezeigt.",
         en: "Sample check of 30 November 2026: the source confirms the contract but no amount. The USD 20 billion named in the Ledger appear there only as a press report on talks and are therefore not shown.",

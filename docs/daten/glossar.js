@@ -127,17 +127,17 @@ window.KI_GLOSSAR = [
     text: { de: "Obergrenze der API für Anfragen und Token je Minute.", en: "The API's cap on requests and tokens per minute.", tr: "API'nin dakika başına istek ve token üst sınırı." }
   },
   {
-    id: "abo", siehe: "wissen.html#limits",
+    id: "abo", siehe: "abos.html",
     begriff: { de: "Abo", en: "subscription", tr: "abonelik" },
     text: { de: "Fester Monatspreis für die Nutzung in den Programmen eines Anbieters, mit Nutzungsgrenzen.", en: "A fixed monthly price for use within a provider's applications, with usage limits.", tr: "Bir sağlayıcının uygulamalarındaki kullanım için sabit aylık ücret; kullanım sınırları vardır." }
   },
   {
-    id: "nutzungsgrenze", siehe: "wissen.html#limits",
+    id: "nutzungsgrenze", siehe: "abos.html",
     begriff: { de: "Nutzungsgrenze", en: "usage limit", tr: "kullanım sınırı" },
     text: { de: "Menge, die ein Abo in einem Zeitraum erlaubt, etwa je 5 Stunden oder je Woche.", en: "The amount a subscription allows within a period, for example per 5 hours or per week.", tr: "Bir aboneliğin belirli bir sürede izin verdiği miktar; örneğin 5 saatte veya haftada." }
   },
   {
-    id: "zusatzguthaben", siehe: "wissen.html#abrechnung",
+    id: "zusatzguthaben", siehe: "abos.html#guthaben",
     begriff: { de: "Zusatzguthaben", en: "credits", tr: "ek kredi" },
     text: { de: "Bezahlte Mehrnutzung, wenn die Grenze eines Abos erreicht ist.", en: "Paid additional usage once a subscription's limit has been reached.", tr: "Aboneliğin sınırına ulaşıldığında ücretli ek kullanım." }
   },

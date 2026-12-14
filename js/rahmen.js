@@ -8,7 +8,7 @@
   const Klang = window.Klang;
   const sprachen = ["de", "en", "tr"];
   const $ = id => document.getElementById(id);
-  // Die Seite gehört zu einem der acht Bereiche oder ist eine Nebenseite ohne Platz in der Leiste.
+  // Die Seite gehört zu einem der neun Bereiche oder ist eine Nebenseite ohne Platz in der Leiste.
   const nebenseiten = window.KI_NEBENSEITEN || [];
   const bereich = [...bereiche, ...nebenseiten].find(eintrag => eintrag.id === document.body.dataset.bereich) || bereiche[0];
   // Die Farbe des Bereichs hängt in css/mosaik.css an dieser Kennung; am html-Element kann Rahmen.farbe("f") sie lesen.

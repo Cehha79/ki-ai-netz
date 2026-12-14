@@ -86,7 +86,7 @@ mgx,openai,money,true,ledger,build_contract,500000000000,10000,2025-01-21,framew
 micron,anthropic,money,false,own,Private placement alongside the IPO,,,2026-11-20,checked at source,https://www.anthropic.com/news/ipo-close
 micron,nvidia,chips,false,own,Supply of memory chips,,,2026-02-25,checked at source,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
 micron,nvidia,chips,false,own,HBM4 memory for the NVIDIA Vera Rubin platform,,,2026-03-16,checked at source,https://investors.micron.com/news/press-release/2026/Micron-in-High-Volume-Production-of-HBM4-Designed-for-NVIDIA-Vera-Rubin-PCIe-Gen6-SSD-and-SOCAMM2-03-16-2026/default.aspx
-microsoft,anthropic,money,true,ledger,compute_equity,15000000000,,2025-11-18,binding,https://blogs.microsoft.com/blog/2025/11/18/microsoft-nvidia-and-anthropic-announce-strategic-partnerships/
+microsoft,anthropic,money,true,ledger,compute_equity,,,2025-11-18,binding,https://blogs.microsoft.com/blog/2025/11/18/microsoft-nvidia-and-anthropic-announce-strategic-partnerships/
 microsoft,anthropic,money,true,own,Private placement alongside the IPO,,,2026-11-20,checked at source,https://www.anthropic.com/news/ipo-close
 microsoft,anthropic,compute,true,ledger,cloud_services,47200000000,,2025-11-18,binding,https://blogs.microsoft.com/blog/2025/11/18/microsoft-nvidia-and-anthropic-announce-strategic-partnerships/
 microsoft,openai,money,true,own,Funding round of March 2026,,,2026-03-31,press or not checked directly,https://openai.com/index/accelerating-the-next-phase-ai/
@@ -104,7 +104,7 @@ nscale,microsoft,compute,false,epoch,user: Start Campus Sines Data Campus,,33,,c
 nscale,microsoft,compute,false,epoch,user: Microsoft Narvik Norway,,,,likely,https://www.nscale.com/press-releases/nscale-microsoft-norway
 nvidia,alibaba,chips,false,epoch,chips: Alibaba Zhangbei,,169,,derived from chip type,
 nvidia,amazon,chips,false,epoch,chips: AWS New Albany,,213,,derived from chip type,https://newalbanyohio.org/community-development/project-updates/
-nvidia,anthropic,money,true,ledger,compute_equity,15000000000,,2025-11-18,binding,https://blogs.microsoft.com/blog/2025/11/18/microsoft-nvidia-and-anthropic-announce-strategic-partnerships/
+nvidia,anthropic,money,true,ledger,compute_equity,,,2025-11-18,binding,https://blogs.microsoft.com/blog/2025/11/18/microsoft-nvidia-and-anthropic-announce-strategic-partnerships/
 nvidia,anthropic,money,true,own,Private placement alongside the IPO,,,2026-11-20,checked at source,https://www.anthropic.com/news/ipo-close
 nvidia,bytedance,chips,false,epoch,chips: Bridge Data Centres MY06,,243,,derived from chip type,https://www.bridgedatacentres.com/bridge-data-centres-and-bca-international-to-partner-to-promote-green-data-centers-globally/
 nvidia,core42,chips,false,epoch,chips: Core42 Lake Mariner,,58,,derived from chip type,https://investors.terawulf.com/news-events/press-releases/detail/99/terawulf-to-deliver-over-70-mw-of-data-center
@@ -181,8 +181,8 @@ riot,anthropic,compute,false,ledger,capacity_lease,9100000000,191,2026-08-10,bin
 samsung,nvidia,chips,false,own,Foundry production of semiconductor wafers (second foundry),,,2026-02-25,checked at source,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
 samsung,nvidia,chips,false,own,"Supply of HBM memory (HBM3E, HBM4)",,,2025-10-30,checked at source,https://nvidianews.nvidia.com/news/samsung-ai-factory
 samsung,qualcomm,chips,false,own,Foundry supply of integrated circuits,,,2026-11-04,checked at source,https://www.sec.gov/Archives/edgar/data/804328/000080432826000128/qcom-20260927.htm
-sb-energy,openai,compute,true,ledger,capacity_lease,439000000000,8800,2026-09-02,binding,https://www.sec.gov/Archives/edgar/data/2133037/000162828026059639/sbenergy-sx1.htm
-sb-energy,softbank,compute,true,ledger,capacity_lease,439000000000,8800,2026-09-02,binding,https://www.sec.gov/Archives/edgar/data/2133037/000162828026059639/sbenergy-sx1.htm
+sb-energy,openai,compute,true,ledger,capacity_lease,,8800,2026-09-02,binding,https://www.sec.gov/Archives/edgar/data/2133037/000162828026059639/sbenergy-sx1.htm
+sb-energy,softbank,compute,true,ledger,capacity_lease,,8800,2026-09-02,binding,https://www.sec.gov/Archives/edgar/data/2133037/000162828026059639/sbenergy-sx1.htm
 serena,google,power,false,epoch,power: Goodnight,,,,speculative,https://www.co.armstrong.tx.us/upload/page/5361/Amended_Restated_Consolidated%20Second%20Property%20Tax%20Abatement%20Agreement%20%20GNDC1_ArmstrongCounty.pdf
 shell-energy-europe,google,power,false,epoch,power: Google Waltham Cross,,88,,confident,https://datacenters.google/locations/waltham-cross/
 sk-hynix,nvidia,chips,false,own,Supply of memory chips,,,2026-02-25,checked at source,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm

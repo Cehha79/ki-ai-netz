@@ -16,6 +16,12 @@
   if (!ziel || !vorhanden.length) return;
 
   const gebaut = window.Rahmen.gebaut;
+  // Alte Sprungziele, deren Baustein heute in einem anderen Bereich steht (wissen.html#limits).
+  const umzug = (window.KI_UMZUEGE || []).find(eintrag => eintrag.bereich === bereich.id && "#" + eintrag.baustein === window.location.hash);
+  if (umzug && umzug.nach !== bereich.datei) {
+    window.location.replace(umzug.nach);
+    return;
+  }
   const ausDatei = new RegExp("^" + bereich.id + "-([a-z0-9]+)\\.html$").exec(window.location.pathname.split("/").pop() || "");
   const ausAdresse = () => decodeURIComponent(window.location.hash.slice(1)) || (gebaut && ausDatei ? ausDatei[1] : "");
   const dateiVon = id => id === vorhanden[0].id ? bereich.datei : bereich.datei.replace(".html", "-" + id + ".html");

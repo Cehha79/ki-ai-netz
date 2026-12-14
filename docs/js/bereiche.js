@@ -1,4 +1,4 @@
-// Die acht Bereiche der Website mit ihren Bausteinen, in Deutsch, Englisch und Türkisch.
+// Die neun Bereiche der Website mit ihren Bausteinen, in Deutsch, Englisch und Türkisch.
 // Aus dieser einen Liste entstehen die Navigation, die Seitentitel und die Reiter.
 // gruppe: Abschnitt der Seitenleiste (Reihenfolge in KI_LEISTENGRUPPEN). umfang: Zahl in der Leiste, wo sie nicht die
 // Zahl der Bausteine ist (Firmen, Anbieter, Modelle); werkzeuge/pruefen.js gleicht sie mit den Daten ab.
@@ -129,6 +129,93 @@ window.KI_BEREICHE = [
     ]
   },
   {
+    id: "abos",
+    datei: "abos.html",
+    gruppe: "nachschlagen",
+    name: { de: "Abos und Limits", en: "Plans and limits", tr: "Abonelikler ve sınırlar" },
+    titel: { de: "Abos und Limits", en: "Plans and limits", tr: "Abonelikler ve sınırlar" },
+    akzent: { de: "im Bild erklärt", en: "explained in pictures", tr: "resimle anlatım" },
+    text: {
+      de: "Wie viel ein KI-Abo erlaubt, wann die Grenze wieder frei wird und was danach geht.",
+      en: "How much an AI plan allows, when the limit resets and what you can do after that.",
+      tr: "Bir yapay zekâ aboneliği ne kadarına izin verir, sınır ne zaman sıfırlanır ve sonrasında ne yapılabilir."
+    },
+    bausteine: [
+      {
+        id: "grundlagen",
+        name: { de: "So funktionieren Limits", en: "How limits work", tr: "Sınırlar nasıl işler" },
+        text: { de: "Becher, Fass und Kanister im Bild", en: "Cup, barrel and canister in pictures", tr: "Bardak, fıçı ve bidon resimle" },
+        stand: "fertig"
+      },
+      {
+        id: "vergleich",
+        name: { de: "Vergleich", en: "Comparison", tr: "Karşılaştırma" },
+        text: { de: "Neun KIs nebeneinander", en: "Nine AIs side by side", tr: "Dokuz yapay zekâ yan yana" },
+        stand: "fertig"
+      },
+      {
+        id: "claude",
+        name: { de: "Claude", en: "Claude", tr: "Claude" },
+        text: { de: "Abos und Grenzen von Claude", en: "Claude plans and limits", tr: "Claude abonelikleri ve sınırları" },
+        stand: "fertig"
+      },
+      {
+        id: "chatgpt",
+        name: { de: "ChatGPT", en: "ChatGPT", tr: "ChatGPT" },
+        text: { de: "Abos und Grenzen von ChatGPT", en: "ChatGPT plans and limits", tr: "ChatGPT abonelikleri ve sınırları" },
+        stand: "fertig"
+      },
+      {
+        id: "gemini",
+        name: { de: "Gemini", en: "Gemini", tr: "Gemini" },
+        text: { de: "Abos und Grenzen von Gemini", en: "Gemini plans and limits", tr: "Gemini abonelikleri ve sınırları" },
+        stand: "fertig"
+      },
+      {
+        id: "grok",
+        name: { de: "Grok", en: "Grok", tr: "Grok" },
+        text: { de: "Abos und Grenzen von Grok", en: "Grok plans and limits", tr: "Grok abonelikleri ve sınırları" },
+        stand: "fertig"
+      },
+      {
+        id: "copilot",
+        name: { de: "Copilot", en: "Copilot", tr: "Copilot" },
+        text: { de: "Abos und Grenzen von Copilot", en: "Copilot plans and limits", tr: "Copilot abonelikleri ve sınırları" },
+        stand: "fertig"
+      },
+      {
+        id: "perplexity",
+        name: { de: "Perplexity", en: "Perplexity", tr: "Perplexity" },
+        text: { de: "Abos und Grenzen von Perplexity", en: "Perplexity plans and limits", tr: "Perplexity abonelikleri ve sınırları" },
+        stand: "fertig"
+      },
+      {
+        id: "mistral",
+        name: { de: "Mistral", en: "Mistral", tr: "Mistral" },
+        text: { de: "Abos und Grenzen von Mistral", en: "Mistral plans and limits", tr: "Mistral abonelikleri ve sınırları" },
+        stand: "fertig"
+      },
+      {
+        id: "deepseek",
+        name: { de: "DeepSeek", en: "DeepSeek", tr: "DeepSeek" },
+        text: { de: "Abos und Grenzen von DeepSeek", en: "DeepSeek plans and limits", tr: "DeepSeek abonelikleri ve sınırları" },
+        stand: "fertig"
+      },
+      {
+        id: "metaai",
+        name: { de: "Meta AI", en: "Meta AI", tr: "Meta AI" },
+        text: { de: "Abos und Grenzen von Meta AI", en: "Meta AI plans and limits", tr: "Meta AI abonelikleri ve sınırları" },
+        stand: "fertig"
+      },
+      {
+        id: "guthaben",
+        name: { de: "Abrechnung und API", en: "Billing and API", tr: "Faturalama ve API" },
+        text: { de: "Abo und API-Guthaben als getrennte Töpfe", en: "Subscription and API credits as separate budgets", tr: "Abonelik ve API kredisi ayrı bütçeler olarak" },
+        stand: "fertig"
+      }
+    ]
+  },
+  {
     id: "technik",
     datei: "technik.html",
     gruppe: "verstehen",
@@ -199,23 +286,11 @@ window.KI_BEREICHE = [
     titel: { de: "Wissen", en: "Knowledge", tr: "Bilgi" },
     akzent: { de: "für die Praxis", en: "for practice", tr: "pratik için" },
     text: {
-      de: "Was Abos und Schnittstellen kosten, wo die Grenzen liegen und wie abgerechnet wird.",
-      en: "What subscriptions and APIs cost, where the limits are and how billing works.",
-      tr: "Abonelikler ve API'ler ne kadar tutar, sınırlar nerede ve faturalama nasıl işler."
+      de: "Wie eigene Programme ein KI-Modell über die Schnittstelle (API) nutzen, was das kostet und was die Fachbegriffe bedeuten.",
+      en: "How your own programs use an AI model through the programming interface (API), what that costs and what the technical terms mean.",
+      tr: "Kendi programlarının bir yapay zekâ modelini API üzerinden nasıl kullandığı, bunun maliyeti ve teknik terimlerin anlamı."
     },
     bausteine: [
-      {
-        id: "limits",
-        name: { de: "Limits", en: "Limits", tr: "Limitler" },
-        text: { de: "Nutzungsgrenzen der Abos verständlich erklärt", en: "Subscription usage limits explained clearly", tr: "Abonelik kullanım sınırları anlaşılır biçimde" },
-        stand: "fertig"
-      },
-      {
-        id: "abrechnung",
-        name: { de: "Abrechnung", en: "Billing", tr: "Faturalama" },
-        text: { de: "Abo und API als getrennte Töpfe", en: "Subscription and API as separate budgets", tr: "Abonelik ve API ayrı bütçeler olarak" },
-        stand: "fertig"
-      },
       {
         id: "api",
         name: { de: "API", en: "API", tr: "API" },
@@ -349,7 +424,7 @@ window.KI_BEREICHE = [
   }
 ];
 
-// Seiten außerhalb der acht Bereiche. Sie stehen nicht in der Seitenleiste und haben keine
+// Seiten außerhalb der neun Bereiche. Sie stehen nicht in der Seitenleiste und haben keine
 // Bausteine; Titel, Akzent und Vorspann sind aufgebaut wie bei einem Bereich.
 // eltern: Bereich, zu dem die Seite gehört; die Leiste kennzeichnet ihn, der Pfad nennt ihn.
 window.KI_NEBENSEITEN = [
@@ -380,4 +455,13 @@ window.KI_NEBENSEITEN = [
     },
     bausteine: []
   }
+];
+
+// Bausteine, die es unter ihrer alten Adresse nicht mehr gibt. nach: heutige Adresse in den Quellseiten.
+// js/reiter.js leitet alte Sprungziele (wissen.html#limits) weiter, werkzeuge/bauen.mjs baut für die alten Dateien
+// (wissen-abrechnung.html) eine Seite, die weiterleitet. „api“ steht heute auf der Seite des Bereichs selbst.
+window.KI_UMZUEGE = [
+  { bereich: "wissen", baustein: "limits", nach: "abos.html" },
+  { bereich: "wissen", baustein: "abrechnung", nach: "abos.html#guthaben" },
+  { bereich: "wissen", baustein: "api", nach: "wissen.html" }
 ];

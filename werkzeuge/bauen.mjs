@@ -32,6 +32,7 @@ function laden(datei, name) {
 
 const bereiche = laden("js/bereiche.js", "KI_BEREICHE");
 const nebenseiten = laden("js/bereiche.js", "KI_NEBENSEITEN") || [];
+const umzuege = laden("js/bereiche.js", "KI_UMZUEGE") || [];
 const netz = laden("daten/abhaengigkeiten.js", "KI_NETZ");
 const netzStand = laden("daten/abhaengigkeiten.js", "KI_NETZ_STAND");
 
@@ -243,6 +244,28 @@ function weiche(datei, titel) {
   ].join("\n");
 }
 
+// Seite eines Bausteins, der umgezogen ist: leitet innerhalb derselben Sprache zur heutigen Seite weiter,
+// damit alte Verweise und Suchtreffer nicht ins Leere führen. Sie steht nicht in der Sitemap.
+function weiterleitung(sprache, nach) {
+  const text = { en: "This page has moved:", de: "Diese Seite ist umgezogen:", tr: "Bu sayfa taşındı:" }[sprache];
+  return [
+    "<!doctype html>",
+    '<html lang="' + sprache + '">',
+    "<head>",
+    '  <meta charset="utf-8">',
+    '  <meta name="viewport" content="width=device-width, initial-scale=1">',
+    '  <meta http-equiv="refresh" content="0; url=' + nach + '">',
+    "  <title>KI/AI-Netz</title>",
+    '  <link rel="canonical" href="' + adresse(sprache, nach) + '">',
+    "</head>",
+    "<body>",
+    "  <p>" + text + ' <a href="' + nach + '">' + adresse(sprache, nach) + "</a></p>",
+    "</body>",
+    "</html>",
+    ""
+  ].join("\n");
+}
+
 function sitemap() {
   const zeilen = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'];
   for (const seite of seiten) {
@@ -344,6 +367,8 @@ async function lauf() {
 
   const alle = [...bereiche, ...nebenseiten];
   for (const b of alle) schreiben(b.datei, weiche(b.datei, b.id === "start" ? "KI/AI-Netz" : b.name.en + " · KI/AI-Netz"));
+  // Aus abos.html#guthaben wird der Name der gebauten Datei: abos-guthaben.html.
+  for (const u of umzuege) for (const sprache of SPRACHEN) schreiben(path.join(sprache, u.bereich + "-" + u.baustein + ".html"), weiterleitung(sprache, u.nach.replace(/\.html#(.+)$/, "-$1.html")));
   schreiben("404.html", weiche("index.html", "KI/AI-Netz · 404").replace("<h1>KI/AI-Netz</h1>", "<h1>KI/AI-Netz · 404</h1>").replace(/\n {2}<script>[\s\S]*?<\/script>/, '\n  <meta name="robots" content="noindex">').replace(/href="(en|de|tr)\//g, 'href="' + new URL(BASIS).pathname + "$1/"));
   schreiben("sitemap.xml", sitemap());
   schreiben("robots.txt", "User-agent: *\nAllow: /\n\nSitemap: " + BASIS + "sitemap.xml\n");
@@ -358,7 +383,7 @@ async function lauf() {
     }
   };
   suchen(ziel);
-  console.log("Gebaut: " + zahl + " Seiten in " + SPRACHEN.length + " Sprachen nach docs/, dazu " + alle.length + " Weichen, sitemap.xml mit " + (seiten.length * SPRACHEN.length) + " Adressen, 3 Feeds.");
+  console.log("Gebaut: " + zahl + " Seiten in " + SPRACHEN.length + " Sprachen nach docs/, dazu " + alle.length + " Weichen und " + (umzuege.length * SPRACHEN.length) + " Weiterleitungen, sitemap.xml mit " + (seiten.length * SPRACHEN.length) + " Adressen, 3 Feeds.");
   if (reste.length) console.log("Nicht von diesem Lauf (von Hand prüfen, nichts gelöscht): " + reste.join(", "));
 }
 

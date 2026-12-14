@@ -472,137 +472,18 @@ window.KI_TEXTE = {
     tr: "Kelimelerin konumu elle belirlenmiştir ve kelime başına yalnızca iki sayı vardır. Gerçek embedding'ler yüzlerce ila binlerce sayıdan oluşur ve çok büyük miktarda metinden öğrenilir. Modern modeller bunları ayrıca kelimenin bağlamına göre hesaplar; aynı kelime bilgisayarla ilgili bir cümlede, kedilerle ilgili bir cümledekinden farklı bir yerde durur."
   },
 
-  "lim.abo": { de: "Abo wählen", en: "Choose a plan", tr: "Abonelik seç" },
-  "lim.nutzen": { de: "Nutzen", en: "Use", tr: "Kullan" },
-  "lim.frage": { de: "Kurze Frage", en: "Short question", tr: "Kısa soru" },
-  "lim.aufgabe": { de: "Normale Aufgabe", en: "Normal task", tr: "Normal görev" },
-  "lim.auftrag": { de: "Großer Auftrag mit Helfern", en: "Large job with helper agents", tr: "Yardımcı ajanlarla büyük iş" },
-  "lim.zeit": { de: "Zeit vergehen lassen", en: "Let time pass", tr: "Zamanı ilerlet" },
-  "lim.fuenf": { de: "5 Stunden später", en: "5 hours later", tr: "5 saat sonra" },
-  "lim.woche": { de: "Neue Woche", en: "New week", tr: "Yeni hafta" },
-  "lim.bild": { de: "Zwei Behälter, ein Hahn", en: "Two containers, one tap", tr: "İki kap, bir musluk" },
-  "lim.becher": { de: "Becher · 5 Stunden", en: "Cup · 5 hours", tr: "Bardak · 5 saat" },
-  "lim.fass": { de: "Fass · Woche", en: "Barrel · week", tr: "Fıçı · hafta" },
-  "lim.keinBecher": { de: "Kein 5-Stunden-Limit bei diesem Abo", en: "No five-hour limit on this plan", tr: "Bu abonelikte 5 saatlik sınır yok" },
-  "lim.einheiten": { de: "Einheiten", en: "units", tr: "birim" },
-  "lim.fenster": { de: "5-Stunden-Fenster Nr.", en: "Five-hour window no.", tr: "5 saatlik pencere no." },
-  "lim.bereit": { de: "Bereit. Beide Behälter sind leer.", en: "Ready. Both containers are empty.", tr: "Hazır. İki kap da boş." },
-  "lim.laeuft": { de: "Die Anfrage läuft. Dieselbe Menge ist in beide Behälter geflossen.", en: "The request runs. The same amount has flowed into both containers.", tr: "İstek çalışıyor. Aynı miktar iki kaba da aktı." },
-  "lim.becherVoll": {
-    de: "Becher voll: Pause, bis das 5-Stunden-Fenster endet. Dass im Fass noch Platz ist, hilft nicht.",
-    en: "Cup full: pause until the five-hour window ends. Room left in the barrel does not help.",
-    tr: "Bardak dolu: 5 saatlik pencere bitene kadar ara. Fıçıda yer olması işe yaramaz."
-  },
-  "lim.fassVoll": {
-    de: "Fass voll: Pause bis zum festen Wochentermin. Ein leerer Becher hilft jetzt nicht.",
-    en: "Barrel full: pause until the fixed weekly reset. An empty cup does not help now.",
-    tr: "Fıçı dolu: sabit haftalık sıfırlamaya kadar ara. Boş bir bardak şimdi işe yaramaz."
-  },
-  "lim.geleert": { de: "Fünf Stunden sind vorbei: Der Becher ist leer, das Fass bleibt, wie es war.", en: "Five hours have passed: the cup is empty, the barrel stays as it was.", tr: "Beş saat geçti: bardak boş, fıçı olduğu gibi kaldı." },
-  "lim.neueWoche": { de: "Neue Woche: Beide Behälter sind leer.", en: "New week: both containers are empty.", tr: "Yeni hafta: iki kap da boş." },
-  "lim.annahme": {
-    de: "Eine Einheit ist ein voller Becher des Pro-Abos. Annahme dieser Darstellung: Das Fass des Pro-Abos fasst zehn Einheiten. Offiziell sind nur die Verhältnisse zwischen den Abos von Anthropic, nicht die Größen der Behälter.",
-    en: "One unit is a full cup of the Pro plan. Assumption of this view: the barrel of the Pro plan holds ten units. Only the ratios between Anthropic's plans are official, not the sizes of the containers.",
-    tr: "Bir birim, Pro aboneliğinin dolu bir bardağıdır. Bu gösterimin varsayımı: Pro aboneliğinin fıçısı on birim alır. Resmî olan yalnızca Anthropic aboneliklerinin birbirine oranıdır, kapların büyüklüğü değil."
-  },
-  "lim.was": { de: "Zwei Grenzen, eine Regel", en: "Two limits, one rule", tr: "İki sınır, tek kural" },
-  "lim.wasText": {
-    de: "Viele Abos haben zwei Grenzen zugleich: ein Fenster von fünf Stunden und ein Wochenlimit. Jede Anfrage zählt in beide. Ist eine der beiden Grenzen erreicht, ist Pause, auch wenn die andere noch Platz hat. Als Bild: ein kleiner Becher, der alle fünf Stunden geleert wird, und ein großes Fass, das einmal in der Woche geleert wird. Aus demselben Hahn läuft das Wasser in beide.",
-    en: "Many plans have two limits at once: a five-hour window and a weekly limit. Every request counts toward both. Once either limit is reached there is a pause, even if the other still has room. As a picture: a small cup that is emptied every five hours and a large barrel that is emptied once a week. Water from the same tap runs into both.",
-    tr: "Birçok abonelikte aynı anda iki sınır vardır: beş saatlik bir pencere ve haftalık bir sınır. Her istek ikisine de sayılır. İkisinden biri dolduğunda, diğerinde yer olsa bile ara verilir. Bir benzetmeyle: beş saatte bir boşaltılan küçük bir bardak ve haftada bir boşaltılan büyük bir fıçı. Aynı musluktan akan su ikisine birden dolar."
-  },
-  "lim.menge": { de: "Gemessen wird Menge, nicht Zeit", en: "Amount is measured, not time", tr: "Süre değil, miktar ölçülür" },
-  "lim.mengeText": {
-    de: "Gezählt werden nicht Minuten, sondern Token: wie viel Text das Modell lesen und schreiben muss. Lange Gespräche, große Dateien, stärkere Modelle, tieferes Nachdenken und Helfer-Agenten verbrauchen mehr. Zehn Minuten mit Agenten können mehr verbrauchen als eine Stunde mit kurzen Fragen.",
-    en: "What is counted is not minutes but tokens: how much text the model has to read and write. Long conversations, large files, stronger models, deeper reasoning and helper agents use more. Ten minutes with agents can use more than an hour of short questions.",
-    tr: "Sayılan dakikalar değil, token'lardır: modelin ne kadar metin okuyup yazması gerektiği. Uzun konuşmalar, büyük dosyalar, daha güçlü modeller, daha derin düşünme ve yardımcı ajanlar daha çok tüketir. Ajanlarla geçen on dakika, kısa sorularla geçen bir saatten fazlasını tüketebilir."
-  },
-  "lim.plaene": { de: "Abos und ihre Grenzen", en: "Plans and their limits", tr: "Abonelikler ve sınırları" },
-  "lim.spAbo": { de: "Abo", en: "Plan", tr: "Abonelik" },
-  "lim.spPreis": { de: "Preis je Monat", en: "Price per month", tr: "Aylık fiyat" },
-  "lim.spFenster": { de: "Je 5 Stunden", en: "Per 5 hours", tr: "5 saatte" },
-  "lim.spWoche": { de: "Je Woche", en: "Per week", tr: "Haftada" },
   "lim.spHinweis": { de: "Hinweis", en: "Note", tr: "Not" },
-  "lim.unbestaetigt": { de: "nicht bestätigt", en: "not confirmed", tr: "doğrulanmadı" },
-  "lim.geprueft": {
-    de: "Preise in US-Dollar je Monat bei monatlicher Zahlung, laut den Seiten der Anbieter. Geprüft am",
-    en: "Prices in US dollars per month with monthly billing, according to the providers' pages. Checked on",
-    tr: "Fiyatlar ABD doları cinsinden, aylık ödemeyle, sağlayıcıların sayfalarına göre. Kontrol tarihi:"
-  },
-  "lim.vergleich": { de: "Zwei Anbieter, zwei Aufteilungen", en: "Two providers, two ways to split", tr: "İki sağlayıcı, iki farklı düzen" },
-  "lim.spFrage": { de: "Frage", en: "Question", tr: "Soru" },
-  "lim.grenzeText": {
-    de: "Die Mengen der Knöpfe und die Größe des Fasses sind ausgedacht; sie zeigen das Verhalten, nicht die echten Größen. Die Anbieter ändern Preise und Grenzen häufig und behalten sich weitere Grenzen vor. Für das eigene Konto gilt die Anzeige des Anbieters.",
-    en: "The amounts behind the buttons and the size of the barrel are invented; they show the behaviour, not the real sizes. Providers change prices and limits often and reserve the right to apply further limits. For your own account, the provider's usage display is what counts.",
-    tr: "Düğmelerin miktarları ve fıçının büyüklüğü uydurmadır; gerçek büyüklükleri değil, davranışı gösterir. Sağlayıcılar fiyatları ve sınırları sık sık değiştirir ve başka sınırlar koyma hakkını saklı tutar. Kendi hesabın için sağlayıcının kullanım göstergesi geçerlidir."
-  },
   "lim.quellen": { de: "Quellen", en: "Sources", tr: "Kaynaklar" },
 
   "abr.ein": { de: "Gelesene Token im Monat", en: "Tokens read per month", tr: "Ayda okunan token" },
   "abr.aus": { de: "Geschriebene Token im Monat", en: "Tokens written per month", tr: "Ayda yazılan token" },
   "abr.mio": { de: "Mio.", en: "million", tr: "milyon" },
-  "abr.bild": { de: "Dieselbe Menge über die API", en: "The same amount through the API", tr: "Aynı miktar API üzerinden" },
   "abr.balkenAbo": { de: "Abo, fester Preis", en: "Subscription, fixed price", tr: "Abonelik, sabit fiyat" },
   "abr.balkenApi": { de: "API, nach Verbrauch", en: "API, by consumption", tr: "API, tüketime göre" },
-  "abr.zAbo": { de: "Abo (USD)", en: "Plan (USD)", tr: "Abonelik (USD)" },
-  "abr.zApi": { de: "API (USD)", en: "API (USD)", tr: "API (USD)" },
-  "abr.zUnterschied": { de: "Unterschied", en: "Difference", tr: "Fark" },
-  "abr.zGleich": { de: "Gleichstand", en: "Break-even", tr: "Başabaş" },
   "abr.meldungLeer": { de: "Keine Menge eingestellt.", en: "No amount set.", tr: "Miktar ayarlanmadı." },
   "abr.meldungTeurer": { de: "Über die API wäre diese Menge teurer als das Abo.", en: "Through the API this amount would cost more than the subscription.", tr: "Bu miktar API üzerinden abonelikten pahalı olurdu." },
   "abr.meldungGuenstiger": { de: "Über die API wäre diese Menge günstiger als das Abo.", en: "Through the API this amount would cost less than the subscription.", tr: "Bu miktar API üzerinden abonelikten ucuz olurdu." },
-  "abr.hinweis": {
-    de: "Beträge in US-Dollar je Monat, Gleichstand in Millionen Token. Die Rechnung vergleicht nur Preise. Ob ein Abo diese Menge zulässt, veröffentlichen die Anbieter nicht. „Gleichstand“ ist die Menge, bei der die API bei diesem Verhältnis von Lesen und Schreiben so viel kostet wie das Abo.",
-    en: "Amounts in US dollars per month, break-even in millions of tokens. The calculation compares prices only. Providers do not publish whether a subscription allows this amount. “Break-even” is the amount at which, with this ratio of reading to writing, the API costs as much as the subscription.",
-    tr: "Tutarlar aylık ABD doları, başabaş ise milyon token cinsindendir. Hesap yalnızca fiyatları karşılaştırır. Bir aboneliğin bu miktara izin verip vermediğini sağlayıcılar yayımlamaz. “Başabaş”, bu okuma-yazma oranında API'nin abonelik kadar tuttuğu miktardır."
-  },
-  "abr.was": { de: "Zwei Töpfe", en: "Two separate budgets", tr: "İki ayrı bütçe" },
-  "abr.wasText": {
-    de: "Ein Abo und die API sind getrennte Angebote mit getrennter Rechnung. Das Abo kostet einen festen Betrag im Monat und erlaubt Nutzung bis zu einer Grenze. Bei der API gibt es keinen Festpreis: Jedes Token wird gezählt und nach Verbrauch bezahlt, wie Wasser über einen Zähler. Ein Abo enthält in der Regel kein Guthaben für die API; Ausnahmen nennt der Anbieter.",
-    en: "A subscription and the API are separate offers with separate bills. The subscription costs a fixed amount per month and allows use up to a limit. The API has no fixed price: every token is counted and paid for by consumption, like water through a meter. A subscription usually includes no credit for the API; the provider states any exceptions.",
-    tr: "Abonelik ile API, faturaları ayrı olan ayrı tekliflerdir. Abonelik ayda sabit bir tutar tutar ve bir sınıra kadar kullanıma izin verir. API'de sabit fiyat yoktur: her token sayılır ve sayaçtan geçen su gibi tüketime göre ödenir. Abonelik genellikle API için kredi içermez; istisnaları sağlayıcı belirtir."
-  },
-  "abr.bruecke": { de: "Die Brücke: Zusatzguthaben", en: "The bridge: credits", tr: "Köprü: ek kredi" },
-  "abr.brueckeText": {
-    de: "Ist die Grenze des Abos erreicht, ist Pause. Wer Zusatzguthaben einschaltet (bei Anthropic „Usage Credits“, bei OpenAI „Credits“), arbeitet weiter und zahlt die Mehrnutzung nach Verbrauch. Bei Anthropic gelten dafür die API-Preise, und eine selbst gesetzte Monatsgrenze deckelt die Ausgaben.",
-    en: "Once the subscription's limit is reached there is a pause. Those who enable credits (“usage credits” at Anthropic, “credits” at OpenAI) carry on and pay for the additional use by consumption. At Anthropic the API rates apply to it, and a monthly cap you set yourself limits the spending.",
-    tr: "Aboneliğin sınırına ulaşıldığında ara verilir. Ek krediyi açanlar (Anthropic'te “Usage Credits”, OpenAI'de “Credits”) çalışmayı sürdürür ve ek kullanımı tüketime göre öder. Anthropic'te bunun için API fiyatları geçerlidir ve kendi belirlediğin aylık sınır harcamayı kısıtlar."
-  },
-  "abr.falle": { de: "Eine häufige Falle", en: "A common trap", tr: "Sık düşülen bir tuzak" },
-  "abr.falleText": {
-    de: "Programmierhilfen wie Claude Code oder Codex können mit dem Abo oder mit einem API-Schlüssel laufen. Wird ein API-Schlüssel benutzt, rechnet der Anbieter nach Verbrauch über die API ab, nicht über das Abo.",
-    en: "Coding assistants such as Claude Code or Codex can run on the subscription or on an API key. If an API key is used, the provider bills by consumption through the API, not through the subscription.",
-    tr: "Claude Code veya Codex gibi kodlama yardımcıları abonelikle ya da bir API anahtarıyla çalışabilir. API anahtarı kullanılırsa sağlayıcı ücreti abonelikten değil, tüketime göre API üzerinden alır."
-  },
-  "abr.ablauf": { de: "So läuft ein Monat ab", en: "How a month plays out", tr: "Bir ay nasıl geçer" },
-  "abr.s1": { de: "Abo arbeitet", en: "Subscription at work", tr: "Abonelik çalışır" },
-  "abr.s1Text": { de: "Die Nutzung zählt in die Grenzen des Abos. Es entstehen keine Zusatzkosten.", en: "Usage counts toward the subscription's limits. There are no extra costs.", tr: "Kullanım, aboneliğin sınırlarına sayılır. Ek maliyet oluşmaz." },
-  "abr.s2": { de: "Grenze erreicht", en: "Limit reached", tr: "Sınıra ulaşıldı" },
-  "abr.s2Text": { de: "Das 5-Stunden-Fenster oder das Wochenlimit ist voll. Ohne Zusatzguthaben ist jetzt Pause.", en: "The five-hour window or the weekly limit is full. Without credits there is now a pause.", tr: "5 saatlik pencere veya haftalık sınır doldu. Ek kredi yoksa şimdi ara verilir." },
-  "abr.s3": { de: "Zusatzguthaben zahlt", en: "Credits pay", tr: "Ek kredi öder" },
-  "abr.s3Text": { de: "Mit eingeschaltetem Zusatzguthaben geht es weiter. Abgerechnet wird nach Verbrauch, getrennt vom Abo.", en: "With credits enabled, work continues. Billing is by consumption, separate from the subscription.", tr: "Ek kredi açıksa çalışma sürer. Ücret, abonelikten ayrı olarak tüketime göre alınır." },
-  "abr.s4": { de: "Zurück ins Abo", en: "Back to the subscription", tr: "Aboneliğe dönüş" },
-  "abr.s4Text": { de: "Wird die Grenze zurückgesetzt, läuft die Nutzung wieder über das Abo.", en: "Once the limit resets, usage runs through the subscription again.", tr: "Sınır sıfırlanınca kullanım yeniden abonelik üzerinden yürür." },
-  "abr.vergleich": { de: "Abo und API im Vergleich", en: "Subscription and API compared", tr: "Abonelik ve API karşılaştırması" },
   "abr.spAbo": { de: "Abo", en: "Subscription", tr: "Abonelik" },
-  "abr.spApi": { de: "API", en: "API", tr: "API" },
-  "abr.f1": { de: "Was zahle ich?", en: "What do I pay?", tr: "Ne ödüyorum?" },
-  "abr.f1Abo": { de: "Einen festen Betrag im Monat", en: "A fixed amount per month", tr: "Ayda sabit bir tutar" },
-  "abr.f1Api": { de: "Jedes Token, nach Verbrauch", en: "Every token, by consumption", tr: "Her token için, tüketime göre" },
-  "abr.f2": { de: "Welche Grenzen gibt es?", en: "Which limits are there?", tr: "Hangi sınırlar var?" },
-  "abr.f2Abo": { de: "Nutzungsgrenzen je 5 Stunden und je Woche, je nach Abo", en: "Usage limits per 5 hours and per week, depending on the plan", tr: "Aboneliğe göre 5 saatlik ve haftalık kullanım sınırları" },
-  "abr.f2Api": { de: "Keine Wochengrenze; Tempogrenzen je Minute und eine Ausgabengrenze im Monat", en: "No weekly limit; rate limits per minute and a monthly spend limit", tr: "Haftalık sınır yok; dakikalık hız sınırları ve aylık harcama sınırı" },
-  "abr.f3": { de: "Was passiert an der Grenze?", en: "What happens at the limit?", tr: "Sınırda ne olur?" },
-  "abr.f3Abo": { de: "Pause oder Zusatzguthaben", en: "A pause, or credits", tr: "Ara verilir ya da ek kredi" },
-  "abr.f3Api": { de: "Die Anfrage wird abgelehnt, bis wieder Platz ist", en: "The request is rejected until there is room again", tr: "Yeniden yer açılana kadar istek reddedilir" },
-  "abr.f4": { de: "Wofür ist es gedacht?", en: "What is it meant for?", tr: "Ne için tasarlandı?" },
-  "abr.f4Abo": { de: "Arbeiten in den Programmen des Anbieters: Chat, Desktop-App, Programmierhilfe", en: "Working in the provider's applications: chat, desktop app, coding assistant", tr: "Sağlayıcının uygulamalarında çalışmak: sohbet, masaüstü uygulaması, kodlama yardımcısı" },
-  "abr.f4Api": { de: "Eigene Programme, die ein Modell einbauen", en: "Your own programs that build in a model", tr: "Bir modeli içine alan kendi programların" },
-  "abr.grenzeText": {
-    de: "Die Rechnung nutzt den Grundtarif der Modelle laut models.dev und rechnet ohne Rabatte, Cache und Steuern. Preise und Regeln ändern sich; maßgeblich sind die Seiten der Anbieter.",
-    en: "The calculation uses the models' base rates according to models.dev and leaves out discounts, caching and taxes. Prices and rules change; the providers' pages are authoritative.",
-    tr: "Hesap, models.dev'e göre modellerin temel tarifesini kullanır; indirimler, önbellek ve vergiler hesaba katılmaz. Fiyatlar ve kurallar değişir; esas olan sağlayıcıların sayfalarıdır."
-  },
 
   "api.bauen": { de: "Anfrage zusammenstellen", en: "Build a request", tr: "İstek oluştur" },
   "api.beispiel": { de: "Erkläre in zwei Sätzen, was ein Token ist.", en: "Explain in two sentences what a token is.", tr: "Token'ın ne olduğunu iki cümleyle açıkla." },

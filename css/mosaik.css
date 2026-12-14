@@ -327,6 +327,10 @@ p {
   --f: var(--violett);
 }
 
+[data-bereich="abos"] {
+  --f: var(--rot);
+}
+
 [data-bereich="datenschutz"] {
   --f: var(--tinte-2);
 }
@@ -3569,68 +3573,7 @@ a.schild:hover {
   outline: 1px solid var(--tinte);
 }
 
-/* ---------- 27. Wissensseite: Baustein „Limits“ ---------- */
-
-.behaelter {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-  gap: 18px;
-}
-
-.mass-name {
-  display: block;
-  margin-bottom: 6px;
-  font-size: 12.5px;
-  color: var(--tinte-2);
-}
-
-.mass-rohr {
-  position: relative;
-  height: 200px;
-  border: 1px solid var(--rand);
-  background: repeating-linear-gradient(to top, var(--grund) 0, var(--grund) 19px, var(--flaeche-2) 19px, var(--flaeche-2) 20px);
-  border-radius: var(--rund-1);
-}
-
-.mass-rohr i {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  height: 0;
-  background: var(--f);
-  transition: height 0.3s steps(6);
-}
-
-.mass b {
-  display: block;
-  margin-top: 6px;
-  font-size: 24px;
-  line-height: 1.1;
-  font-variant-numeric: tabular-nums;
-}
-
-.mass-wert {
-  display: block;
-  font-size: 13px;
-  color: var(--tinte-2);
-}
-
-.mass.voll .mass-rohr {
-  border-color: var(--rot);
-}
-
-.mass.voll .mass-rohr i {
-  background: var(--rot);
-}
-
-.mass.voll b {
-  color: var(--rot);
-}
-
-.mass.aus .mass-rohr {
-  opacity: 0.35;
-}
+/* ---------- 27. Vergleichstabellen und gemeinsame Teile der Bausteinseiten ---------- */
 
 .schaubild-rumpf .umschalter button:disabled {
   cursor: default;
@@ -3709,21 +3652,7 @@ a.schild:hover {
   font-variant-numeric: tabular-nums;
 }
 
-.vergleich tr.gewaehlt td {
-  background: var(--flaeche-2);
-}
-
-.ruhig .mass-rohr i {
-  transition: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .mass-rohr i {
-    transition: none;
-  }
-}
-
-/* ---------- 28. Wissensseite: Abrechnung, API, Kostenrechner, Glossar ---------- */
+/* ---------- 28. Wissensseite: API, Kostenrechner, Glossar ---------- */
 
 .balken.geld {
   grid-template-columns: max-content minmax(36px, 1fr) max-content;
@@ -4215,4 +4144,852 @@ button.rasterfeld.gewaehlt {
   margin-top: 16px;
   padding-top: 10px;
   border-top: 1px solid var(--rand);
+}
+
+/* ---------- 32. Bereich „Abos und Limits“: Gefäße, Szene, Klötzchen, Woche ---------- */
+
+/* Jedes Gefäß trägt seine Farbe als --ton: Becher blau, Fass orange, Kanister grün, Zähler violett. */
+.ton-becher {
+  --ton: var(--blau);
+}
+
+.ton-fass {
+  --ton: var(--orange);
+}
+
+.ton-zweitfass {
+  --ton: var(--pink);
+}
+
+.ton-kanister {
+  --ton: var(--gruen);
+}
+
+.ton-zaehler {
+  --ton: var(--violett);
+}
+
+.voll,
+.ton-voll {
+  --ton: var(--rot);
+}
+
+.lb-bild {
+  display: block;
+  max-width: 100%;
+  overflow: visible;
+}
+
+.lb-innen {
+  fill: var(--grund);
+}
+
+.lb-umriss {
+  fill: none;
+  stroke: var(--tinte-2);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.lb-zierde {
+  fill: none;
+  stroke: var(--tinte-2);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.45;
+}
+
+.lb-wasser {
+  transition: transform 0.9s var(--kurve);
+}
+
+.lb-welle {
+  fill: var(--ton);
+  animation: lb-welle 3.2s linear infinite;
+}
+
+@keyframes lb-welle {
+  to {
+    transform: translateX(calc(var(--weg) / -2));
+  }
+}
+
+.lb-wert {
+  fill: var(--tinte);
+  stroke: var(--grund);
+  stroke-width: 7;
+  paint-order: stroke;
+  stroke-linejoin: round;
+  font: 700 30px var(--schrift);
+  font-variant-numeric: tabular-nums;
+  text-anchor: middle;
+}
+
+.lb-rohr,
+.lb-leitung {
+  fill: none;
+  stroke: var(--tinte-3);
+  stroke-width: 14;
+  stroke-linejoin: round;
+}
+
+.lb-fenster {
+  fill: var(--flaeche-2);
+  stroke: var(--ton);
+  stroke-width: 3;
+}
+
+.lb-ziffern {
+  fill: var(--tinte);
+  font: 600 21px var(--zahl);
+  text-anchor: middle;
+}
+
+.lb-zeiger {
+  stroke: var(--ton);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.lb-rad {
+  transform-origin: 100px 138px;
+  animation: lb-rad 6s linear infinite;
+}
+
+@keyframes lb-rad {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Gefäß, das es bei diesem Abo nicht gibt: gestrichelter Umriss, ohne Inhalt */
+.fehlt .lb-umriss {
+  stroke-dasharray: 9 11;
+  opacity: 0.6;
+}
+
+.fehlt .lb-zierde,
+.fehlt .lb-ziffern,
+.fehlt .lb-rad {
+  opacity: 0.2;
+  animation: none;
+}
+
+.lb-szenenkasten {
+  margin: var(--a4) 0 0;
+  padding: var(--a4) var(--a4) var(--a3);
+  border: 1px solid var(--rand);
+  border-radius: var(--rund-3);
+  background: var(--buehne);
+}
+
+.lb-szene {
+  display: block;
+  width: min(100%, 900px);
+  height: auto;
+  margin: 0 auto;
+}
+
+.lb-boden {
+  stroke: var(--rand-stark);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.lb-muendung {
+  stroke: var(--tinte-2);
+  stroke-width: 8;
+  stroke-linecap: round;
+}
+
+.lb-hahn {
+  fill: var(--tinte-2);
+  stroke: var(--tinte-2);
+  stroke-width: 9;
+  stroke-linecap: round;
+}
+
+.lb-fluss {
+  fill: none;
+  stroke: var(--ton);
+  stroke-width: 10;
+  stroke-linecap: round;
+  stroke-dasharray: 26 8;
+  opacity: 0;
+}
+
+.lb-schlauchhuelle {
+  fill: none;
+  stroke: var(--tinte-3);
+  stroke-width: 14;
+  stroke-linecap: round;
+  opacity: 0.55;
+}
+
+.fliesst-abo .lb-strahl .lb-fluss,
+.fliesst-kanister .lb-schlauch .lb-fluss {
+  animation: lb-fluss 1.1s linear;
+}
+
+@keyframes lb-fluss {
+  0% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+
+  80% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    stroke-dashoffset: -204;
+  }
+}
+
+.fliesst-kanister .lb-schlauch .lb-fluss {
+  animation-duration: 1.6s;
+}
+
+.kanister-aus .ton-kanister {
+  opacity: 0.35;
+}
+
+.kanister-aus .lb-schlauchhuelle {
+  stroke-dasharray: 2 20;
+}
+
+.lb-schilder {
+  display: grid;
+  grid-template-columns: 36fr 33fr 31fr;
+  gap: var(--a3);
+  width: min(100%, 900px);
+  margin: var(--a3) auto 0;
+}
+
+.lb-schild {
+  min-width: 0;
+  text-align: center;
+}
+
+.lb-schild b {
+  display: block;
+  font-size: var(--g-titel-3);
+  letter-spacing: -0.01em;
+}
+
+.lb-schild b::after {
+  content: "";
+  display: block;
+  width: 28px;
+  height: 4px;
+  margin: 6px auto;
+  border-radius: 2px;
+  background: var(--ton);
+}
+
+.lb-schild span {
+  display: block;
+  font-size: 13.5px;
+  color: var(--tinte-2);
+}
+
+.lb-schild em {
+  display: block;
+  margin-top: 2px;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.lb-schild.voll em {
+  color: var(--ton);
+}
+
+.lb-tasten {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--a3);
+  margin-top: var(--a4);
+}
+
+.lb-taste {
+  padding: 12px var(--a4);
+  border: 1px solid var(--rand-stark);
+  border-radius: var(--rund-2);
+  background: var(--flaeche-2);
+  text-align: left;
+  transition: transform var(--dauer-1) var(--kurve), border-color var(--dauer-1);
+}
+
+.lb-taste:hover {
+  border-color: var(--ton, var(--tinte));
+}
+
+.lb-taste:active {
+  transform: scale(0.98);
+}
+
+.lb-taste b {
+  display: block;
+  font-size: 16px;
+}
+
+.lb-taste span {
+  font-size: 13.5px;
+  color: var(--tinte-2);
+}
+
+.lb-taste[class*="ton-"] {
+  border-left: 5px solid var(--ton);
+}
+
+.lb-taste[aria-pressed="true"] {
+  border-color: var(--ton);
+  background: color-mix(in srgb, var(--ton) 20%, var(--flaeche));
+}
+
+.lb-meldung {
+  min-height: 52px;
+  margin-top: var(--a3);
+  padding: 13px var(--a4);
+  border-left: 5px solid var(--blau);
+  border-radius: 0 var(--rund-2) var(--rund-2) 0;
+  background: var(--flaeche-2);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.lb-meldung.voll {
+  border-color: var(--rot);
+}
+
+.lb-meldung.geld {
+  border-color: var(--gruen);
+}
+
+.schaubild-rumpf > .notiz + .hinweis,
+.schaubild-rumpf > .tabellenhuelle + .hinweis {
+  margin-top: var(--a5);
+}
+
+.lb-karten {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: var(--a3);
+  margin-top: var(--a3);
+}
+
+.lb-karte {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  padding: var(--a4);
+  border: 1px solid var(--rand);
+  border-radius: 14px;
+  background: linear-gradient(180deg, var(--flaeche-2), var(--flaeche));
+  box-shadow: inset 0 4px 0 var(--ton);
+  text-align: center;
+}
+
+.lb-karte.fehlt {
+  border-style: dashed;
+  background: none;
+  box-shadow: none;
+}
+
+.lb-name {
+  font-size: var(--g-titel-3);
+  letter-spacing: -0.01em;
+}
+
+.lb-zusatz {
+  font-size: 13.5px;
+  color: var(--tinte-2);
+}
+
+.lb-faktor {
+  margin-top: var(--a2);
+  padding: 2px 10px;
+  border-radius: var(--rund-voll);
+  background: color-mix(in srgb, var(--ton) 24%, transparent);
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 600;
+}
+
+/* Alle Gefäße einer Reihe stehen auf derselben Linie. */
+.lb-buehne {
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  min-height: 190px;
+  margin: var(--a3) 0;
+  padding-bottom: 6px;
+  border-bottom: 3px solid var(--rand-stark);
+}
+
+.lb-regel {
+  min-height: 5.6em;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--tinte-2);
+}
+
+.lb-kopf {
+  display: flex;
+  gap: var(--a4);
+  margin-bottom: var(--a4);
+}
+
+.lb-kopf b {
+  font-size: var(--g-titel-3);
+}
+
+.lb-zwischen {
+  margin: var(--a4) 0 var(--a2);
+  font-weight: 600;
+}
+
+.lb-kloetze {
+  display: grid;
+  grid-template-columns: minmax(120px, 20%) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--a3) var(--a4);
+}
+
+.lb-kname small {
+  display: block;
+  font-size: 13px;
+  line-height: 1.3;
+  color: var(--tinte-2);
+}
+
+.lb-feld {
+  display: grid;
+  grid-template-columns: repeat(var(--spalten), 20px);
+  gap: 4px;
+}
+
+.lb-feld i {
+  height: 20px;
+  border-radius: 4px;
+  background: var(--ton);
+}
+
+.lb-offen {
+  grid-column: 1 / -1;
+  width: fit-content;
+  padding: 3px 12px;
+  border: 1.5px dashed var(--rand-stark);
+  border-radius: var(--rund-1);
+  font-size: 13.5px;
+  color: var(--tinte-2);
+}
+
+.lb-woche {
+  display: grid;
+  grid-template-columns: 130px repeat(7, minmax(72px, 1fr));
+  align-items: end;
+  gap: var(--a3) var(--a2);
+  min-width: 720px;
+  padding: var(--a4);
+  border: 1px solid var(--rand);
+  border-radius: 14px;
+  background: var(--buehne);
+}
+
+.lb-wkopf {
+  align-self: center;
+  font-weight: 650;
+}
+
+.lb-wkopf small {
+  display: block;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--tinte-2);
+}
+
+.lb-tag {
+  font-weight: 650;
+  text-align: center;
+}
+
+.lb-fenster-spalte {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 6px;
+  min-height: 134px;
+}
+
+.lb-sperre {
+  padding: 4px 10px;
+  border: 1.5px dashed var(--rot);
+  border-radius: var(--rund-1);
+  font-size: 13px;
+}
+
+.lb-fass-spalte {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.lb-ablauf {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 26px;
+  margin: var(--a3) 0 var(--a5);
+  padding: 0;
+  list-style: none;
+}
+
+.lb-ablauf li {
+  position: relative;
+  padding: var(--a4);
+  border: 1px solid var(--rand);
+  border-radius: 14px;
+  background: var(--flaeche-2);
+}
+
+.lb-ablauf li:not(:last-child)::after {
+  content: "›";
+  position: absolute;
+  top: 50%;
+  right: -19px;
+  font-size: 28px;
+  line-height: 0;
+  color: var(--tinte-2);
+}
+
+.lb-ablauf i {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin-bottom: var(--a3);
+  border-radius: var(--rund-1);
+  background: var(--ton);
+  font-style: normal;
+  font-weight: 700;
+  color: var(--dunkel);
+}
+
+.lb-ablauf b {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 16px;
+}
+
+.lb-ablauf span {
+  font-size: 14px;
+  color: var(--tinte-2);
+}
+
+.lb-kacheln {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: var(--a3);
+  margin-top: var(--a3);
+}
+
+.lb-kachel {
+  padding: var(--a4);
+  border: 1px solid var(--rand);
+  border-radius: 14px;
+  background: var(--flaeche-2);
+}
+
+.lb-kachel p {
+  font-size: 14px;
+  color: var(--tinte-2);
+}
+
+.lb-punkte {
+  display: flex;
+  gap: 5px;
+  margin: var(--a2) 0 var(--a3);
+}
+
+.lb-punkte i {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  background: var(--rand);
+}
+
+.lb-punkte i.an {
+  background: var(--orange);
+}
+
+.lb-liste {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--tinte-2);
+}
+
+.lb-liste li {
+  max-width: 64ch;
+  margin-bottom: var(--a2);
+}
+
+[data-bereich="abos"] .vergleich td:first-child {
+  font-weight: 600;
+  color: var(--tinte);
+}
+
+.schaubild-rumpf > .planhuelle + .erklaerung {
+  margin-top: var(--a3);
+}
+
+.vergleich.drei th:nth-child(3) {
+  width: 24%;
+}
+
+/* Tropfen am Ablaufhahn: gleitendes Zeitfenster */
+.lb-tropfen {
+  fill: var(--ton);
+  animation: lb-tropfen 2.4s ease-in infinite;
+}
+
+@keyframes lb-tropfen {
+  0% {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+
+  25% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(64px);
+  }
+}
+
+.fehlt .lb-tropfen {
+  display: none;
+}
+
+/* Vergleich: eine Zeile je KI, eine Spalte je Gefäß */
+.lb-matrix,
+.lb-leiter {
+  display: grid;
+  align-items: stretch;
+  gap: 1px;
+  min-width: 820px;
+  border: 1px solid var(--rand);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--rand);
+}
+
+.lb-matrix {
+  grid-template-columns: 170px repeat(4, minmax(0, 1fr));
+}
+
+.lb-leiter {
+  grid-template-columns: 170px repeat(5, minmax(0, 1fr));
+}
+
+.lb-matrix > *,
+.lb-leiter > * {
+  background: var(--flaeche);
+}
+
+.lb-mkopf {
+  padding: 10px var(--a3);
+  font-weight: 650;
+  text-align: center;
+}
+
+.lb-mkopf small {
+  display: block;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--tinte-2);
+}
+
+.lb-ki {
+  display: flex;
+  align-items: center;
+  gap: var(--a3);
+  padding: var(--a3);
+  color: var(--tinte);
+  text-decoration: none;
+}
+
+.lb-ki:hover b {
+  text-decoration: underline;
+}
+
+.lb-mzelle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  padding: var(--a3);
+  font-size: 13.5px;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.lb-mzelle span {
+  min-height: 2.6em;
+}
+
+.lb-mzelle.fehlt span {
+  color: var(--tinte-2);
+}
+
+.lb-lzelle {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: center;
+  gap: 6px;
+  padding: var(--a2);
+}
+
+.lb-preis {
+  padding: 5px 10px;
+  border: 1px solid var(--rand-stark);
+  border-radius: var(--rund-1);
+  background: var(--flaeche-2);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.lb-preis b {
+  display: block;
+}
+
+.umschalter + .planhuelle {
+  margin-top: var(--a3);
+}
+
+.lb-kacheln.drei {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+}
+
+.vergleich.abos.mit-euro th {
+  width: auto;
+}
+
+.vergleich.abos.mit-euro th:nth-child(-n+3) {
+  width: 12%;
+}
+
+.lb-arbeiten {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--a3);
+  margin: var(--a4) 0;
+}
+
+.lb-arbeiten .lb-taste[aria-pressed="true"] {
+  border-color: var(--tinte);
+  background: var(--flaeche);
+  box-shadow: inset 0 0 0 1px var(--tinte);
+}
+
+.lb-karte {
+  transition: opacity var(--dauer-2);
+}
+
+.lb-karte.lb-ruht {
+  opacity: 0.35;
+}
+
+.lb-meldung[class*="ton-"] {
+  border-color: var(--ton);
+}
+
+.ruhig .lb-welle,
+.ruhig .lb-tropfen,
+.ruhig .lb-rad,
+.ruhig .lb-fluss {
+  animation: none !important;
+}
+
+.ruhig .lb-wasser {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lb-welle,
+  .lb-tropfen,
+  .lb-rad,
+  .lb-fluss {
+    animation: none !important;
+  }
+
+  .lb-wasser {
+    transition: none;
+  }
+}
+
+@media (max-width: 1100px) {
+  .lb-ablauf {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lb-ablauf li:nth-child(2)::after {
+    content: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .lb-tasten,
+  .lb-ablauf,
+  .lb-kloetze {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lb-ablauf li::after {
+    content: none !important;
+  }
+
+  .lb-szenenkasten {
+    padding: var(--a3) var(--a2);
+  }
+
+  .lb-schilder {
+    gap: var(--a2);
+  }
+
+  .lb-schild span,
+  .lb-schild em {
+    font-size: 12.5px;
+    hyphens: auto;
+    overflow-wrap: anywhere;
+  }
+
+  .lb-feld {
+    grid-template-columns: repeat(auto-fill, 14px);
+    gap: 3px;
+  }
+
+  .lb-feld i {
+    height: 14px;
+  }
+
+  .lb-regel,
+  .lb-buehne {
+    min-height: 0;
+  }
 }

@@ -1,4 +1,4 @@
-// Prüft, ob die Webadressen in den Datendateien erreichbar sind: Anbieter, Beziehungen, Abos,
+// Prüft, ob die Webadressen in den Datendateien erreichbar sind: Anbieter, Beziehungen, Abos, Limits,
 // Finanzen, Modelldaten und Datenschutzhinweise. Aufruf: node werkzeuge/links.js
 // Das Skript ruft jede Adresse einmal ab und ändert nichts. Es braucht Internet.
 // Manche Websites sperren automatische Abrufe (Status 403); das ist kein Beweis für eine falsche Adresse.
@@ -9,7 +9,7 @@ const path = require("path");
 
 // Jede Datendatei schreibt auf window; hier landen alle in einem gemeinsamen Objekt.
 const daten = {};
-for (const datei of ["anbieter.js", "beziehungen.js", "abos.js", "finanzen.js", "modelle.js", "datenschutz.js"]) {
+for (const datei of ["anbieter.js", "beziehungen.js", "abos.js", "limits.js", "finanzen.js", "modelle.js", "datenschutz.js"]) {
   new Function("window", fs.readFileSync(path.join(__dirname, "..", "daten", datei), "utf8"))(daten);
 }
 
@@ -27,6 +27,8 @@ for (const eintrag of daten.KI_ANBIETER) {
 }
 for (const b of daten.KI_BEZIEHUNGEN || []) merken(b.quelle.url, "Beziehung " + b.von + " → " + b.nach);
 for (const quelle of daten.KI_ABO_QUELLEN || []) merken(quelle.url, "Abos · " + quelle.name);
+for (const [kennung, angaben] of Object.entries(daten.KI_LIMITS || {})) for (const quelle of angaben.quellen) merken(quelle.url, "Limits · " + kennung + " · " + quelle.name);
+for (const quelle of daten.KI_GUTHABEN_QUELLEN || []) merken(quelle.url, "Abrechnung und API · " + quelle.name);
 for (const [schluessel, quelle] of Object.entries(daten.KI_FINANZ_QUELLEN || {})) merken(quelle.url, "Finanzen · " + schluessel);
 merken((daten.KI_MODELLE_STAND || {}).adresse, "Modelldaten · Herkunft");
 for (const abschnitt of (daten.KI_DATENSCHUTZ || {}).abschnitte || []) {

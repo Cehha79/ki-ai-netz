@@ -59,18 +59,19 @@ Quelle und Datum. Dazu ein Nachschlagewerk zu Anbietern, Modellen, Technik, Wiss
 
 Die Bilder zeigen den Stand vom 30.11.2026. `node werkzeuge/seiten-pruefen.mjs --ansichten` erneuert sie.
 
-## Die acht Bereiche
+## Die neun Bereiche
 
 | Nr. | Bereich | Inhalt |
 |---|---|---|
 | 01 | Abhängigkeiten | Mosaik der Abhängigkeiten (Strom, Chips und Maschinen, Rechenleistung, Geld): direkt, woher es kommt, wer daran hängt; Einstieg in vier Schritten, Zeitregler, Einzelheiten mit Belegen, alle Firmen, offene Daten |
 | 02 | Anbieter | Verzeichnis mit Profil: Kurzporträt, Spitzenmodell, Quellen, offene Angaben |
 | 03 | Modelle | Katalog mit Filtern, Direktvergleich von bis zu vier Modellen, Preis und Kontextfenster, Zeitachse |
-| 04 | Technik | Acht bedienbare Schaubilder: Token, Kontextfenster, Attention, Diffusion, Embeddings, RAG, Agenten und Werkzeuge, MCP |
-| 05 | Wissen | Limits der Abos, Abrechnung, API, Kostenrechner, Glossar |
-| 06 | Finanzen | Börsengänge, Bewertungen, Geldgeber, Rechenzentren; nur Tatsachen, keine Anlageberatung |
-| 07 | Neuigkeiten | Zeitachse und Liste der Meldungen, Änderungsprotokoll der Website |
-| 08 | Methodik | Datenherkunft, Datenstand, Pflege, Grenzen |
+| 04 | Abos und Limits | Wie viel ein KI-Abo erlaubt, im Bild erklärt: Grundlagen, Vergleich, neun KIs (Claude, ChatGPT, Gemini, Grok, Copilot, Perplexity, Mistral, DeepSeek, Meta AI), Abrechnung und API |
+| 05 | Technik | Acht bedienbare Schaubilder: Token, Kontextfenster, Attention, Diffusion, Embeddings, RAG, Agenten und Werkzeuge, MCP |
+| 06 | Wissen | API, Kostenrechner, Glossar |
+| 07 | Finanzen | Börsengänge, Bewertungen, Geldgeber, Rechenzentren; nur Tatsachen, keine Anlageberatung |
+| 08 | Neuigkeiten | Zeitachse und Liste der Meldungen, Änderungsprotokoll der Website |
+| 09 | Methodik | Datenherkunft, Datenstand, Pflege, Grenzen |
 
 Dazu kommen eine Seite je Firma des Graphen (`firma.html`) und die Datenschutzseite `datenschutz.html`.
 
@@ -101,7 +102,7 @@ Die Daten liegen getrennt von der Darstellung in `daten/`:
 | `abhaengigkeiten.js` | der Abhängigkeitsgraph: Firmen, Verbindungen, Belege | per Skript aus dem [AI Compute Deal Ledger](https://www.regardsofwallstreet.com/data/ai-deals) (Regards of Wallstreet, CC BY 4.0), [Epoch AI, Data on AI data centers](https://epoch.ai/data/data-centers) (CC BY 4.0) und den eigenen Angaben; Lizenzangaben in `daten/LIZENZ-netz.txt` |
 | `offen/abhaengigkeiten.json`, `.csv` | der Graph zum Herunterladen (CC BY 4.0) | per Skript, wie oben |
 | `modelle.js` | Modelle mit Preisen in US-Dollar je 1 Mio. Token | per Skript von [models.dev](https://models.dev) (MIT-Lizenz, Lizenztext in `daten/LIZENZ-models.dev.txt`) |
-| `abos.js` | Abos und Nutzungsgrenzen | von Hand, Preis- und Hilfeseiten der Anbieter |
+| `abos.js`, `limits.js` | Abos mit Preisen, Nutzungsgrenzen je KI, Quellen | von Hand, Preis- und Hilfeseiten der Anbieter |
 | `finanzen.js` | Börsenstatus, Runden, Kennzahlen | von Hand, Firmenmitteilungen, Pflichtberichte, Presse |
 | `glossar.js` | Fachbegriffe | eigene Texte |
 | `protokoll.js`, `methodik.js`, `datenschutz.js` | Änderungsprotokoll, Beschreibung der Datenarten, Datenschutzhinweise | eigene Texte |
@@ -117,8 +118,8 @@ daran liegen bei den Anbietern; die MIT-Lizenz dieses Repositorys gilt für sie 
 
 ```text
 ki-ai-netz/
-├── index.html, anbieter.html, modelle.html, technik.html,
-│   wissen.html, finanzen.html, neuigkeiten.html, methodik.html   ← die acht Bereiche
+├── index.html, anbieter.html, modelle.html, abos.html, technik.html,
+│   wissen.html, finanzen.html, neuigkeiten.html, methodik.html   ← die neun Bereiche
 ├── firma.html           ← Seite einer Firma des Graphen (firma.html?id=nvidia)
 ├── datenschutz.html     ← Datenschutzhinweise
 ├── css/mosaik.css       ← das Erscheinungsbild „Mosaik“
@@ -132,7 +133,7 @@ ki-ai-netz/
 └── .nojekyll            ← GitHub Pages liefert die Dateien unverändert aus
 ```
 
-- `js/bereiche.js` beschreibt die acht Bereiche mit ihren Bausteinen, `js/texte.js` die Texte der
+- `js/bereiche.js` beschreibt die neun Bereiche mit ihren Bausteinen, `js/texte.js` die Texte der
   Oberfläche in drei Sprachen.
 - `js/rahmen.js` baut auf jeder Seite Leiste, Kopfzeile und Fußzeile und steuert Sprache, Klang
   und Bewegung. Navigation steht links, der Inhalt rechts; gescrollt wird nur im Inhalt.
