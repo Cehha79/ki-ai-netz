@@ -30,6 +30,11 @@ window.KI_NETZ_EIGEN = {
         en: "According to the joint announcement: Microsoft up to USD 5 billion, NVIDIA up to USD 10 billion. The announcement does not confirm any payment.",
         tr: "Ortak açıklamaya göre Microsoft en fazla 5 milyar USD, NVIDIA en fazla 10 milyar USD yatırım taahhüt etti. Açıklama, ödeme yapıldığını doğrulamıyor."
       },
+      "stargate-framework-2025-01": {
+        de: "Laut Mitteilung vom 21.01.2025 will das gemeinsame Unternehmen Stargate über vier Jahre 500 Mrd. USD investieren. Das ist eine Absicht für das ganze Programm. Wie viel davon auf SoftBank, Oracle und MGX entfällt, nennt die Mitteilung nicht, deshalb zählt der Betrag bei keiner der Verbindungen. Auch die im Ledger genannte Leistung von 10.000 MW gilt dem ganzen Programm.",
+        en: "According to the announcement of 21 January 2025, the joint company Stargate intends to invest USD 500 billion over four years. This is an intention for the whole programme. The announcement does not say how much of it falls to SoftBank, Oracle and MGX, so the amount is not counted for any of the connections. The capacity of 10,000 MW named in the Ledger also refers to the whole programme.",
+        tr: "21 Ocak 2025 tarihli açıklamaya göre ortak şirket Stargate dört yılda 500 milyar USD yatırım yapmayı amaçlıyor. Bu, programın tamamı için bir niyettir. Açıklama, bunun ne kadarının SoftBank, Oracle ve MGX'e düştüğünü belirtmiyor; bu nedenle tutar bağlantıların hiçbirinde sayılmıyor. Ledger'da belirtilen 10.000 MW'lık güç de programın tamamı içindir."
+      },
       "meta-oracle-cloud-2025-10": {
         de: "Stichprobe vom 30.11.2026: Die Quelle belegt den Vertrag, aber keinen Betrag. Die im Ledger genannten 20 Mrd. USD stehen dort nur als Pressebericht über Gespräche und werden deshalb nicht gezeigt.",
         en: "Sample check of 30 November 2026: the source confirms the contract but no amount. The USD 20 billion named in the Ledger appear there only as a press report on talks and are therefore not shown.",

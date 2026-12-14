@@ -82,7 +82,7 @@ iren,nvidia,compute,true,ledger,cloud_services,3400000000,60,2026-05-07,binding,
 jane-street,coreweave,money,true,ledger,compute_equity,1000000000,,2026-04-15,binding,https://www.sec.gov/Archives/edgar/data/0001769628/000176962826000167/ex991.htm
 lambda,anthropic,compute,true,ledger,cloud_services,6400000000,,2026-10-26,binding,https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
 lambda,anthropic,compute,true,ledger,cloud_services,34900000000,,2026-08-31,binding,https://www.bloomberg.com/news/articles/2026-08-31/anthropic-seals-35-billion-cloud-deal-with-nvidia-backed-lambda
-mgx,openai,money,true,ledger,build_contract,500000000000,10000,2025-01-21,framework,https://openai.com/index/announcing-the-stargate-project/
+mgx,openai,money,true,ledger,build_contract,,10000,2025-01-21,framework,https://openai.com/index/announcing-the-stargate-project/
 micron,anthropic,money,false,own,Private placement alongside the IPO,,,2026-11-20,checked at source,https://www.anthropic.com/news/ipo-close
 micron,nvidia,chips,false,own,Supply of memory chips,,,2026-02-25,checked at source,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
 micron,nvidia,chips,false,own,HBM4 memory for the NVIDIA Vera Rubin platform,,,2026-03-16,checked at source,https://investors.micron.com/news/press-release/2026/Micron-in-High-Volume-Production-of-HBM4-Designed-for-NVIDIA-Vera-Rubin-PCIe-Gen6-SSD-and-SOCAMM2-03-16-2026/default.aspx
@@ -167,7 +167,7 @@ openai,reve,money,false,own,Stake in Reve,,,2026-07-27,checked at source,https:/
 oracle,g42,money,false,epoch,investor: OpenAI Stargate UAE,,,,likely,https://www.khaleejtimes.com/uae/stargate-uae-phase-1-in-two-years
 oracle,meta,compute,false,ledger,cloud_services,,,2025-10-16,binding,https://www.cnbc.com/2025/10/16/oracle-confirms-meta-cloud-deal-.html
 oracle,openai,compute,true,ledger,cloud_services,300000000000,4500,2025-09-10,binding,https://www.bloomberg.com/news/features/2025-12-12/oracle-s-300-billion-openai-deal-has-investors-worried-about-its-ai-spending
-oracle,openai,compute,true,ledger,build_contract,500000000000,10000,2025-01-21,framework,https://openai.com/index/announcing-the-stargate-project/
+oracle,openai,compute,true,ledger,build_contract,,10000,2025-01-21,framework,https://openai.com/index/announcing-the-stargate-project/
 oracle,openai,compute,true,epoch,user: OpenAI Stargate Abilene,,824,,confident,https://drive.google.com/file/d/1oHWA9vmpvFOh-LvDy5fgq_wq5ITuxd1r/view?usp=sharing
 oracle,openai,compute,true,epoch,user: OpenAI Stargate Michigan,,,,confident,https://www.related-digital.com/michigan
 oracle,openai,compute,true,epoch,user: OpenAI Stargate New Mexico,,,,confident,https://projectjupitertogether.com/
@@ -188,7 +188,7 @@ shell-energy-europe,google,power,false,epoch,power: Google Waltham Cross,,88,,co
 sk-hynix,nvidia,chips,false,own,Supply of memory chips,,,2026-02-25,checked at source,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
 sk-hynix,nvidia,chips,false,own,Long-term partnership for AI memory including HBM,,,2026-07-24,checked at source,https://nvidianews.nvidia.com/news/sk-group-and-nvidia-expand-strategic-partnership-across-ai-factories-and-next-generation-memory
 softbank,g42,money,false,epoch,investor: OpenAI Stargate UAE,,,,likely,https://www.khaleejtimes.com/uae/stargate-uae-phase-1-in-two-years
-softbank,openai,money,true,ledger,build_contract,500000000000,10000,2025-01-21,framework,https://openai.com/index/announcing-the-stargate-project/
+softbank,openai,money,true,ledger,build_contract,,10000,2025-01-21,framework,https://openai.com/index/announcing-the-stargate-project/
 softbank,openai,compute,true,epoch,user: OpenAI Stargate Lordstown,,,,confident,https://www.datacenterdynamics.com/en/news/openai-announces-five-more-us-stargate-data-centers-with-oracle-and-softbank/
 softbank,openai,compute,true,epoch,user: OpenAI Stargate Milam,,,,confident,https://www.datacenterdynamics.com/en/news/softbanks-sb-energy-to-build-and-operate-openais-12gw-stargate-data-center-in-milam-county-texas/
 softbank,oracle,money,false,epoch,investor: OpenAI Stargate Abilene,,824,,confident,https://drive.google.com/file/d/1oHWA9vmpvFOh-LvDy5fgq_wq5ITuxd1r/view?usp=sharing

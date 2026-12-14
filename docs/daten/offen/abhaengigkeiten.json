@@ -1871,7 +1871,7 @@
     {
      "origin": "ledger",
      "deal_type": "build_contract",
-     "amount_usd": 500000000000,
+     "amount_usd": null,
      "mw": 10000,
      "date": "2025-01-21",
      "status": "framework",
@@ -3224,7 +3224,7 @@
     {
      "origin": "ledger",
      "deal_type": "build_contract",
-     "amount_usd": 500000000000,
+     "amount_usd": null,
      "mw": 10000,
      "date": "2025-01-21",
      "status": "framework",
@@ -3580,7 +3580,7 @@
     {
      "origin": "ledger",
      "deal_type": "build_contract",
-     "amount_usd": 500000000000,
+     "amount_usd": null,
      "mw": 10000,
      "date": "2025-01-21",
      "status": "framework",
