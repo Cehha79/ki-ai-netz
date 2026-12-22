@@ -13,7 +13,7 @@ amazon,anthropic,compute,true,epoch,user: Amazon Madison Mega Site,,284,,specula
 amazon,anthropic,compute,true,epoch,user: Amazon Ridgeland,,228,,speculative,https://drive.google.com/file/d/1dQ5Pxl7rQAHLvHoTYrpOX32WAolo46d7/view?usp=sharing
 amazon,anthropic,compute,true,epoch,user: AWS Berwick,,108,,speculative,https://www.nytimes.com/2025/06/24/technology/amazon-ai-data-centers.html
 amazon,anthropic,compute,true,own,Computing capacity of up to 5 gigawatts,,,2026-05-28,checked at source,https://www.anthropic.com/news/series-h
-amazon,openai,money,false,own,Funding round of March 2026,,,2026-03-31,press or not checked directly,https://openai.com/index/accelerating-the-next-phase-ai/
+amazon,openai,money,false,own,Funding round of March 2026,,,2026-03-31,checked at source,https://openai.com/index/accelerating-the-next-phase-ai/
 amd,anthropic,chips,true,ledger,chip_purchase,,2000,2026-07-22,binding,https://ir.amd.com/news-events/press-releases/detail/1292/amd-and-anthropic-announce-strategic-partnership-to-deploy-up-to-2-gigawatts-of-amd-instinct-mi450-series-gpus
 amd,anthropic,money,true,ledger,compute_equity,5000000000,,2026-07-22,binding,https://ir.amd.com/news-events/press-releases/detail/1292/amd-and-anthropic-announce-strategic-partnership-to-deploy-up-to-2-gigawatts-of-amd-instinct-mi450-series-gpus
 amd,anthropic,money,true,own,Private placement alongside the IPO,,,2026-11-20,checked at source,https://www.anthropic.com/news/ipo-close
@@ -92,7 +92,7 @@ micron,nvidia,chips,false,own,HBM4 memory for the NVIDIA Vera Rubin platform,,,2
 microsoft,anthropic,money,true,ledger,compute_equity,,,2025-11-18,binding,https://blogs.microsoft.com/blog/2025/11/18/microsoft-nvidia-and-anthropic-announce-strategic-partnerships/
 microsoft,anthropic,money,true,own,Private placement alongside the IPO,,,2026-11-20,checked at source,https://www.anthropic.com/news/ipo-close
 microsoft,anthropic,compute,true,ledger,cloud_services,47200000000,,2025-11-18,binding,https://blogs.microsoft.com/blog/2025/11/18/microsoft-nvidia-and-anthropic-announce-strategic-partnerships/
-microsoft,openai,money,true,own,Funding round of March 2026,,,2026-03-31,press or not checked directly,https://openai.com/index/accelerating-the-next-phase-ai/
+microsoft,openai,money,true,own,Funding round of March 2026,,,2026-03-31,checked at source,https://openai.com/index/accelerating-the-next-phase-ai/
 microsoft,openai,compute,true,epoch,user: Microsoft Fairwater Atlanta,,636,,likely,https://drive.google.com/file/d/1p7aY9syz319IcEuyukgIIvzmhTNKRS6p/view?usp=sharing
 microsoft,openai,compute,true,epoch,user: Microsoft Fairwater Wisconsin,,369,,likely,https://blogs.microsoft.com/blog/2025/09/18/inside-the-worlds-most-powerful-ai-datacenter/
 microsoft,openai,compute,true,epoch,user: Microsoft Goodyear,,202,,likely,https://gis.maricopa.gov/aqd/recordsviewer/#
@@ -158,9 +158,10 @@ nvidia,nscale,chips,false,epoch,chips: Start Campus Sines Data Campus,,33,,deriv
 nvidia,nscale,chips,false,epoch,chips: Nscale Keflavik,,5.11,,derived from chip type,https://www.nscale.com/press-releases/nscale-and-verne
 nvidia,openai,money,true,ledger,backstop_guarantee,105000000000,4250,2026-08-17,binding,https://nvidianews.nvidia.com/news/nvidia-guarantees-sb-energy-s-ports-pike-technology-campus-in-ohio-to-exclusively-host-nvidia-ai-compute
 nvidia,openai,money,true,ledger,compute_equity,100000000000,10000,2025-09-22,loi_mou,https://nvidianews.nvidia.com/news/openai-and-nvidia-announce-strategic-partnership-to-deploy-10gw-of-nvidia-systems
-nvidia,openai,money,true,own,Funding round of March 2026,,,2026-03-31,press or not checked directly,https://openai.com/index/accelerating-the-next-phase-ai/
+nvidia,openai,money,true,own,Funding round of March 2026,,,2026-03-31,checked at source,https://openai.com/index/accelerating-the-next-phase-ai/
 nvidia,oracle,chips,false,epoch,chips: OpenAI Stargate Abilene,,824,,derived from chip type,https://drive.google.com/file/d/1oHWA9vmpvFOh-LvDy5fgq_wq5ITuxd1r/view?usp=sharing
 nvidia,oracle,chips,false,epoch,chips: Oracle Batam,,72,,derived from chip type,https://www.linkedin.com/posts/digitaltransformation-datacenter-ugcPost-7264614420276744194-aQSa/
+nvidia,perplexity,money,false,own,"Took part in the latest funding round, according to Perplexity's CEO; amount not disclosed",,,2026-12-14,press or not checked directly,https://siliconangle.com/2026/12/14/perplexity-ai-reveals-nvidia-backed-it-with-fresh-funding-at-a-cool-35b-valuation/
 nvidia,spacexai,chips,false,epoch,chips: Colossus 2,,1246,,derived from chip type,https://www.wsj.com/tech/elon-musk-xai-memphis-tennessee-power-dec4c70d
 nvidia,spacexai,chips,false,epoch,chips: Colossus 1,,340,,derived from chip type,https://drive.google.com/file/d/17WAFThn95X85ebzA_e19R1zYycwFzAl2/view?usp=sharing
 nvidia,spacexai,chips,false,epoch,chips: xAI QTS Atlanta,,17.32971,,derived from chip type,https://www.developfultoncounty.com/meetings-and-minutes_239_547601452.pdf

@@ -120,7 +120,7 @@ window.KI_NETZ_EIGEN = {
     cohere: { schicht: "labore" },
     reflection: { schicht: "labore", name: "Reflection AI" },
     mistral: { schicht: "labore", name: "Mistral AI" },
-    cursor: { schicht: "labore" },
+    cursor: { schicht: "labore", name: "Grok Build (Cursor)" },
     "together-ai": { schicht: "labore" },
     reve: { schicht: "labore" }
   },

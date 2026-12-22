@@ -11,7 +11,7 @@ window.KI_BEREICHE = [
     id: "start",
     datei: "index.html",
     gruppe: "ueberblick",
-    umfang: 85,
+    umfang: 86,
     name: { de: "Abhängigkeiten", en: "Dependencies", tr: "Bağımlılıklar" },
     titel: { de: "Wer hängt in der KI-Branche", en: "Who depends on whom", tr: "Yapay zekâda kim" },
     akzent: { de: "von wem ab?", en: "in AI?", tr: "kime bağımlı?" },

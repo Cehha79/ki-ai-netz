@@ -66,14 +66,14 @@ window.KI_SCHAUBILDER.bewertungen = (() => {
           datumText(runde.datum),
           Finanz.firma(runde.anbieter),
           L(runde.art),
-          Finanz.betrag(runde.betrag, runde.waehrung, zeichen(runde, "betrag")),
+          typeof runde.betrag === "number" ? Finanz.betrag(runde.betrag, runde.waehrung, zeichen(runde, "betrag")) : T("bew.keine"),
           typeof runde.bewertung === "number" ? Finanz.betrag(runde.bewertung, runde.waehrung, zeichen(runde, "bewertung")) : T("bew.keine"),
           L(runde.geldgeber),
           Finanz.belege(runde.quellen)
         ]
       }))),
       abschnitt("bew.kennzahlen"),
-      tabelle("kennzahlen", [T("fin.anbieter"), T("bew.spGroesse"), T("bew.spZeitraum"), T("bew.spWert"), T("lim.spHinweis"), T("feld.quelle")], kennzahlen.map(zeile => ({
+      tabelle("berichte", [T("fin.anbieter"), T("bew.spGroesse"), T("bew.spZeitraum"), T("bew.spWert"), T("lim.spHinweis"), T("feld.quelle")], kennzahlen.map(zeile => ({
         zellen: [Finanz.firma(zeile.anbieter), T("kz." + zeile.groesse), Finanz.zeitraum(zeile.zeitraum), Finanz.kennzahlText(zeile), zeile.hinweis ? L(zeile.hinweis) : "–", Finanz.beleg(zeile.quelle)]
       }))),
       el("p", "profil-notiz", T("fin.alphabet"))

@@ -324,7 +324,9 @@ if (!gibtEs(finanzDatei)) {
     const ort = "finanzen.runden[" + nummer + "] " + runde.anbieter;
     if (!kennungenDerAnbieter.has(runde.anbieter)) melden(ort + ": Anbieter steht nicht in daten/anbieter.js");
     if (!istDatum(runde.datum)) melden(ort + ": Datum fehlt oder ist nicht JJJJ-MM-TT");
-    if (typeof runde.betrag !== "number" || !runde.waehrung) melden(ort + ": Betrag oder Währung fehlt");
+    if (!runde.waehrung) melden(ort + ": Währung fehlt");
+    if (runde.betrag !== null && typeof runde.betrag !== "number") melden(ort + ": Betrag ist weder Zahl noch null");
+    if (runde.betrag === null && !runde.datumBericht) melden(ort + ": Ohne Betrag nur mit datumBericht, sonst fehlt er in den Neuigkeiten");
     if (runde.bewertung !== null && typeof runde.bewertung !== "number") melden(ort + ": Bewertung ist weder Zahl noch null");
     quellenPruefen(runde.quellen || [], ort);
     sprachenPruefen({ art: runde.art || { de: "" }, geldgeber: runde.geldgeber }, ort);

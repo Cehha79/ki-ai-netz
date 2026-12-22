@@ -32,7 +32,7 @@ window.KI_TEXTE = {
   "start.suchfeld": { de: "Anbieter, Modell oder Land", en: "Provider, model or country", tr: "Sağlayıcı, model veya ülke" },
   "start.stand": { de: "Datenstand", en: "Data as of", tr: "Veri tarihi" },
   "start.keineLeitung": { de: "Keine belegte Verbindung in den Daten.", en: "No documented connection in the data.", tr: "Verilerde belgelenmiş bağlantı yok." },
-  "start.ungesichert": { de: "Quelle nicht direkt geprüft", en: "Source not checked directly", tr: "Kaynak doğrudan kontrol edilmedi" },
+  "start.ungesichert": { de: "Nicht an der Originalquelle geprüft", en: "Not checked at the original source", tr: "Asıl kaynağında kontrol edilmedi" },
   "start.datumUnsicher": { de: "Datum aus Sekundärquelle", en: "Date from a secondary source", tr: "Tarih ikincil kaynaktan" },
   "start.offen": { de: "Nicht bestätigt", en: "Unconfirmed", tr: "Doğrulanmadı" },
 
@@ -679,9 +679,9 @@ window.KI_TEXTE = {
     tr: "Gelir, bir şirketin belirli bir dönemde elde ettiği tutardır. Giderler daha yüksek olduğunda zarar oluşur; bunun bir bölümü, para çıkışı olmadan yalnızca muhasebe kaydı olabilir. Sipariş bakiyesi, kesin olarak anlaşılmış ama henüz yerine getirilmemiş hizmetlerin değeridir."
   },
   "bew.grenzeText": {
-    de: "Bewertungen aus verschiedenen Runden sind nur eingeschränkt vergleichbar: Sie stammen von verschiedenen Tagen und folgen verschiedenen Regeln. Die Zahlen von OpenAI stammen aus der Presse, nicht aus einer eigenen Mitteilung. Der Stand des Börsengangs von Anthropic ändert sich in diesen Tagen.",
-    en: "Valuations from different rounds can be compared only to a limited extent: they come from different days and follow different rules. The OpenAI figures come from the press, not from an announcement of its own. The status of Anthropic's IPO is changing these days.",
-    tr: "Farklı turlardaki değerlemeler ancak sınırlı ölçüde karşılaştırılabilir: farklı günlere aittir ve farklı kurallara dayanır. OpenAI rakamları kendi duyurusundan değil, basından gelir. Anthropic'in halka arzının durumu bu günlerde değişmektedir."
+    de: "Bewertungen aus verschiedenen Runden sind nur eingeschränkt vergleichbar: Sie stammen von verschiedenen Tagen und folgen verschiedenen Regeln. Die Bewertung von Perplexity stammt aus der Presse, nicht aus einer eigenen Mitteilung.",
+    en: "Valuations from different rounds can only be compared to a limited extent: they come from different days and follow different rules. The valuation of Perplexity comes from the press, not from a company announcement.",
+    tr: "Farklı turlardaki değerlemeler ancak sınırlı ölçüde karşılaştırılabilir: Farklı günlere aittir ve farklı kurallara dayanır. Perplexity'nin değerlemesi şirketin kendi duyurusundan değil, basından alınmıştır."
   },
 
   "kz.umsatz": { de: "Umsatz", en: "Revenue", tr: "Gelir" },
@@ -699,9 +699,9 @@ window.KI_TEXTE = {
   "gel.keine": { de: "Wähle ein Feld im Raster.", en: "Choose a field in the grid.", tr: "Tablodan bir alan seç." },
   "gel.lesen": { de: "So liest du das Raster", en: "How to read the grid", tr: "Tablo nasıl okunur" },
   "gel.lesenText": {
-    de: "Links stehen die Geldgeber, oben die Empfänger. Ein gefülltes Feld ist eine belegte Beteiligung oder Übernahme, ein Feld nur mit Rand eine Angabe, deren Quelle sich nicht direkt abrufen ließ. Ein Klick zeigt Datum und Quelle.",
-    en: "Investors are on the left, recipients at the top. A filled field is a documented stake or acquisition; a field with only a border is a statement whose source could not be retrieved directly. A click shows date and source.",
-    tr: "Solda yatırımcılar, üstte alanlar yer alır. Dolu bir alan belgelenmiş bir pay ya da satın almadır; yalnızca çerçevesi olan alan ise kaynağına doğrudan erişilemeyen bir bilgidir. Tıklayınca tarih ve kaynak görünür."
+    de: "Links stehen die Geldgeber, oben die Empfänger. Ein gefülltes Feld ist eine belegte Beteiligung oder Übernahme, ein Feld nur mit Rand eine Angabe, die nicht an der Originalquelle geprüft ist, etwa aus einem Pressebericht. Ein Klick zeigt Datum und Quelle.",
+    en: "Investors are on the left, recipients at the top. A filled field is a documented stake or acquisition; a field with only a border is a statement not checked at the original source, for example from a press report. A click shows date and source.",
+    tr: "Solda yatırımcılar, üstte alanlar yer alır. Dolu bir alan belgelenmiş bir pay ya da satın almadır; yalnızca çerçevesi olan alan ise asıl kaynağında kontrol edilmemiş, örneğin bir basın haberinden alınmış bir bilgidir. Tıklayınca tarih ve kaynak görünür."
   },
   "gel.doppelt": { de: "Geldgeber und Lieferant zugleich", en: "Investor and supplier at once", tr: "Hem yatırımcı hem tedarikçi" },
   "gel.doppeltText": {
@@ -826,9 +826,9 @@ window.KI_TEXTE = {
   "std.zBelegt": { de: "Datum belegt", en: "Date documented", tr: "Tarih belgeli" },
   "std.zBeziehungen": { de: "Beziehungen", en: "Relationships", tr: "İlişki" },
   "std.zahlenText": {
-    de: "Die vier Zahlen: geprüfte Anbieter, Anbieter mit mindestens einer offenen Angabe, Spitzenmodelle, deren Datum der Anbieter selbst nennt, und Beziehungen, deren Quelle sich direkt abrufen ließ.",
-    en: "The four numbers: providers checked, providers with at least one open detail, flagship models whose date the provider itself states, and relationships whose source could be retrieved directly.",
-    tr: "Dört sayı: kontrol edilen sağlayıcılar, en az bir açık bilgisi olan sağlayıcılar, tarihini sağlayıcının kendisinin belirttiği amiral gemisi modeller ve kaynağına doğrudan erişilebilen ilişkiler."
+    de: "Die vier Zahlen: geprüfte Anbieter, Anbieter mit mindestens einer offenen Angabe, Spitzenmodelle, deren Datum der Anbieter selbst nennt, und Beziehungen, die an der Originalquelle geprüft sind.",
+    en: "The four numbers: providers checked, providers with at least one open detail, flagship models whose date the provider itself states, and relationships checked at the original source.",
+    tr: "Dört sayı: kontrol edilen sağlayıcılar, en az bir açık bilgisi olan sağlayıcılar, tarihini sağlayıcının kendisinin belirttiği amiral gemisi modeller ve asıl kaynağında kontrol edilen ilişkiler."
   },
   "std.arten": { de: "Stand je Datenart", en: "Status per type of data", tr: "Veri türüne göre durum" },
   "std.anbieter": { de: "Stand je Anbieter", en: "Status per provider", tr: "Sağlayıcıya göre durum" },

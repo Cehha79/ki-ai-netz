@@ -4,7 +4,7 @@
 // KI_DATENSTAND: letzter Durchgang der Stammdaten (anbieter) und der Spitzenmodelle, getrennt nach Pflegerhythmus.
 // datumBelegt: false heißt, das Datum stammt nur aus einer Sekundärquelle.
 window.KI_DATENSTAND = {
-  anbieter: "2026-11-17",
+  anbieter: "2026-12-23",
   spitzenmodelle: "2026-12-23"
 };
 
@@ -210,7 +210,7 @@ window.KI_ANBIETER = [
       }
     ],
     offen: [],
-    geprueftAm: "2026-11-17"
+    geprueftAm: "2026-12-23"
   },
   {
     id: "anthropic",
@@ -254,7 +254,7 @@ window.KI_ANBIETER = [
       }
     ],
     offen: [],
-    geprueftAm: "2026-11-17"
+    geprueftAm: "2026-12-23"
   },
   {
     id: "meta",
@@ -269,9 +269,9 @@ window.KI_ANBIETER = [
     produkt: "Meta AI",
     status: "unveraendert",
     portraet: {
-      de: "US-Konzern hinter Facebook, Instagram und WhatsApp. Entwickelt die Muse-Modelle und den Assistenten Meta AI; bekannt auch für die offene Modellreihe Llama.",
-      en: "US group behind Facebook, Instagram and WhatsApp. It develops the Muse models and the Meta AI assistant and is also known for the open Llama model series.",
-      tr: "Facebook, Instagram ve WhatsApp'ın arkasındaki ABD şirketi. Muse modellerini ve Meta AI asistanını geliştirir; açık Llama model serisiyle de tanınır."
+      de: "US-Konzern hinter Facebook, Instagram und WhatsApp. Entwickelt die Muse-Modelle und den Assistenten Meta AI; bekannt auch für die offene Modellreihe Llama. Seit September 2026 gibt es zusätzlich den persönlichen KI-Agenten Muse.",
+      en: "US group behind Facebook, Instagram and WhatsApp. It develops the Muse models and the Meta AI assistant and is also known for the open Llama model series. Since September 2026 there has also been the personal AI agent Muse.",
+      tr: "Facebook, Instagram ve WhatsApp'ın arkasındaki ABD şirketi. Muse modellerini ve Meta AI asistanını geliştirir; açık Llama model serisiyle de tanınır. Eylül 2026'dan beri ayrıca kişisel yapay zekâ ajanı Muse var."
     },
     spitzenmodell: {
       name: "Muse Wonder",
@@ -295,12 +295,16 @@ window.KI_ANBIETER = [
       {
         name: "AI at Meta – Blog",
         url: "https://ai.meta.com/blog/"
+      },
+      {
+        name: "Meta Newsroom: Introducing Muse: The World’s First Personal AI Agent Built for Everyone",
+        url: "https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/"
       }
     ],
     offen: [
       "produkt"
     ],
-    geprueftAm: "2026-11-17"
+    geprueftAm: "2026-12-23"
   },
   {
     id: "xai",
@@ -308,7 +312,7 @@ window.KI_ANBIETER = [
     kurz: "SpaceXSI",
     gruppe: "spitze",
     land: "US",
-    sitz: "Palo Alto",
+    sitz: "Austin",
     gruendung: 2023,
     web: "https://x.ai",
     logo: "xai.svg",
@@ -341,12 +345,16 @@ window.KI_ANBIETER = [
       {
         name: "Entwickler-Dokumentation – Grok 4.7 (Eingabearten Text und Bild)",
         url: "https://docs.x.ai/docs/models/grok-4.7"
+      },
+      {
+        name: "SpaceXSI, Terms of Service (Hauptgeschäftssitz Austin, Texas)",
+        url: "https://x.ai/legal/terms-of-service"
       }
     ],
     offen: [
       "sitz"
     ],
-    geprueftAm: "2026-11-17",
+    geprueftAm: "2026-12-23",
     hinweis: {
       de: "xAI wurde im Februar 2026 von SpaceX übernommen, trat ab Juli 2026 als SpaceXAI auf und heißt seit Oktober 2026 SpaceX Super Intelligence (SpaceXSI).",
       en: "xAI was acquired by SpaceX in February 2026, operated as SpaceXAI from July 2026 and has been called SpaceX Super Intelligence (SpaceXSI) since October 2026.",
@@ -494,7 +502,7 @@ window.KI_ANBIETER = [
       }
     ],
     offen: [],
-    geprueftAm: "2026-11-17"
+    geprueftAm: "2026-12-23"
   },
   {
     id: "zai",
@@ -594,7 +602,7 @@ window.KI_ANBIETER = [
       }
     ],
     offen: [],
-    geprueftAm: "2026-11-17"
+    geprueftAm: "2026-12-23"
   },
   {
     id: "tencent",
@@ -700,7 +708,7 @@ window.KI_ANBIETER = [
       "spitzenmodell.art",
       "spitzenmodell.name"
     ],
-    geprueftAm: "2026-11-17"
+    geprueftAm: "2026-12-23"
   },
   {
     id: "minimax",
@@ -802,7 +810,7 @@ window.KI_ANBIETER = [
       }
     ],
     offen: [],
-    geprueftAm: "2026-11-17"
+    geprueftAm: "2026-12-23"
   },
   {
     id: "stepfun",
@@ -904,7 +912,7 @@ window.KI_ANBIETER = [
     offen: [
       "produkt"
     ],
-    geprueftAm: "2026-11-17"
+    geprueftAm: "2026-12-23"
   },
   {
     id: "cohere",
@@ -953,16 +961,20 @@ window.KI_ANBIETER = [
       {
         name: "Cohere Docs: Modellübersicht",
         url: "https://docs.cohere.com/docs/models"
+      },
+      {
+        name: "Cohere, Blog: Cohere Expands Its Sovereign AI Platform with AISLE and cubic",
+        url: "https://cohere.com/blog/cohere-expands-its-sovereign-ai-platform-with-aisle-and-cubic"
       }
     ],
     offen: [
       "status"
     ],
-    geprueftAm: "2026-11-17",
+    geprueftAm: "2026-12-23",
     hinweis: {
-      de: "Der Zusammenschluss mit Aleph Alpha ist seit 16.09.2026 vereinbart, aber am 17.11.2026 noch nicht vollzogen. Das gemeinsame Unternehmen soll Cohere heißen.",
-      en: "The merger with Aleph Alpha was agreed on 16 September 2026 but had not been completed as of 17 November 2026. The combined company is to be called Cohere.",
-      tr: "Aleph Alpha ile birleşme 16.09.2026'da kararlaştırıldı, ancak 17.11.2026 itibarıyla tamamlanmadı. Ortak şirketin adı Cohere olacak."
+      de: "Der Zusammenschluss mit Aleph Alpha ist seit 16.09.2026 vereinbart; bis 23.12.2026 war kein Vollzug gemeldet. Das gemeinsame Unternehmen soll Cohere heißen. Die Sicherheitsfirma AISLE hat Cohere inzwischen übernommen.",
+      en: "The merger with Aleph Alpha was agreed on 16 September 2026; no completion had been reported as of 23 December 2026. The combined company is to be called Cohere. Cohere has meanwhile acquired the security company AISLE.",
+      tr: "Aleph Alpha ile birleşme 16.09.2026'da kararlaştırıldı; 23.12.2026'ya kadar tamamlandığı bildirilmedi. Ortak şirketin adı Cohere olacak. Cohere bu arada güvenlik şirketi AISLE'ı satın aldı."
     }
   },
   {
@@ -1013,7 +1025,7 @@ window.KI_ANBIETER = [
     offen: [
       "spitzenmodell.datum"
     ],
-    geprueftAm: "2026-11-17"
+    geprueftAm: "2026-12-23"
   },
   {
     id: "amazon",
@@ -1064,7 +1076,7 @@ window.KI_ANBIETER = [
       "spitzenmodell.name",
       "produkt"
     ],
-    geprueftAm: "2026-11-17"
+    geprueftAm: "2026-12-23"
   },
   {
     id: "ibm",
@@ -1104,7 +1116,7 @@ window.KI_ANBIETER = [
       }
     ],
     offen: [],
-    geprueftAm: "2026-11-17"
+    geprueftAm: "2026-12-23"
   },
   {
     id: "apple",
@@ -1148,7 +1160,7 @@ window.KI_ANBIETER = [
       }
     ],
     offen: [],
-    geprueftAm: "2026-11-17"
+    geprueftAm: "2026-12-23"
   },
   {
     id: "ai21",
@@ -1202,7 +1214,7 @@ window.KI_ANBIETER = [
     offen: [
       "spitzenmodell.name"
     ],
-    geprueftAm: "2026-11-17",
+    geprueftAm: "2026-12-23",
     hinweis: {
       de: "Das Angebot hat sich geändert: Die Website führt nur noch das Nachtrainieren von Modellen und ein Gateway. Die Modellreihe Jamba steht nicht mehr im aktuellen Angebot.",
       en: "The offering has changed: the website now lists only model post-training and a gateway. The Jamba model series is no longer part of the current offering.",
@@ -1252,17 +1264,21 @@ window.KI_ANBIETER = [
       {
         name: "OpenRouter: Perplexity Sonar Deep Research (Sekundärquelle für das Datum)",
         url: "https://openrouter.ai/perplexity/sonar-deep-research"
+      },
+      {
+        name: "SiliconANGLE, 14.12.2026: Perplexity AI reveals Nvidia backed it",
+        url: "https://siliconangle.com/2026/12/14/perplexity-ai-reveals-nvidia-backed-it-with-fresh-funding-at-a-cool-35b-valuation/"
       }
     ],
     offen: [
       "spitzenmodell.name",
       "spitzenmodell.datum"
     ],
-    geprueftAm: "2026-11-17",
+    geprueftAm: "2026-12-23",
     hinweis: {
-      de: "Die Sonar-Schnittstelle endete am 27.09.2026 und ging in der Agent API auf. Das genannte Spitzenmodell und sein Datum sind nicht bestätigt.",
-      en: "The Sonar API ended on 27 September 2026 and was merged into the Agent API. The listed top model and its date are unconfirmed.",
-      tr: "Sonar arayüzü 27.09.2026'da sona erdi ve Agent API'ye dahil edildi. Belirtilen en üst model ve tarihi doğrulanmadı."
+      de: "Die Sonar-Schnittstelle endete am 27.09.2026 und ging in der Agent API auf. Das genannte Spitzenmodell und sein Datum sind nicht bestätigt. Im Dezember 2026 wurde NVIDIA als Geldgeber bekannt.",
+      en: "The Sonar API ended on 27 September 2026 and was merged into the Agent API. The listed top model and its date are unconfirmed. In December 2026 NVIDIA was disclosed as an investor.",
+      tr: "Sonar arayüzü 27.09.2026'da sona erdi ve Agent API'ye dahil edildi. Belirtilen en üst model ve tarihi doğrulanmadı. Aralık 2026'da NVIDIA'nın yatırımcı olduğu açıklandı."
     }
   },
   {
@@ -1315,7 +1331,7 @@ window.KI_ANBIETER = [
       "status",
       "spitzenmodell.name"
     ],
-    geprueftAm: "2026-11-17",
+    geprueftAm: "2026-12-23",
     hinweis: {
       de: "Reka meldete am 09.06.2026 den Zusammenschluss mit dem Forschungsteam von Moonvalley. Der Name Reka bleibt; Bedingungen und Rechtsform sind nicht offengelegt.",
       en: "On 9 June 2026 Reka announced a merger with Moonvalley's research team. The name Reka remains; terms and legal structure have not been disclosed.",
@@ -1360,7 +1376,7 @@ window.KI_ANBIETER = [
       }
     ],
     offen: [],
-    geprueftAm: "2026-11-17"
+    geprueftAm: "2026-12-23"
   },
   {
     id: "reflection",
@@ -1406,24 +1422,24 @@ window.KI_ANBIETER = [
     offen: [
       "sitz"
     ],
-    geprueftAm: "2026-11-17"
+    geprueftAm: "2026-12-23"
   },
   {
     id: "cursor",
-    name: "Cursor",
-    kurz: "Cursor",
+    name: "Grok Build (Cursor)",
+    kurz: "Grok Build",
     gruppe: "labore",
     land: "US",
     sitz: "San Francisco",
     gruendung: 2022,
     web: "https://cursor.com/",
     logo: "cursor.png",
-    produkt: "Cursor",
+    produkt: "Grok Build",
     status: "uebernommen",
     portraet: {
-      de: "Cursor ist ein KI-Code-Editor, in dem Agenten Programmieraufgaben übernehmen. Der Hersteller Anysphere trainiert dafür eigene Modelle der Reihe Composer und gehört seit August 2026 zu SpaceX.",
-      en: "Cursor is an AI code editor in which agents carry out programming tasks. Its maker, Anysphere, trains its own Composer models for it and has been part of SpaceX since August 2026.",
-      tr: "Cursor, ajanların programlama görevlerini üstlendiği bir yapay zekâ kod düzenleyicisidir. Üreticisi Anysphere bunun için kendi Composer modellerini eğitir ve Ağustos 2026'dan beri SpaceX'e bağlıdır."
+      de: "Grok Build, bis November 2026 Cursor, ist ein KI-Code-Editor, in dem Agenten Programmieraufgaben übernehmen. Der Hersteller Anysphere trainierte dafür eigene Modelle der Reihe Composer und gehört seit August 2026 zu SpaceX.",
+      en: "Grok Build, known as Cursor until November 2026, is an AI code editor in which agents carry out programming tasks. Its maker, Anysphere, trained its own Composer models for it and has been part of SpaceX since August 2026.",
+      tr: "Kasım 2026'ya kadar Cursor adını taşıyan Grok Build, ajanların programlama görevlerini üstlendiği bir yapay zekâ kod düzenleyicisidir. Üreticisi Anysphere bunun için kendi Composer modellerini eğitti ve Ağustos 2026'dan beri SpaceX'e bağlıdır."
     },
     spitzenmodell: {
       name: "Composer 2.5",
@@ -1447,14 +1463,18 @@ window.KI_ANBIETER = [
       {
         name: "Cursor Docs: Models (Composer 2.5 als einziges eigenes Modell gelistet)",
         url: "https://cursor.com/docs/models"
+      },
+      {
+        name: "The Next Web: SpaceX renames Cursor as Grok Build",
+        url: "https://thenextweb.com/news/grok-build-cursor-rename-spacexsi-agents-window"
       }
     ],
     offen: [],
-    geprueftAm: "2026-11-17",
+    geprueftAm: "2026-12-23",
     hinweis: {
-      de: "SpaceX hat die Übernahme von Anysphere, dem Unternehmen hinter Cursor, am 14.08.2026 abgeschlossen. Cursor wird als Produkt weitergeführt.",
-      en: "SpaceX completed its acquisition of Anysphere, the company behind Cursor, on 14 August 2026. Cursor continues as a product.",
-      tr: "SpaceX, Cursor'ın arkasındaki şirket Anysphere'i satın alma işlemini 14.08.2026'da tamamladı. Cursor ürün olarak sürdürülüyor."
+      de: "SpaceX hat die Übernahme von Anysphere, dem Unternehmen hinter Cursor, am 14.08.2026 abgeschlossen. Seit dem 30.11.2026 heißt Cursor Grok Build.",
+      en: "SpaceX completed its acquisition of Anysphere, the company behind Cursor, on 14 August 2026. Cursor has been called Grok Build since 30 November 2026.",
+      tr: "SpaceX, Cursor'ın arkasındaki şirket Anysphere'i satın alma işlemini 14.08.2026'da tamamladı. Cursor 30.11.2026'dan beri Grok Build adını taşıyor."
     }
   },
   {
@@ -1492,10 +1512,19 @@ window.KI_ANBIETER = [
       {
         name: "Wikipedia (englisch), Black Forest Labs (Gründung 2024)",
         url: "https://en.wikipedia.org/wiki/Black_Forest_Labs"
+      },
+      {
+        name: "Black Forest Labs, Blog: Black Forest Labs acquires mimic robotics (10.12.2026)",
+        url: "https://bfl.ai/blog/black-forest-labs-acquires-mimic-robotics"
       }
     ],
     offen: [],
-    geprueftAm: "2026-11-17"
+    geprueftAm: "2026-12-23",
+    hinweis: {
+      de: "Black Forest Labs hat am 10.12.2026 die Übernahme von mimic robotics aus Zürich gemeldet und baut damit eine Robotiksparte auf.",
+      en: "On 10 December 2026 Black Forest Labs announced the acquisition of Zurich-based mimic robotics, which forms its new robotics division.",
+      tr: "Black Forest Labs, 10.12.2026'da Zürih merkezli mimic robotics'i satın aldığını duyurdu ve bununla bir robotik birimi kuruyor."
+    }
   },
   {
     id: "stability",
@@ -1545,7 +1574,7 @@ window.KI_ANBIETER = [
     offen: [
       "spitzenmodell.datum"
     ],
-    geprueftAm: "2026-11-17"
+    geprueftAm: "2026-12-23"
   },
   {
     id: "midjourney",
@@ -1636,7 +1665,7 @@ window.KI_ANBIETER = [
       }
     ],
     offen: [],
-    geprueftAm: "2026-11-17"
+    geprueftAm: "2026-12-23"
   },
   {
     id: "luma",
@@ -1676,7 +1705,7 @@ window.KI_ANBIETER = [
       }
     ],
     offen: [],
-    geprueftAm: "2026-11-17"
+    geprueftAm: "2026-12-23"
   },
   {
     id: "elevenlabs",
@@ -1713,13 +1742,22 @@ window.KI_ANBIETER = [
       {
         name: "Wikipedia (englisch), ElevenLabs (2022 in London gegründet; nennt London und New York als Sitz)",
         url: "https://en.wikipedia.org/wiki/ElevenLabs"
+      },
+      {
+        name: "ElevenLabs, Blog: ElevenLabs Acquires Kotoba (ergänzt am 21.12.2026)",
+        url: "https://elevenlabs.io/blog/kotoba"
       }
     ],
     offen: [
       "land",
       "sitz"
     ],
-    geprueftAm: "2026-11-17"
+    geprueftAm: "2026-12-23",
+    hinweis: {
+      de: "ElevenLabs hat Kotoba, ein Unternehmen für japanische Sprach-KI, übernommen; der Kauf ist seit Dezember 2026 vollzogen.",
+      en: "ElevenLabs has acquired Kotoba, a Japanese voice AI company; the purchase closed in December 2026.",
+      tr: "ElevenLabs, Japonca ses yapay zekâsı şirketi Kotoba'yı satın aldı; işlem Aralık 2026'da tamamlandı."
+    }
   },
   {
     id: "suno",
@@ -1861,7 +1899,7 @@ window.KI_ANBIETER = [
       }
     ],
     offen: [],
-    geprueftAm: "2026-11-17"
+    geprueftAm: "2026-12-23"
   },
   {
     id: "amd",
@@ -1905,7 +1943,7 @@ window.KI_ANBIETER = [
       }
     ],
     offen: [],
-    geprueftAm: "2026-11-17"
+    geprueftAm: "2026-12-23"
   },
   {
     id: "broadcom",
@@ -1952,7 +1990,7 @@ window.KI_ANBIETER = [
       "gruendung",
       "spitzenmodell.datum"
     ],
-    geprueftAm: "2026-11-17"
+    geprueftAm: "2026-12-23"
   },
   {
     id: "cerebras",
@@ -1992,7 +2030,7 @@ window.KI_ANBIETER = [
       }
     ],
     offen: [],
-    geprueftAm: "2026-11-17"
+    geprueftAm: "2026-12-23"
   },
   {
     id: "coreweave",
@@ -2028,6 +2066,6 @@ window.KI_ANBIETER = [
       }
     ],
     offen: [],
-    geprueftAm: "2026-11-17"
+    geprueftAm: "2026-12-23"
   }
 ];

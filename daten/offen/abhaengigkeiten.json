@@ -30,11 +30,6 @@
    "layer": "Capital"
   },
   {
-   "id": "blackstone",
-   "name": "Blackstone",
-   "layer": "Capital"
-  },
-  {
    "id": "blue-owl-capital",
    "name": "Blue Owl Capital",
    "layer": "Capital"
@@ -47,6 +42,11 @@
   {
    "id": "mgx",
    "name": "MGX",
+   "layer": "Capital"
+  },
+  {
+   "id": "blackstone",
+   "name": "Blackstone",
    "layer": "Capital"
   },
   {
@@ -195,11 +195,6 @@
    "layer": "Power"
   },
   {
-   "id": "mlgw",
-   "name": "MLGW",
-   "layer": "Power"
-  },
-  {
    "id": "engie",
    "name": "Engie",
    "layer": "Power"
@@ -212,6 +207,11 @@
   {
    "id": "shell-energy-europe",
    "name": "Shell Energy Europe",
+   "layer": "Power"
+  },
+  {
+   "id": "mlgw",
+   "name": "MLGW",
    "layer": "Power"
   },
   {
@@ -270,28 +270,8 @@
    "layer": "Data centres"
   },
   {
-   "id": "ai-xpv-platform",
-   "name": "AI XPV Platform",
-   "layer": "Data centres"
-  },
-  {
    "id": "core-scientific",
    "name": "Core Scientific",
-   "layer": "Data centres"
-  },
-  {
-   "id": "spacexai",
-   "name": "SpaceX / xAI",
-   "layer": "Data centres"
-  },
-  {
-   "id": "firmus",
-   "name": "Firmus",
-   "layer": "Data centres"
-  },
-  {
-   "id": "core42",
-   "name": "Core42",
    "layer": "Data centres"
   },
   {
@@ -300,8 +280,23 @@
    "layer": "Data centres"
   },
   {
-   "id": "chronoscale",
-   "name": "ChronoScale Holdings",
+   "id": "firmus",
+   "name": "Firmus",
+   "layer": "Data centres"
+  },
+  {
+   "id": "ai-xpv-platform",
+   "name": "AI XPV Platform",
+   "layer": "Data centres"
+  },
+  {
+   "id": "core42",
+   "name": "Core42",
+   "layer": "Data centres"
+  },
+  {
+   "id": "spacexai",
+   "name": "SpaceX / xAI",
    "layer": "Data centres"
   },
   {
@@ -310,8 +305,18 @@
    "layer": "Data centres"
   },
   {
+   "id": "chronoscale",
+   "name": "ChronoScale Holdings",
+   "layer": "Data centres"
+  },
+  {
    "id": "applied-digital",
    "name": "Applied Digital",
+   "layer": "Data centres"
+  },
+  {
+   "id": "sb-energy",
+   "name": "SB Energy",
    "layer": "Data centres"
   },
   {
@@ -327,11 +332,6 @@
   {
    "id": "bitdeer",
    "name": "Bitdeer Technologies",
-   "layer": "Data centres"
-  },
-  {
-   "id": "sb-energy",
-   "name": "SB Energy",
    "layer": "Data centres"
   },
   {
@@ -420,18 +420,23 @@
    "layer": "Labs and platforms"
   },
   {
-   "id": "cursor",
-   "name": "Cursor",
-   "layer": "Labs and platforms"
-  },
-  {
-   "id": "reflection",
-   "name": "Reflection AI",
+   "id": "perplexity",
+   "name": "Perplexity",
    "layer": "Labs and platforms"
   },
   {
    "id": "openai",
    "name": "OpenAI",
+   "layer": "Labs and platforms"
+  },
+  {
+   "id": "cursor",
+   "name": "Grok Build (Cursor)",
+   "layer": "Labs and platforms"
+  },
+  {
+   "id": "reflection",
+   "name": "Reflection AI",
    "layer": "Labs and platforms"
   },
   {
@@ -687,7 +692,7 @@
      "origin": "own",
      "text": "Funding round of March 2026",
      "date": "2026-03-31",
-     "checked_at_source": false,
+     "checked_at_source": true,
      "sources": [
       "https://openai.com/index/accelerating-the-next-phase-ai/"
      ]
@@ -2068,7 +2073,7 @@
      "origin": "own",
      "text": "Funding round of March 2026",
      "date": "2026-03-31",
-     "checked_at_source": false,
+     "checked_at_source": true,
      "sources": [
       "https://openai.com/index/accelerating-the-next-phase-ai/"
      ]
@@ -3103,7 +3108,7 @@
      "origin": "own",
      "text": "Funding round of March 2026",
      "date": "2026-03-31",
-     "checked_at_source": false,
+     "checked_at_source": true,
      "sources": [
       "https://openai.com/index/accelerating-the-next-phase-ai/"
      ]
@@ -3140,6 +3145,23 @@
       "https://www.linkedin.com/posts/digitaltransformation-datacenter-ugcPost-7264614420276744194-aQSa/",
       "https://docs.oracle.com/en-us/iaas/releasenotes/oci/new-region-batam.htm",
       "https://www.datacenterdynamics.com/en/news/oracle-establishes-cloud-presence-in-indonesia/"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "nvidia",
+   "to": "perplexity",
+   "type": "money",
+   "circular": false,
+   "records": [
+    {
+     "origin": "own",
+     "text": "Took part in the latest funding round, according to Perplexity's CEO; amount not disclosed",
+     "date": "2026-12-14",
+     "checked_at_source": false,
+     "sources": [
+      "https://siliconangle.com/2026/12/14/perplexity-ai-reveals-nvidia-backed-it-with-fresh-funding-at-a-cool-35b-valuation/"
      ]
     }
    ]

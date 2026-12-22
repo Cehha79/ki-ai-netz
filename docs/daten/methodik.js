@@ -36,7 +36,7 @@ window.KI_DATENARTEN = [
     name: { de: "Beziehungen", en: "Relationships", tr: "İlişkiler" },
     einheit: { de: "Beziehungen", en: "relationships", tr: "ilişki" },
     quelle: { de: "Mitteilungen der Firmen und Presseberichte.", en: "Company announcements and press reports.", tr: "Şirket duyuruları ve basın haberleri." },
-    pflege: { de: "Von Hand. Jede Beziehung hat Datum und Quelle. Ließ sich die Quelle nicht direkt abrufen, ist das vermerkt.", en: "By hand. Every relationship has a date and a source. If the source could not be retrieved directly, that is noted.", tr: "Elle. Her ilişkinin tarihi ve kaynağı vardır. Kaynağa doğrudan erişilemediyse bu belirtilir." }
+    pflege: { de: "Von Hand. Jede Beziehung hat Datum und Quelle. Ist eine Angabe nicht an der Originalquelle geprüft, ist das vermerkt.", en: "By hand. Every relationship has a date and a source. If a statement has not been checked at the original source, that is noted.", tr: "Elle. Her ilişkinin tarihi ve kaynağı vardır. Bir bilgi asıl kaynağında kontrol edilmediyse bu belirtilir." }
   },
   {
     id: "abos", rhythmus: "monat", seite: "abos.html",

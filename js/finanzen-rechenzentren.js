@@ -75,7 +75,7 @@ window.KI_SCHAUBILDER.rechenzentren = (() => {
       abschnitt("rz.vertraege"),
       strecken(vertraege, Finanz.anbieter, true),
       abschnitt("rz.weitere"),
-      tabelle("kennzahlen", [T("fin.anbieter"), T("bew.spGroesse"), T("bew.spZeitraum"), T("bew.spWert"), T("lim.spHinweis"), T("feld.quelle")], weitere.map(zeile => ({
+      tabelle("berichte", [T("fin.anbieter"), T("bew.spGroesse"), T("bew.spZeitraum"), T("bew.spWert"), T("lim.spHinweis"), T("feld.quelle")], weitere.map(zeile => ({
         zellen: [Finanz.firma(zeile.anbieter), T("kz." + zeile.groesse), Finanz.zeitraum(zeile.zeitraum), Finanz.kennzahlText(zeile), zeile.hinweis ? L(zeile.hinweis) : "–", Finanz.beleg(zeile.quelle)]
       })))
     );

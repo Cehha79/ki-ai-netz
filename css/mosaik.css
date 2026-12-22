@@ -3842,23 +3842,23 @@ div.belege {
   width: 24%;
 }
 
-.vergleich.kennzahlen th:nth-child(1) {
+.vergleich.berichte th:nth-child(1) {
   width: 13%;
 }
 
-.vergleich.kennzahlen th:nth-child(2) {
+.vergleich.berichte th:nth-child(2) {
   width: 17%;
 }
 
-.vergleich.kennzahlen th:nth-child(3) {
+.vergleich.berichte th:nth-child(3) {
   width: 19%;
 }
 
-.vergleich.kennzahlen th:nth-child(4) {
+.vergleich.berichte th:nth-child(4) {
   width: 14%;
 }
 
-.vergleich.kennzahlen th:nth-child(5) {
+.vergleich.berichte th:nth-child(5) {
   width: 20%;
 }
 
@@ -3884,7 +3884,7 @@ div.belege {
   white-space: nowrap;
 }
 
-.vergleich.kennzahlen td:first-child {
+.vergleich.berichte td:first-child {
   color: inherit;
 }
 
