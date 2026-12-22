@@ -43,6 +43,16 @@ window.KI_NETZ_EIGEN = {
     }
   },
 
+  // Neuere Entwicklungen zu Verträgen des Ledgers, die am Beleg stehen. Der Betrag bleibt. Kennungen wie im
+  // Ledger. Bei jedem Abruf prüfen, ob der Hinweis noch stimmt.
+  hinweise: {
+    "nscale-anthropic-monarch-lease-2026-08": {
+      de: "Stand 12.12.2026: Nscale fährt den Bau des Rechenzentrums in West Virginia seit Dezember 2026 herunter und unterbricht ihn, weil die Finanzierung noch fehlt. Der Vertrag ist nicht gekündigt.",
+      en: "As of 12 December 2026: Nscale has been winding down and pausing construction of the data centre in West Virginia since December 2026 because financing is not yet in place. The contract has not been terminated.",
+      tr: "12.12.2026 itibarıyla: Nscale, finansman henüz sağlanamadığı için Batı Virginia'daki veri merkezinin inşaatını Aralık 2026'dan beri yavaşlatıp durduruyor. Sözleşme feshedilmedi."
+    }
+  },
+
   // Die Schichten von links nach rechts: Maschinen, Chips, Strom und Rechenleistung fließen in dieser
   // Richtung. Der Strom steht direkt vor den Rechenzentren, die ihn beziehen.
   schichten: [

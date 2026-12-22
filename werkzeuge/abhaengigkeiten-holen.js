@@ -124,6 +124,7 @@ function ledgerLesen(ledger) {
       beleg.wert = null;
       beleg.abweichung = eigen.stichprobe.abweichend[vertrag.id];
     }
+    if (eigen.hinweise[vertrag.id]) beleg.hinweis = eigen.hinweise[vertrag.id];
     const paare = [];
     for (const lieferant of rolle("provider")) for (const b of abnehmer) paare.push([lieferant, b, LEDGER_ART[vertrag.deal_type]]);
     for (const geldgeber of rolle("financier")) for (const b of abnehmer) paare.push([geldgeber, b, "geld"]);
@@ -336,6 +337,9 @@ function vergleichen(neu) {
 
 async function lauf() {
   const ledger = JSON.parse(await holen(QUELLEN.ledger));
+  for (const id of Object.keys(eigen.hinweise)) {
+    if (!ledger.deals.some(vertrag => vertrag.id === id)) console.log("Hinweis ohne Vertrag im Ledger: " + id);
+  }
   const zentren = csvLesen(await holen(QUELLEN.epoch));
   ledgerLesen(ledger);
   epochLesen(zentren);

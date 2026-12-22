@@ -429,6 +429,7 @@ const istTag = wert => /^\d{4}-\d{2}-\d{2}$/.test(wert || "");
   const schichtIds = new Set(netzEigen.schichten.map(s => s.id));
   for (const [kennung, fest] of Object.entries(netzEigen.firmen)) if (!schichtIds.has(fest.schicht)) melden("netz-eigen: unbekannte Schicht bei " + kennung);
   sprachenPruefen(netzEigen.stichprobe.abweichend, "netz-eigen.stichprobe.abweichend");
+  sprachenPruefen(netzEigen.hinweise, "netz-eigen.hinweise");
   if (!istTag(netzEigen.stichprobe.geprueftAm)) melden("netz-eigen: Datum der Stichprobe fehlt");
   netzEigen.kanten.forEach((kante, nummer) => {
     const ort = "netz-eigen.kanten[" + nummer + "] " + kante.von + " → " + kante.nach;

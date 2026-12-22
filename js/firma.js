@@ -73,7 +73,9 @@
     const von = new Set(hinein.map(k => k.von)).size;
     const an = new Set(hinaus.map(k => k.nach)).size;
     const satz = T("firma.satz").replace("{name}", firma.name).replace("{schicht}", schicht)
-      .replace("{von}", String(von)).replace("{an}", String(an)).replace("{haengen}", String(danach.size));
+      .replace("{von}", von === 1 ? T("firma.vonEine") : T("firma.vonMehrere").replace("{zahl}", String(von)))
+      .replace("{an}", an === 1 ? T("firma.anEine") : T("firma.anMehrere").replace("{zahl}", String(an)))
+      .replace("{haengen}", danach.size === 1 ? T("firma.haengtEine") : T("firma.haengenMehrere").replace("{zahl}", String(danach.size)));
 
     // Überschrift, Vorspann, Titel und Beschreibung der Seite tragen den Namen der Firma.
     document.getElementById("seitentitel").replaceChildren(eigenname("span", firma.name), document.createTextNode(" "), el("span", "", T("firma.akzent")));

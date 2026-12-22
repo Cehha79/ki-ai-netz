@@ -604,8 +604,10 @@
         teile.hinweis.append(taste, document.createTextNode(" "));
       }
     } else {
-      const schluessel = { nachbarn: "netz.hinweisDirekt", herkunft: "netz.hinweisDavor", ausfall: "netz.hinweisDanach" }[zustand.modus];
       const zahl = zustand.modus === "nachbarn" ? aus.benutzt.size : aus.firmen.size;
+      const schluessel = (zahl === 1
+        ? { nachbarn: "netz.hinweisDirektEine", herkunft: "netz.hinweisDavorEine", ausfall: "netz.hinweisDanachEine" }
+        : { nachbarn: "netz.hinweisDirekt", herkunft: "netz.hinweisDavor", ausfall: "netz.hinweisDanach" })[zustand.modus];
       teile.hinweis.append(document.createTextNode(T(schluessel).replace("{zahl}", String(zahl)).replace("{name}", firmen.get(aus.mitte).name) + " · "), knopf("", T("netz.aufheben"), () => setzen({ firma: null }, true)));
     }
     adresseSchreiben();

@@ -134,6 +134,7 @@ window.Netz = (() => {
     }
     kasten.append(aussage);
     if (b.abweichung) kasten.append(el("p", "beleg-abweichung", L(b.abweichung)));
+    if (b.hinweis) kasten.append(el("p", "beleg-abweichung", L(b.hinweis)));
     kasten.append(el("div", "beleg-angaben", angaben.join(" · ")), quellen);
     return kasten;
   }

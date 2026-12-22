@@ -7,10 +7,10 @@
   "Epoch AI, Data on AI data centers, https://epoch.ai/data/data-centers (CC BY 4.0)"
  ],
  "note": "Records with origin 'ledger' or 'epoch' are shown as stated by their source and were not verified one by one. Chip makers on 'epoch' records are derived from the chip type. Not investment advice.",
- "generated": "2026-12-14",
+ "generated": "2026-12-22",
  "sources_as_of": {
-  "ledger": "2026-11-27",
-  "epoch": "2026-11-30",
+  "ledger": "2026-12-20",
+  "epoch": "2026-12-22",
   "own": "2026-11-30"
  },
  "layers": [
@@ -30,6 +30,11 @@
    "layer": "Capital"
   },
   {
+   "id": "blackstone",
+   "name": "Blackstone",
+   "layer": "Capital"
+  },
+  {
    "id": "blue-owl-capital",
    "name": "Blue Owl Capital",
    "layer": "Capital"
@@ -37,11 +42,6 @@
   {
    "id": "jane-street",
    "name": "Jane Street",
-   "layer": "Capital"
-  },
-  {
-   "id": "blackstone",
-   "name": "Blackstone",
    "layer": "Capital"
   },
   {
@@ -75,13 +75,13 @@
    "layer": "Manufacturing"
   },
   {
-   "id": "sk-hynix",
-   "name": "SK hynix",
+   "id": "wistron",
+   "name": "Wistron",
    "layer": "Manufacturing"
   },
   {
-   "id": "wistron",
-   "name": "Wistron",
+   "id": "sk-hynix",
+   "name": "SK hynix",
    "layer": "Manufacturing"
   },
   {
@@ -93,11 +93,6 @@
    "id": "samsung",
    "name": "Samsung Electronics",
    "layer": "Manufacturing"
-  },
-  {
-   "id": "huawei",
-   "name": "Huawei",
-   "layer": "Chips and servers"
   },
   {
    "id": "broadcom",
@@ -120,11 +115,6 @@
    "layer": "Chips and servers"
   },
   {
-   "id": "intel",
-   "name": "Intel",
-   "layer": "Chips and servers"
-  },
-  {
    "id": "cisco",
    "name": "Cisco",
    "layer": "Chips and servers"
@@ -132,6 +122,16 @@
   {
    "id": "qualcomm",
    "name": "Qualcomm",
+   "layer": "Chips and servers"
+  },
+  {
+   "id": "intel",
+   "name": "Intel",
+   "layer": "Chips and servers"
+  },
+  {
+   "id": "huawei",
+   "name": "Huawei",
    "layer": "Chips and servers"
   },
   {
@@ -147,6 +147,11 @@
   {
    "id": "we-energies",
    "name": "WE Energies",
+   "layer": "Power"
+  },
+  {
+   "id": "entergy",
+   "name": "Entergy",
    "layer": "Power"
   },
   {
@@ -190,18 +195,8 @@
    "layer": "Power"
   },
   {
-   "id": "entergy",
-   "name": "Entergy",
-   "layer": "Power"
-  },
-  {
    "id": "mlgw",
    "name": "MLGW",
-   "layer": "Power"
-  },
-  {
-   "id": "american-electric-power",
-   "name": "American Electric Power",
    "layer": "Power"
   },
   {
@@ -217,6 +212,11 @@
   {
    "id": "shell-energy-europe",
    "name": "Shell Energy Europe",
+   "layer": "Power"
+  },
+  {
+   "id": "american-electric-power",
+   "name": "American Electric Power",
    "layer": "Power"
   },
   {
@@ -270,8 +270,8 @@
    "layer": "Data centres"
   },
   {
-   "id": "spacexai",
-   "name": "SpaceX / xAI",
+   "id": "ai-xpv-platform",
+   "name": "AI XPV Platform",
    "layer": "Data centres"
   },
   {
@@ -280,13 +280,8 @@
    "layer": "Data centres"
   },
   {
-   "id": "coreweave",
-   "name": "CoreWeave",
-   "layer": "Data centres"
-  },
-  {
-   "id": "ai-xpv-platform",
-   "name": "AI XPV Platform",
+   "id": "spacexai",
+   "name": "SpaceX / xAI",
    "layer": "Data centres"
   },
   {
@@ -300,8 +295,23 @@
    "layer": "Data centres"
   },
   {
+   "id": "coreweave",
+   "name": "CoreWeave",
+   "layer": "Data centres"
+  },
+  {
+   "id": "chronoscale",
+   "name": "ChronoScale Holdings",
+   "layer": "Data centres"
+  },
+  {
    "id": "g42",
    "name": "G42",
+   "layer": "Data centres"
+  },
+  {
+   "id": "applied-digital",
+   "name": "Applied Digital",
    "layer": "Data centres"
   },
   {
@@ -310,13 +320,28 @@
    "layer": "Data centres"
   },
   {
-   "id": "sb-energy",
-   "name": "SB Energy",
+   "id": "hive-digital",
+   "name": "HIVE Digital Technologies",
    "layer": "Data centres"
   },
   {
    "id": "bitdeer",
    "name": "Bitdeer Technologies",
+   "layer": "Data centres"
+  },
+  {
+   "id": "sb-energy",
+   "name": "SB Energy",
+   "layer": "Data centres"
+  },
+  {
+   "id": "china-mobile",
+   "name": "China Mobile",
+   "layer": "Data centres"
+  },
+  {
+   "id": "china-unicom",
+   "name": "China Unicom",
    "layer": "Data centres"
   },
   {
@@ -330,28 +355,18 @@
    "layer": "Data centres"
   },
   {
-   "id": "hive-digital",
-   "name": "HIVE Digital Technologies",
-   "layer": "Data centres"
-  },
-  {
    "id": "digi-power-x",
    "name": "Digi Power X",
    "layer": "Data centres"
   },
   {
-   "id": "bytedance",
-   "name": "ByteDance",
-   "layer": "Cloud groups"
+   "id": "soluna",
+   "name": "Soluna Holdings",
+   "layer": "Data centres"
   },
   {
    "id": "microsoft",
    "name": "Microsoft",
-   "layer": "Cloud groups"
-  },
-  {
-   "id": "meta",
-   "name": "Meta",
    "layer": "Cloud groups"
   },
   {
@@ -365,8 +380,18 @@
    "layer": "Cloud groups"
   },
   {
+   "id": "meta",
+   "name": "Meta",
+   "layer": "Cloud groups"
+  },
+  {
    "id": "google",
    "name": "Google",
+   "layer": "Cloud groups"
+  },
+  {
+   "id": "bytedance",
+   "name": "ByteDance",
    "layer": "Cloud groups"
   },
   {
@@ -390,6 +415,11 @@
    "layer": "Labs and platforms"
   },
   {
+   "id": "mistral",
+   "name": "Mistral AI",
+   "layer": "Labs and platforms"
+  },
+  {
    "id": "cursor",
    "name": "Cursor",
    "layer": "Labs and platforms"
@@ -400,13 +430,13 @@
    "layer": "Labs and platforms"
   },
   {
-   "id": "mistral",
-   "name": "Mistral AI",
+   "id": "openai",
+   "name": "OpenAI",
    "layer": "Labs and platforms"
   },
   {
-   "id": "openai",
-   "name": "OpenAI",
+   "id": "cohere",
+   "name": "Cohere",
    "layer": "Labs and platforms"
   },
   {
@@ -417,11 +447,6 @@
   {
    "id": "together-ai",
    "name": "Together AI",
-   "layer": "Labs and platforms"
-  },
-  {
-   "id": "cohere",
-   "name": "Cohere",
    "layer": "Labs and platforms"
   }
  ],
@@ -731,7 +756,7 @@
      "role": "power",
      "data_centre": "Meta Prometheus",
      "country": "United States",
-     "mw": 676,
+     "mw": 833,
      "confidence": "confident",
      "sources": [
       "https://engineering.fb.com/2025/09/29/data-infrastructure/metas-infrastructure-evolution-and-the-advent-of-ai/",
@@ -758,6 +783,27 @@
       "https://drive.google.com/file/d/1oHWA9vmpvFOh-LvDy5fgq_wq5ITuxd1r/view?usp=sharing",
       "https://drive.google.com/file/d/1FgfX6hqojlBtqNXJHjzJmnwWAMx4_M0b/view?usp=sharing",
       "https://www.mortenson.com/projects/abilene-data-center-development"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "applied-digital",
+   "to": "chronoscale",
+   "type": "compute",
+   "circular": true,
+   "records": [
+    {
+     "origin": "ledger",
+     "deal_type": "capacity_lease",
+     "amount_usd": 1053000000,
+     "mw": 52.8,
+     "date": "2026-12-11",
+     "status": "binding",
+     "sources": [
+      "https://www.prnewswire.com/news-releases/soluna-and-applied-digital-close-dorothy-3-joint-venture-chronoscale-signs-1-billion-lease-for-52-mw-ai-data-center-302964303.html",
+      "https://www.sec.gov/Archives/edgar/data/64463/000149315226057244/form8-k.htm",
+      "https://247wallst.com/investing/2026/12/11/applied-digital-slides-6-and-is-down-32-in-a-week-despite-a-new-1-billion-ai-data-center-lease-as-debt-worries-weigh-on-the-stock"
      ]
     }
    ]
@@ -1048,7 +1094,7 @@
      "role": "investor",
      "data_centre": "OpenAI Stargate UAE",
      "country": "United Arab Emirates",
-     "mw": null,
+     "mw": 200,
      "confidence": "likely",
      "sources": [
       "https://www.khaleejtimes.com/uae/stargate-uae-phase-1-in-two-years",
@@ -1498,7 +1544,7 @@
      "role": "user",
      "data_centre": "OpenAI Stargate UAE",
      "country": "United Arab Emirates",
-     "mw": null,
+     "mw": 200,
      "confidence": "likely",
      "sources": [
       "https://www.khaleejtimes.com/uae/stargate-uae-phase-1-in-two-years",
@@ -1722,6 +1768,40 @@
      "data_centre": "VNET Bayin Ulanqab",
      "country": "China",
      "mw": 221,
+     "confidence": "derived from chip type",
+     "sources": []
+    }
+   ]
+  },
+  {
+   "from": "huawei",
+   "to": "china-mobile",
+   "type": "chips",
+   "circular": false,
+   "records": [
+    {
+     "origin": "epoch",
+     "role": "chips",
+     "data_centre": "China Mobile Horinger",
+     "country": "China",
+     "mw": 72,
+     "confidence": "derived from chip type",
+     "sources": []
+    }
+   ]
+  },
+  {
+   "from": "huawei",
+   "to": "china-unicom",
+   "type": "chips",
+   "circular": false,
+   "records": [
+    {
+     "origin": "epoch",
+     "role": "chips",
+     "data_centre": "China Unicom Hohhot",
+     "country": "China",
+     "mw": 105,
      "confidence": "derived from chip type",
      "sources": []
     }
@@ -2024,7 +2104,7 @@
      "sources": [
       "https://blogs.microsoft.com/blog/2025/09/18/inside-the-worlds-most-powerful-ai-datacenter/",
       "https://blogs.microsoft.com/on-the-issues/2025/09/18/made-in-wisconsin-the-worlds-most-powerful-ai-datacenter/",
-      "https://drive.google.com/file/d/1azyXnreQBuYEqX2oaSUgePDGCMneez5Z/view?usp=sharing"
+      "https://local.microsoft.com/wp-content/uploads/2026/06/Boards-Mount-Pleasant-6.2.pdf"
      ]
     },
     {
@@ -2092,7 +2172,9 @@
      "sources": [
       "https://nebius.com/newsroom/nebius-announces-multi-billion-dollar-agreement-with-microsoft-for-ai-infrastructure",
       "https://www.cnbc.com/2025/09/08/nebius-stock-soars-on-ai-infrastructure-deal-with-microsoft-.html",
-      "https://finance.yahoo.com/news/nebius-signs-17-4-billion-211147146.html"
+      "https://finance.yahoo.com/news/nebius-signs-17-4-billion-211147146.html",
+      "https://finance.yahoo.com/technology/ai/articles/nebius-group-q3-earnings-call-191451371.html",
+      "https://www.bloomberg.com/news/articles/2026-11-12/nebius-shares-drop-on-neocloud-s-disappointing-revenue-outlook"
      ]
     },
     {
@@ -2159,7 +2241,9 @@
       "https://www.bloomberg.com/news/articles/2026-08-26/anthropic-to-pay-nscale-45-billion-for-ai-computing-power",
       "https://www.cnbc.com/2026/08/26/anthropic-and-nscale-strike-45-billion-cloud-deal-sources-say.html",
       "https://techcrunch.com/2026/08/26/anthropic-continues-compute-gobbling-streak-in-45-billion-deal-with-nscale/",
-      "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm"
+      "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+      "https://taipeitimes.com/News/biz/archives/2026/12/12/2003869309",
+      "https://qz.com/nscale-pausing-anthropic-data-center-west-virginia-121026"
      ]
     }
    ]
@@ -2469,7 +2553,7 @@
      "role": "chips",
      "data_centre": "OpenAI Stargate UAE",
      "country": "United Arab Emirates",
-     "mw": null,
+     "mw": 200,
      "confidence": "derived from chip type",
      "sources": [
       "https://www.khaleejtimes.com/uae/stargate-uae-phase-1-in-two-years",
@@ -2490,7 +2574,7 @@
      "role": "investor",
      "data_centre": "OpenAI Stargate UAE",
      "country": "United Arab Emirates",
-     "mw": null,
+     "mw": 200,
      "confidence": "likely",
      "sources": [
       "https://www.khaleejtimes.com/uae/stargate-uae-phase-1-in-two-years",
@@ -2549,7 +2633,7 @@
      "role": "chips",
      "data_centre": "Meta Prometheus",
      "country": "United States",
-     "mw": 676,
+     "mw": 833,
      "confidence": "derived from chip type",
      "sources": [
       "https://engineering.fb.com/2025/09/29/data-infrastructure/metas-infrastructure-evolution-and-the-advent-of-ai/",
@@ -2800,7 +2884,7 @@
      "sources": [
       "https://blogs.microsoft.com/blog/2025/09/18/inside-the-worlds-most-powerful-ai-datacenter/",
       "https://blogs.microsoft.com/on-the-issues/2025/09/18/made-in-wisconsin-the-worlds-most-powerful-ai-datacenter/",
-      "https://drive.google.com/file/d/1azyXnreQBuYEqX2oaSUgePDGCMneez5Z/view?usp=sharing"
+      "https://local.microsoft.com/wp-content/uploads/2026/06/Boards-Mount-Pleasant-6.2.pdf"
      ]
     },
     {
@@ -3169,7 +3253,7 @@
      "role": "investor",
      "data_centre": "OpenAI Stargate UAE",
      "country": "United Arab Emirates",
-     "mw": null,
+     "mw": 200,
      "confidence": "likely",
      "sources": [
       "https://www.khaleejtimes.com/uae/stargate-uae-phase-1-in-two-years",
@@ -3561,7 +3645,7 @@
      "role": "investor",
      "data_centre": "OpenAI Stargate UAE",
      "country": "United Arab Emirates",
-     "mw": null,
+     "mw": 200,
      "confidence": "likely",
      "sources": [
       "https://www.khaleejtimes.com/uae/stargate-uae-phase-1-in-two-years",
@@ -3643,6 +3727,27 @@
       "https://drive.google.com/file/d/1oHWA9vmpvFOh-LvDy5fgq_wq5ITuxd1r/view?usp=sharing",
       "https://drive.google.com/file/d/1FgfX6hqojlBtqNXJHjzJmnwWAMx4_M0b/view?usp=sharing",
       "https://www.mortenson.com/projects/abilene-data-center-development"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "soluna",
+   "to": "chronoscale",
+   "type": "compute",
+   "circular": true,
+   "records": [
+    {
+     "origin": "ledger",
+     "deal_type": "capacity_lease",
+     "amount_usd": 1053000000,
+     "mw": 52.8,
+     "date": "2026-12-11",
+     "status": "binding",
+     "sources": [
+      "https://www.prnewswire.com/news-releases/soluna-and-applied-digital-close-dorothy-3-joint-venture-chronoscale-signs-1-billion-lease-for-52-mw-ai-data-center-302964303.html",
+      "https://www.sec.gov/Archives/edgar/data/64463/000149315226057244/form8-k.htm",
+      "https://247wallst.com/investing/2026/12/11/applied-digital-slides-6-and-is-down-32-in-a-week-despite-a-new-1-billion-ai-data-center-lease-as-debt-worries-weigh-on-the-stock"
      ]
     }
    ]
@@ -3830,7 +3935,9 @@
      "sources": [
       "https://investors.terawulf.com/news-events/press-releases/detail/142/terawulf-announces-anthropic-lease-at-justified-data-campus-and-sale-of-majority-interest-in-abernathy-joint-venture-to-fluidstack",
       "https://www.cnbc.com/2026/07/06/anthropic-terawulf-data-center-ai.html",
-      "https://www.sec.gov/Archives/edgar/data/1083301/000162828026069810/wulf-20261104.htm"
+      "https://www.sec.gov/Archives/edgar/data/1083301/000162828026069810/wulf-20261104.htm",
+      "https://www.sec.gov/Archives/edgar/data/1083301/000162828026079803/wulf-20261216.htm",
+      "https://blockspace.media/insight/terawulf-anthropic-kentucky-campus-debt/"
      ]
     }
    ]
@@ -3990,7 +4097,7 @@
      "sources": [
       "https://blogs.microsoft.com/blog/2025/09/18/inside-the-worlds-most-powerful-ai-datacenter/",
       "https://blogs.microsoft.com/on-the-issues/2025/09/18/made-in-wisconsin-the-worlds-most-powerful-ai-datacenter/",
-      "https://drive.google.com/file/d/1azyXnreQBuYEqX2oaSUgePDGCMneez5Z/view?usp=sharing"
+      "https://local.microsoft.com/wp-content/uploads/2026/06/Boards-Mount-Pleasant-6.2.pdf"
      ]
     }
    ]
@@ -4006,7 +4113,7 @@
      "role": "power",
      "data_centre": "Meta Prometheus",
      "country": "United States",
-     "mw": 676,
+     "mw": 833,
      "confidence": "confident",
      "sources": [
       "https://engineering.fb.com/2025/09/29/data-infrastructure/metas-infrastructure-evolution-and-the-advent-of-ai/",
