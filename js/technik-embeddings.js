@@ -8,7 +8,7 @@ window.KI_SCHAUBILDER.embeddings = (() => {
   const { T, L, el } = window.Rahmen;
   const { zahlText } = window.Hilfen;
   const Klang = window.Klang;
-  const farben = { tiere: window.Rahmen.farbe("gruen"), essen: window.Rahmen.farbe("f"), technik: window.Rahmen.farbe("blau"), orte: window.Rahmen.farbe("tinte"), beides: window.Rahmen.farbe("rot") };
+  const farben = { tiere: window.Rahmen.farbe("gruen"), essen: window.Rahmen.farbe("violett"), technik: window.Rahmen.farbe("blau"), orte: window.Rahmen.farbe("tinte"), beides: window.Rahmen.farbe("rot") };
   // Von Hand gesetzt: x und y zwischen 0 und 1.
   const woerter = [
     { id: "hund", gruppe: "tiere", x: 0.18, y: 0.25, name: { de: "Hund", en: "dog", tr: "köpek" } },

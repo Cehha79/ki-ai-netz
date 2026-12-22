@@ -2,11 +2,11 @@
 <html lang="en" data-bereich="technik" class="ruhig" data-sprache="en"><head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="site-version" content="20">
+  <meta name="site-version" content="21">
   <meta name="description" content="Diffusion: How noise turns into an image. How a language model works, shown in diagrams you operate yourself.">
   <title>Diffusion · Technology · KI/AI-Netz</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 40 40%27%3E%3Crect width=%2740%27 height=%2740%27 rx=%278%27 fill=%27%230b0b0b%27/%3E%3Crect x=%277%27 y=%277%27 width=%2712%27 height=%2712%27 rx=%273%27 fill=%27%23338ced%27/%3E%3Crect x=%2721%27 y=%277%27 width=%2712%27 height=%2712%27 rx=%273%27 fill=%27%23e76624%27/%3E%3Crect x=%277%27 y=%2721%27 width=%2712%27 height=%2712%27 rx=%273%27 fill=%27%2300a888%27/%3E%3Crect x=%2721%27 y=%2721%27 width=%2712%27 height=%2712%27 rx=%273%27 fill=%27%23e24d8b%27/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="../css/mosaik.css?v=29">
+  <link rel="stylesheet" href="../css/mosaik.css?v=32">
   <link rel="canonical" href="https://cehha79.github.io/ki-ai-netz/en/technik-diffusion.html">
   <link rel="alternate" hreflang="en" href="https://cehha79.github.io/ki-ai-netz/en/technik-diffusion.html">
   <link rel="alternate" hreflang="de" href="https://cehha79.github.io/ki-ai-netz/de/technik-diffusion.html">
@@ -27,7 +27,7 @@
 </head>
 <body data-bereich="technik"><a class="sprung" href="#inhalt">Skip to content</a>
   <div class="seite">
-    <aside class="leiste" id="leiste" aria-label="Site navigation"><a class="marke" href="index.html"><i aria-hidden="true"><b></b><b></b><b></b><b></b></i><span>KI/AI-Netz</span></a><nav class="gruppe" aria-label="Overview"><p class="gruppe-titel">Overview</p><a href="index.html" data-bereich="start"><i class="punkt"></i><span>Dependencies</span><em>80</em></a><a href="neuigkeiten.html" data-bereich="neuigkeiten"><i class="punkt"></i><span>News</span><em>3</em></a></nav><nav class="gruppe" aria-label="Reference"><p class="gruppe-titel">Reference</p><a href="anbieter.html" data-bereich="anbieter"><i class="punkt"></i><span>Providers</span><em>40</em></a><a href="modelle.html" data-bereich="modelle"><i class="punkt"></i><span>Models</span><em>305</em></a><a href="abos.html" data-bereich="abos"><i class="punkt"></i><span>Plans and limits</span><em>12</em></a><a href="finanzen.html" data-bereich="finanzen"><i class="punkt"></i><span>Finance</span><em>4</em></a></nav><nav class="gruppe" aria-label="Understand"><p class="gruppe-titel">Understand</p><a href="technik.html" data-bereich="technik" aria-current="page"><i class="punkt"></i><span>Technology</span><em>8</em></a><div class="unter"><a href="technik.html#token" data-baustein="token">Tokens</a><a href="technik.html#kontext" data-baustein="kontext">Context window</a><a href="technik.html#attention" data-baustein="attention">Attention</a><a href="technik.html#diffusion" data-baustein="diffusion" aria-current="true">Diffusion</a><a href="technik.html#embeddings" data-baustein="embeddings">Embeddings</a><a href="technik.html#rag" data-baustein="rag">RAG</a><a href="technik.html#agenten" data-baustein="agenten">Agents and tools</a><a href="technik.html#mcp" data-baustein="mcp">MCP</a></div><a href="wissen.html" data-bereich="wissen"><i class="punkt"></i><span>Knowledge</span><em>3</em></a><a href="methodik.html" data-bereich="methodik"><i class="punkt"></i><span>Method</span><em>4</em></a></nav><div class="leiste-fuss">A project by MikaTec</div></aside>
+    <aside class="leiste" id="leiste" aria-label="Site navigation"><a class="marke" href="index.html"><i aria-hidden="true"><b></b><b></b><b></b><b></b></i><span>KI/AI-Netz</span></a><nav class="gruppe" aria-label="Overview"><p class="gruppe-titel">Overview</p><a href="index.html" data-bereich="start"><i class="punkt"></i><span>Dependencies</span><em>80</em></a><a href="neuigkeiten.html" data-bereich="neuigkeiten"><i class="punkt"></i><span>News</span></a></nav><nav class="gruppe" aria-label="Reference"><p class="gruppe-titel">Reference</p><a href="anbieter.html" data-bereich="anbieter"><i class="punkt"></i><span>Providers</span><em>40</em></a><a href="modelle.html" data-bereich="modelle"><i class="punkt"></i><span>Models</span><em>305</em></a><a href="abos.html" data-bereich="abos"><i class="punkt"></i><span>Plans and limits</span></a><a href="finanzen.html" data-bereich="finanzen"><i class="punkt"></i><span>Finance</span></a></nav><nav class="gruppe" aria-label="Understand"><p class="gruppe-titel">Understand</p><a href="technik.html" data-bereich="technik" aria-current="page"><i class="punkt"></i><span>Technology</span></a><div class="unter"><a href="technik.html#token" data-baustein="token">Tokens</a><a href="technik.html#kontext" data-baustein="kontext">Context window</a><a href="technik.html#attention" data-baustein="attention">Attention</a><a href="technik.html#diffusion" data-baustein="diffusion" aria-current="true">Diffusion</a><a href="technik.html#embeddings" data-baustein="embeddings">Embeddings</a><a href="technik.html#rag" data-baustein="rag">RAG</a><a href="technik.html#agenten" data-baustein="agenten">Agents and tools</a><a href="technik.html#mcp" data-baustein="mcp">MCP</a></div><a href="wissen.html" data-bereich="wissen"><i class="punkt"></i><span>Knowledge</span></a><a href="methodik.html" data-bereich="methodik"><i class="punkt"></i><span>Method</span></a></nav><div class="leiste-fuss">A project by MikaTec</div></aside>
     <div class="rahmen">
       <header class="kopf" id="kopf"><div class="pfad">KI/AI-Netz · <b>Technology</b></div><div class="schalter"><div class="sprachwahl" role="group" aria-label="Language"><button type="button" lang="de" aria-pressed="false">DE</button><button type="button" lang="en" aria-pressed="true">EN</button><button type="button" lang="tr" aria-pressed="false">TR</button></div><button type="button" aria-pressed="false">Sound off</button><button type="button" aria-pressed="false">Motion off</button></div></header>
       <main class="inhalt" id="inhalt" tabindex="-1">
@@ -40,24 +40,24 @@
           <p class="hinweis">Diese Seite braucht JavaScript für Navigation und Inhalte. · This site needs JavaScript for navigation and content. · Bu site gezinti ve içerik için JavaScript gerektirir.</p>
         </noscript>
       </main>
-      <footer class="fuss" id="fuss"><span>KI/AI-Netz · Site version 20</span><nav aria-label="Legal and contact"><a href="datenschutz.html">Privacy</a><a href="https://mika-tec.com/impressum.html" target="_blank" rel="noopener">Legal notice</a><a href="https://mika-tec.com/kontakt.html" target="_blank" rel="noopener">Contact</a><a href="mailto:info@mika-tec.com?subject=Feedback%20zu%20KI%2FAI%20-%20Netz">Feedback</a><a href="https://paypal.me/mikatec" target="_blank" rel="noopener">Donate</a><a href="https://www.mika-tec.com" lang="de" target="_blank" rel="noopener">MikaTec</a></nav></footer>
+      <footer class="fuss" id="fuss"><span>KI/AI-Netz · Site version 21</span><nav aria-label="Legal and contact"><a href="datenschutz.html">Privacy</a><a href="https://mika-tec.com/impressum.html" target="_blank" rel="noopener">Legal notice</a><a href="https://mika-tec.com/kontakt.html" target="_blank" rel="noopener">Contact</a><a href="mailto:info@mika-tec.com?subject=Feedback%20zu%20KI%2FAI%20-%20Netz">Feedback</a><a href="https://paypal.me/mikatec" target="_blank" rel="noopener">Donate</a><a href="https://www.mika-tec.com" lang="de" target="_blank" rel="noopener">MikaTec</a></nav></footer>
     </div>
   </div>
   <script src="../js/texte.js?v=32"></script>
-  <script src="../js/bereiche.js?v=25"></script>
+  <script src="../js/bereiche.js?v=26"></script>
   <script src="../js/klang.js?v=3"></script>
-  <script src="../js/rahmen.js?v=11"></script>
+  <script src="../js/rahmen.js?v=12"></script>
   <script src="../js/hilfen.js?v=6"></script>
   <script src="../daten/anbieter.js?v=2"></script>
   <script src="../daten/modelle.js?v=3"></script>
   <script src="../js/technik-token.js?v=3"></script>
-  <script src="../js/technik-kontext.js?v=4"></script>
+  <script src="../js/technik-kontext.js?v=5"></script>
   <script src="../js/technik-attention.js?v=3"></script>
   <script src="../js/technik-agenten.js?v=3"></script>
   <script src="../js/technik-rag.js?v=2"></script>
   <script src="../js/technik-mcp.js?v=1"></script>
   <script src="../js/technik-diffusion.js?v=1"></script>
-  <script src="../js/technik-embeddings.js?v=3"></script>
+  <script src="../js/technik-embeddings.js?v=4"></script>
   <script src="../js/reiter.js?v=4"></script>
 
 

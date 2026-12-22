@@ -11,7 +11,7 @@ window.KI_SCHAUBILDER.boerse = (() => {
   const Klang = window.Klang;
   const eintraege = window.KI_BOERSE || [];
   const datenstand = window.KI_FINANZEN_STAND || {};
-  const farben = { notiert: window.Rahmen.farbe("gruen"), mutter: window.Rahmen.farbe("blau"), laeuft: window.Rahmen.farbe("f"), eingereicht: window.Rahmen.farbe("tinte") };
+  const farben = { notiert: window.Rahmen.farbe("f"), mutter: window.Rahmen.farbe("orange"), laeuft: window.Rahmen.farbe("f"), eingereicht: window.Rahmen.farbe("tinte") };
   // Die Zeitachse reicht vom 01.01.2025 bis zum 31.12.2026.
   const anfang = Date.UTC(2025, 0, 1), ende = Date.UTC(2026, 11, 31);
   const stelle = datum => {
@@ -73,9 +73,9 @@ window.KI_SCHAUBILDER.boerse = (() => {
         const y = 82 - zeile * 22;
         const gruppe = svgKnoten("g", { class: "punkt" + (eintrag.anbieter === gewaehlt ? " gewaehlt" : ""), tabindex: "0", role: "button", "aria-label": Finanz.anbieter.get(eintrag.anbieter).name });
         gruppe.append(
-          svgKnoten("line", { x1: x, y1: y + 16, x2: x, y2: 104, stroke: farben[eintrag.status] }),
+          svgKnoten("line", { x1: x, y1: y + 16, x2: x, y2: zeile ? y + 22 : 104, stroke: farben[eintrag.status] }),
           svgKnoten("rect", { x: x - 8, y, width: 16, height: 16, fill: eintrag.erwartet ? window.Rahmen.farbe("grund") : farben[eintrag.status], stroke: farben[eintrag.status] }),
-          svgKnoten("text", { x, y: y + 12, "text-anchor": "middle", style: "fill:" + (eintrag.erwartet ? farben[eintrag.status] : window.Rahmen.farbe("grund")) + ";font-weight:700" }, String(nummer + 1))
+          svgKnoten("text", { x, y: y + 12, "text-anchor": "middle", style: "fill:" + (eintrag.erwartet ? farben[eintrag.status] : window.Rahmen.farbe("dunkel")) + ";font-weight:700" }, String(nummer + 1))
         );
         gruppe.addEventListener("click", () => waehlen(eintrag.anbieter));
         gruppe.addEventListener("keydown", ereignis => {

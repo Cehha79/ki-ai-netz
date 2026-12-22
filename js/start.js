@@ -127,16 +127,15 @@
     if (!titel) return;
     for (const alt of titel.querySelectorAll(".kennzahlen")) alt.remove();
     const liste = [];
-    if (engpass) liste.push([engpass.zahl, T("netz.kz1").replace("{name}", firmen.get(engpass.id).name), farbe(firmen.get(engpass.id).schicht), { firma: engpass.id, modus: "ausfall" }]);
-    if (meistVersorgt) liste.push([meistVersorgt[1].size, T("netz.kz2").replace("{name}", firmen.get(meistVersorgt[0]).name), farbe(firmen.get(meistVersorgt[0]).schicht), { firma: meistVersorgt[0], modus: "nachbarn" }]);
-    liste.push([alleKanten.filter(k => k.kreis).length, T("netz.kz3"), "var(--gelb)", { firma: null, art: "kreis" }]);
+    if (engpass) liste.push([engpass.zahl, T("netz.kz1").replace("{name}", firmen.get(engpass.id).name), { firma: engpass.id, modus: "ausfall" }]);
+    if (meistVersorgt) liste.push([meistVersorgt[1].size, T("netz.kz2").replace("{name}", firmen.get(meistVersorgt[0]).name), { firma: meistVersorgt[0], modus: "nachbarn" }]);
+    liste.push([alleKanten.filter(k => k.kreis).length, T("netz.kz3"), { firma: null, art: "kreis" }]);
     const reihe = el("div", "kennzahlen");
-    for (const [wert, text, farbwert, zielzustand] of liste) {
+    for (const [wert, text, zielzustand] of liste) {
       const feld = knopf("kennzahl", undefined, () => {
         setzen(Object.assign({ art: "alle", bis: null }, zielzustand), true);
         teile.abschnitt.scrollIntoView({ block: "start", behavior: window.Rahmen.bewegung() ? "smooth" : "auto" });
       });
-      feld.style.setProperty("--f", farbwert);
       const zahl = el("b", "", String(wert));
       feld.append(zahl, el("span", "", text));
       reihe.append(feld);
@@ -166,7 +165,8 @@
   }
 
   function einstiegBauen() {
-    const kasten = el("section", "einstieg");
+    const kasten = el("div", "einstieg");
+    kasten.title = T("netz.einstiegText");
     kasten.id = "einstieg";
     teile.einstiegText = el("p", "einstieg-text");
     teile.einstiegText.setAttribute("aria-live", "polite");
@@ -180,7 +180,7 @@
       teile.einstiegKnoepfe.append(taste);
     });
     teile.weiter = knopf("knopf klein", "", () => schrittZeigen(zustand.schritt === null ? 0 : (zustand.schritt + 1) % liste.length));
-    kasten.append(el("p", "etikett", T("netz.einstieg") + " · " + T("netz.einstiegZusatz")), teile.einstiegKnoepfe, teile.einstiegText, teile.weiter);
+    kasten.append(el("p", "etikett", T("netz.einstieg") + " · " + T("netz.einstiegZusatz")), teile.einstiegKnoepfe, teile.weiter);
     return kasten;
   }
 
@@ -221,7 +221,7 @@
     const bedienung = el("div", "reihe");
     bedienung.append(teile.modi, teile.wahl);
 
-    // Zeile 2: suchen, Modell wählen, Zeit zurückdrehen.
+    // Zeile 2: Modell wählen, Zeit zurückdrehen, geführter Einstieg. Die Suche steht am Ende der ersten Zeile.
     const suche = el("input", "feld");
     suche.type = "search";
     suche.id = "suche";
@@ -279,12 +279,15 @@
     teile.zeitText = el("b", "zahl");
     zeitFeld.append(el("span", "", T("netz.zeit")), teile.zeit, teile.zeitText);
     const werkzeuge = el("div", "reihe");
-    werkzeuge.append(suche, teile.modell, zeitFeld, teile.modellHinweis);
+    bedienung.append(suche);
+    werkzeuge.append(teile.modell, zeitFeld, einstiegBauen(), teile.modellHinweis);
+    const bedienleiste = el("div", "bedienleiste");
+    bedienleiste.append(bedienung, werkzeuge, teile.einstiegText);
 
     teile.hinweis = el("p", "mosaik-hinweis");
     teile.hinweis.setAttribute("aria-live", "polite");
 
-    // Lesehilfe über dem Bild: eine Tafel mit drei kleinen Mustern aus echten Steinen.
+    // Lesehilfe über dem Bild: drei kleine Muster aus echten Steinen.
     const lesehilfe = el("div", "lesehilfe");
     const muster = (klasse, steine, text) => {
       const feld = el("div", "lesehilfe-feld");
@@ -346,7 +349,7 @@
     teile.einzelheiten = el("section", "einzelheiten");
     teile.einzelheiten.id = "einzelheiten";
     teile.einzelheiten.setAttribute("aria-live", "polite");
-    teile.abschnitt.append(bedienung, werkzeuge, teile.hinweis, lesehilfe, rahmen, teile.auswahlLeiste, el("p", "fussnote", T("netz.lesehilfe")), teile.einzelheiten);
+    teile.abschnitt.append(bedienleiste, teile.hinweis, lesehilfe, rahmen, teile.auswahlLeiste, el("p", "fussnote", T("netz.lesehilfe")), teile.einzelheiten);
     return teile.abschnitt;
   }
 
@@ -534,7 +537,6 @@
     for (const eintrag of eintraege.slice(0, 3)) {
       const kachel = el("a", "tafel");
       kachel.href = "neuigkeiten.html#meldungen";
-      kachel.style.setProperty("--f", Meldungen.farben[eintrag.meldung.art]);
       kachel.append(el("time", "pfad", datumText(eintrag.meldung.datum)), eigenname("h3", eintrag.von ? eintrag.von.join(", ") + " → " + eintrag.nach : eintrag.firma), el("p", "", eintrag.von ? eintrag.angabe : eintrag.text));
       raster.append(kachel);
     }
@@ -558,9 +560,8 @@
     const abschnitt = el("section", "abschnitt");
     abschnitt.id = "daten";
     const zahlen = el("div", "kennzahlen");
-    for (const [wert, schluessel, farbwert] of [[Netz.daten.firmen.length, "netz.zFirmen", "var(--tinte)"], [alleKanten.length, "netz.zVerbindungen", "var(--tuerkis)"], [alleKanten.reduce((summe, k) => summe + k.belege.length, 0), "netz.zBelege", "var(--violett)"]]) {
+    for (const [wert, schluessel] of [[Netz.daten.firmen.length, "netz.zFirmen"], [alleKanten.length, "netz.zVerbindungen"], [alleKanten.reduce((summe, k) => summe + k.belege.length, 0), "netz.zBelege"]]) {
       const feld = el("div", "kennzahl");
-      feld.style.setProperty("--f", farbwert);
       feld.append(el("b", "", String(wert)), el("span", "", T(schluessel)));
       zahlen.append(feld);
     }
@@ -588,7 +589,8 @@
     teile.zeitText.textContent = monat ? monat.slice(5) + "." + monat.slice(0, 4) : "";
     const liste = schritte();
     [...teile.einstiegKnoepfe.children].forEach((taste, nummer) => taste.setAttribute("aria-pressed", String(nummer === zustand.schritt)));
-    teile.einstiegText.textContent = zustand.schritt === null ? T("netz.einstiegText") : liste[zustand.schritt].text;
+    teile.einstiegText.hidden = zustand.schritt === null;
+    teile.einstiegText.textContent = zustand.schritt === null ? "" : liste[zustand.schritt].text;
     teile.weiter.textContent = (zustand.schritt === null ? T("netz.starten") : T("netz.weiter")) + " →";
 
     // Hinweiszeile: ohne Auswahl drei Beispiele, mit Auswahl das Ergebnis in einem Satz.
@@ -611,7 +613,7 @@
 
   function bauen() {
     kennzahlenBauen();
-    ziel.replaceChildren(...[einstiegBauen(), mosaikBauen(), meldungenBauen(), firmenBauen(), datenBauen()].filter(Boolean));
+    ziel.replaceChildren(...[mosaikBauen(), meldungenBauen(), firmenBauen(), datenBauen()].filter(Boolean));
     hoehe();
     zeigen();
   }

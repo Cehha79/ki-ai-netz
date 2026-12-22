@@ -2,6 +2,15 @@
 // version: Nummer der Seitenversion, soweit sie für diesen Stand belegt ist, sonst null.
 window.KI_PROTOKOLL = [
   {
+    datum: "2026-12-23", version: "21",
+    titel: { de: "Ruhigere Farben, klarerer Aufbau", en: "Calmer colours, clearer layout", tr: "Daha sakin renkler, daha açık düzen" },
+    text: {
+      de: "Überschriften sind einfarbig und kleiner, alle Bereiche tragen dieselbe Akzentfarbe. Die acht Farben stehen nur noch für die Schichten und zum Unterscheiden in Schaubildern. Die Steine des Mosaiks sind dunkler mit weißer Schrift; nicht beteiligte Firmen bleiben bei einer Auswahl lesbar. Auf der Startseite liegen Einstieg, Suche, Modellwahl und Zeitregler in einer Bedienleiste, das Mosaik beginnt weiter oben. Auf breiten Bildschirmen führt nur noch die Leiste links durch die Bausteine.",
+      en: "Headings are in a single colour and smaller, and all sections share the same accent colour. The eight colours now stand only for the layers and for telling items apart in diagrams. The stones of the mosaic are darker with white text; companies that are not involved stay readable when one is selected. On the start page the introduction, search, model choice and time slider sit in one control bar, and the mosaic starts higher up. On wide screens only the bar on the left leads through the building blocks.",
+      tr: "Başlıklar tek renkli ve daha küçük; tüm bölümler aynı vurgu rengini kullanıyor. Sekiz renk artık yalnızca katmanları göstermek ve şemalarda ayrım yapmak için kullanılıyor. Mozaiğin taşları daha koyu ve beyaz yazılı; bir seçim yapıldığında ilgili olmayan şirketler de okunabilir kalıyor. Başlangıç sayfasında giriş, arama, model seçimi ve zaman ayarı tek bir kumanda çubuğunda; mozaik daha yukarıda başlıyor. Geniş ekranlarda yapı taşları arasında yalnızca soldaki çubukla geziniliyor."
+    }
+  },
+  {
     datum: "2026-12-14", version: "20",
     titel: { de: "Neuer Bereich: Abos und Limits", en: "New section: plans and limits", tr: "Yeni bölüm: abonelikler ve sınırlar" },
     text: {

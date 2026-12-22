@@ -1,7 +1,7 @@
 // Die neun Bereiche der Website mit ihren Bausteinen, in Deutsch, Englisch und Türkisch.
 // Aus dieser einen Liste entstehen die Navigation, die Seitentitel und die Reiter.
-// gruppe: Abschnitt der Seitenleiste (Reihenfolge in KI_LEISTENGRUPPEN). umfang: Zahl in der Leiste, wo sie nicht die
-// Zahl der Bausteine ist (Firmen, Anbieter, Modelle); werkzeuge/pruefen.js gleicht sie mit den Daten ab.
+// gruppe: Abschnitt der Seitenleiste (Reihenfolge in KI_LEISTENGRUPPEN). umfang: Zahl in der Leiste, nur wo es einen
+// Bestand gibt (Firmen, Anbieter, Modelle); werkzeuge/pruefen.js gleicht sie mit den Daten ab.
 // stand: "geplant" oder "fertig". Bausteine mit id haben ein eigenes Schaubild und in der gebauten Fassung eine eigene Datei;
 // Bausteine mit anker sind Sprungziele auf der Seite des Bereichs. Beide erscheinen als Unterpunkte der Seitenleiste.
 window.KI_LEISTENGRUPPEN = ["ueberblick", "nachschlagen", "verstehen"];

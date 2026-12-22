@@ -96,7 +96,7 @@
     return baustein === erster ? eintrag.datei : eintrag.datei.replace(".html", "-" + baustein.id + ".html");
   }
 
-  // Seitenleiste: Bereiche in Gruppen, jeder mit Punkt in seiner Farbe und seinem Umfang.
+  // Seitenleiste: Bereiche in Gruppen, jeder mit Punkt, und wo es einen Bestand gibt (Firmen, Anbieter, Modelle), mit dessen Zahl.
   // Der Bereich der Seite zeigt darunter seine Bausteine.
   function leisteBauen() {
     const leiste = $("leiste");
@@ -116,7 +116,8 @@
         link.href = eintrag.datei;
         link.dataset.bereich = eintrag.id;
         if (eintrag === leistenBereich) link.setAttribute("aria-current", eintrag === bereich ? "page" : "true");
-        link.append(el("i", "punkt"), el("span", "", L(eintrag.name)), el("em", "", String(eintrag.umfang || eintrag.bausteine.length)));
+        link.append(el("i", "punkt"), el("span", "", L(eintrag.name)));
+        if (eintrag.umfang) link.append(el("em", "", String(eintrag.umfang)));
         link.addEventListener("mouseenter", () => Klang.ton(660, 0.2, 0.04));
         nav.append(link);
         const unterpunkte = eintrag === leistenBereich ? eintrag.bausteine.filter(baustein => baustein.id || baustein.anker) : [];

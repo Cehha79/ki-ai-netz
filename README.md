@@ -57,7 +57,7 @@ Quelle und Datum. Dazu ein Nachschlagewerk zu Anbietern, Modellen, Technik, Wiss
   </tr>
 </table>
 
-Die Bilder zeigen den Stand vom 30.11.2026. `node werkzeuge/seiten-pruefen.mjs --ansichten` erneuert sie.
+Die Bilder zeigen den Stand vom 23.12.2026. `node werkzeuge/seiten-pruefen.mjs --ansichten` erneuert sie.
 
 ## Die neun Bereiche
 

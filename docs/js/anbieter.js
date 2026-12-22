@@ -4,7 +4,7 @@
   "use strict";
 
   const { T, L, el } = window.Rahmen;
-  const { logo, verweis, hostname, datumText, zahlText, eigenname, offeneFelder, linien, sprachkennung } = window.Hilfen;
+  const { logo, verweis, hostname, datumText, zahlText, eigenname, offeneFelder, sprachkennung } = window.Hilfen;
   const Klang = window.Klang;
   const anbieter = window.KI_ANBIETER || [];
   const gruppen = window.KI_GRUPPEN || [];
@@ -25,9 +25,6 @@
   let liste = null;
   let trefferZeile = null;
   let profil = null;
-  // Jede der fünf Gruppen hat eine Farbe aus css/mosaik.css, in fester Reihenfolge.
-  const gruppenfarben = ["blau", "orange", "tuerkis", "gelb", "pink"];
-  const gruppenfarbe = gruppe => "var(--" + gruppenfarben[gruppen.indexOf(gruppe) % gruppenfarben.length] + ")";
   const schmal = () => window.matchMedia("(max-width: 1100px)").matches;
 
   function passt(eintrag) {
@@ -45,7 +42,6 @@
       const mitglieder = anbieter.filter(eintrag => eintrag.gruppe === gruppe.id && passt(eintrag));
       if (!mitglieder.length) continue;
       const kopf = el("h3", "verz-gruppe");
-      kopf.style.setProperty("--f", gruppenfarbe(gruppe));
       kopf.append(el("i"), document.createTextNode(L(gruppe.name)), el("em", "", String(mitglieder.length)));
       teile.push(kopf);
       for (const eintrag of mitglieder) {
@@ -53,7 +49,6 @@
         const knopf = el("button", "verz-eintrag");
         knopf.type = "button";
         knopf.dataset.id = eintrag.id;
-        knopf.style.setProperty("--f", gruppenfarbe(gruppe));
         knopf.setAttribute("aria-pressed", String(eintrag.id === aktiv));
         const text = el("span");
         text.append(eigenname("b", eintrag.name), el("small", "", L(laender[eintrag.land]) + " · " + eintrag.spitzenmodell.name));
@@ -160,7 +155,6 @@
     };
     for (const b of eigene) {
       const punkt = el("li");
-      punkt.style.setProperty("--f", linien[b.art].farbe);
       const wer = el("b");
       wer.append(name(b.von), document.createTextNode(" → "), name(b.nach));
       const art = el("span", "schild");
@@ -185,7 +179,6 @@
     const titel = el("div");
     const marken = el("div", "reihe");
     const gruppenSchild = el("span", "schild");
-    gruppenSchild.style.setProperty("--f", gruppenfarbe(gruppe));
     gruppenSchild.append(el("i"), document.createTextNode(L(gruppe.name)));
     marken.append(gruppenSchild, el("span", "schild leise", L(laender[eintrag.land])));
     if (eintrag.status !== "unveraendert") marken.append(el("span", "schild leise", T("status." + eintrag.status)));
