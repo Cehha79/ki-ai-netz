@@ -30,7 +30,7 @@ window.KI_SCHAUBILDER.zeitachse = (() => {
     const alle = Meldungen.liste();
     if (!alle.length) return;
     // Die Achse endet mit dem Monat des Datenstands.
-    const [endJahr, endMonat] = ((window.KI_DATENSTAND || {}).anbieter || alle[0].datum).split("-").map(Number);
+    const [endJahr, endMonat] = ((window.KI_DATENSTAND || {}).spitzenmodelle || alle[0].datum).split("-").map(Number);
     const ende = Date.UTC(endJahr, endMonat, 1);
     const wahl = el("div", "umschalter");
     const karte = svgKnoten("svg", { class: "schaubild zeitkarte", role: "group", "aria-label": T("zeit.titel") });

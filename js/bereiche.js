@@ -92,7 +92,7 @@ window.KI_BEREICHE = [
     id: "modelle",
     datei: "modelle.html",
     gruppe: "nachschlagen",
-    umfang: 305,
+    umfang: 279,
     name: { de: "Modelle", en: "Models", tr: "Modeller" },
     titel: { de: "Modelle", en: "Models", tr: "Modeller" },
     akzent: { de: "im Vergleich", en: "compared", tr: "karşılaştırmalı" },

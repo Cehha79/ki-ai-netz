@@ -1,9 +1,11 @@
 // Anbieter der KI-Welt: Gruppen, Länder und je Anbieter Stammdaten, Kurzporträt und Spitzenmodell.
 // Jede Angabe wurde am Datum in geprueftAm an den genannten Quellen geprüft.
 // offen: Felder, die sich nicht an einer verlässlichen Quelle bestätigen ließen.
+// KI_DATENSTAND: letzter Durchgang der Stammdaten (anbieter) und der Spitzenmodelle, getrennt nach Pflegerhythmus.
 // datumBelegt: false heißt, das Datum stammt nur aus einer Sekundärquelle.
 window.KI_DATENSTAND = {
-  anbieter: "2026-11-17"
+  anbieter: "2026-11-17",
+  spitzenmodelle: "2026-12-23"
 };
 
 window.KI_LAENDER = {
@@ -136,12 +138,12 @@ window.KI_ANBIETER = [
       tr: "ChatGPT'nin ve GPT model serisinin arkasındaki ABD şirketi. Dil, görüntü ve ses modelleri geliştirir ve bunları ChatGPT ile bir API üzerinden sunar."
     },
     spitzenmodell: {
-      name: "GPT-6.2 Astra",
+      name: "GPT-6.3 Astra",
       art: "multi",
-      datum: "2026-11-17",
+      datum: "2026-12-11",
       datumBelegt: true,
       quelle: {
-        name: "OpenAI Developers – Changelog (Eintrag vom 17.11.2026) und Modellübersicht",
+        name: "OpenAI Developers – Changelog (Einträge vom 11.12.2026) und Modellübersicht",
         url: "https://developers.openai.com/api/docs/changelog"
       }
     },
@@ -155,12 +157,12 @@ window.KI_ANBIETER = [
         url: "https://developers.openai.com/api/docs/models"
       },
       {
-        name: "OpenAI Developers – GPT-6.2 Astra (Eingabearten Text und Bild)",
-        url: "https://developers.openai.com/api/docs/models/gpt-6.2-astra"
+        name: "OpenAI Developers – GPT-6.3 Astra (Modellseite)",
+        url: "https://developers.openai.com/api/docs/models/gpt-6.3-astra"
       }
     ],
     offen: [],
-    geprueftAm: "2026-11-17"
+    geprueftAm: "2026-12-23"
   },
   {
     id: "google",
@@ -374,7 +376,7 @@ window.KI_ANBIETER = [
       datum: "2026-09-10",
       datumBelegt: true,
       quelle: {
-        name: "DeepSeek API Docs – DeepSeek-V4.1-Flash Release (10.09.2026); aktuelle Fassung V4.1-Flash-1017 vom 17.10.2026",
+        name: "DeepSeek API Docs – DeepSeek-V4.1-Flash Release (10.09.2026); aktuelle Fassung V4.1-Flash-1214 vom 14.12.2026",
         url: "https://api-docs.deepseek.com/news/news260910"
       }
     },
@@ -384,7 +386,7 @@ window.KI_ANBIETER = [
         url: "https://en.wikipedia.org/wiki/DeepSeek"
       },
       {
-        name: "DeepSeek API Docs – Change Log",
+        name: "DeepSeek API Docs – Change Log (V4.1-Flash-1214, 14.12.2026)",
         url: "https://api-docs.deepseek.com/updates"
       },
       {
@@ -393,7 +395,7 @@ window.KI_ANBIETER = [
       }
     ],
     offen: [],
-    geprueftAm: "2026-11-17"
+    geprueftAm: "2026-12-23"
   },
   {
     id: "qwen",
@@ -416,10 +418,10 @@ window.KI_ANBIETER = [
       name: "Qwen4-Max",
       art: "multi",
       datum: "2026-11-16",
-      datumBelegt: false,
+      datumBelegt: true,
       quelle: {
-        name: "Alibaba Cloud Model Studio – Qwen4-Max (Modellseite; Datum laut TechNode)",
-        url: "https://www.alibabacloud.com/help/en/model-studio/qwen4-max"
+        name: "Alibaba Cloud Model Studio – Model releases and updates (Eintrag vom 16.11.2026)",
+        url: "https://www.alibabacloud.com/help/en/model-studio/newly-released-models"
       }
     },
     quellen: [
@@ -441,10 +443,9 @@ window.KI_ANBIETER = [
       }
     ],
     offen: [
-      "spitzenmodell.datum",
       "gruendung"
     ],
-    geprueftAm: "2026-11-17",
+    geprueftAm: "2026-12-23",
     hinweis: {
       de: "Das Gründungsjahr gilt für Alibaba Cloud, die Cloud-Sparte des Konzerns.",
       en: "The founding year refers to Alibaba Cloud, the group's cloud division.",
@@ -517,13 +518,13 @@ window.KI_ANBIETER = [
       tr: "2019'da kurulan Pekin merkezli Çinli yapay zekâ şirketi. Çoğu açık ağırlıklarla yayımlanan GLM dil modellerini geliştirir ve uluslararası alanda Z.ai adıyla faaliyet gösterir."
     },
     spitzenmodell: {
-      name: "GLM-5.3",
-      art: "text",
-      datum: "2026-08-18",
-      datumBelegt: true,
+      name: "GLM-5.4",
+      art: "multi",
+      datum: "2026-11-23",
+      datumBelegt: false,
       quelle: {
-        name: "Z.ai Developer Docs – Release Notes (Eintrag GLM-5.3, 18.08.2026)",
-        url: "https://docs.z.ai/release-notes/new-released"
+        name: "Z.ai Developer Docs – GLM-5.4 (neuestes Spitzenmodell; Datum laut VentureBeat und The New Stack)",
+        url: "https://docs.z.ai/guides/llm/glm-5.4"
       }
     },
     quellen: [
@@ -532,8 +533,8 @@ window.KI_ANBIETER = [
         url: "https://en.wikipedia.org/wiki/Zhipu_AI"
       },
       {
-        name: "Z.ai Developer Docs – GLM-5.3 (Spitzenmodell, nur Texteingabe)",
-        url: "https://docs.z.ai/guides/llm/glm-5.3"
+        name: "Z.ai Developer Docs – Release Notes (GLM-5.4 dort noch ohne Eintrag)",
+        url: "https://docs.z.ai/release-notes/new-released"
       },
       {
         name: "Z.ai – Chat (Weiterleitung von z.ai)",
@@ -541,9 +542,10 @@ window.KI_ANBIETER = [
       }
     ],
     offen: [
+      "spitzenmodell.datum",
       "statusText"
     ],
-    geprueftAm: "2026-11-17",
+    geprueftAm: "2026-12-23",
     hinweis: {
       de: "Tritt außerhalb Chinas seit 2025 als Z.ai auf, in China weiter als Zhipu AI. Seit Januar 2026 an der Börse Hongkong notiert.",
       en: "Has operated as Z.ai outside China since 2025 and remains Zhipu AI in China. Listed on the Hong Kong stock exchange since January 2026.",
@@ -722,13 +724,13 @@ window.KI_ANBIETER = [
       tr: "MiniMax, M serisi dil modellerinin yanı sıra video, görüntü, konuşma ve müzik modelleri geliştirir. Şanghay merkezli şirket Ocak 2026'dan beri Hong Kong borsasında işlem görür; Hailuo AI ve Talkie uygulamalarıyla tanınır."
     },
     spitzenmodell: {
-      name: "MiniMax M3",
+      name: "MiniMax M4",
       art: "multi",
-      datum: "2026-06-01",
+      datum: "2026-12-03",
       datumBelegt: true,
       quelle: {
-        name: "MiniMax Blog: MiniMax M3: Frontier Coding, 1M Context, Native Multimodality",
-        url: "https://www.minimax.io/blog/minimax-m3"
+        name: "MiniMax API Docs – Release Notes (Eintrag vom 03.12.2026)",
+        url: "https://platform.minimax.io/docs/release-notes/models"
       }
     },
     quellen: [
@@ -752,7 +754,7 @@ window.KI_ANBIETER = [
     offen: [
       "gruendung"
     ],
-    geprueftAm: "2026-11-17"
+    geprueftAm: "2026-12-23"
   },
   {
     id: "bytedance",
@@ -824,13 +826,13 @@ window.KI_ANBIETER = [
       tr: "Şanghay merkezli StepFun; metin, görüntü, ses ve ajan görevleri için Step model serisini geliştirir ve bir kısmını açık ağırlıklı olarak yayımlar. 2026'da kendi yapay zekâ telefonu STEPX Neo'yu da tanıttı."
     },
     spitzenmodell: {
-      name: "Step 5 Preview",
+      name: "Step 5",
       art: "multi",
-      datum: "2026-09-20",
+      datum: "2026-12-01",
       datumBelegt: false,
       quelle: {
-        name: "Hugging Face (offizielles Konto stepfun-ai): Step-5-Preview",
-        url: "https://huggingface.co/stepfun-ai/Step-5-Preview"
+        name: "StepFun Docs – Step 5 (neuestes Spitzenmodell; Datum laut models.dev und AIBase)",
+        url: "https://platform.stepfun.ai/docs/en/guides/models/step-5"
       }
     },
     quellen: [
@@ -851,7 +853,7 @@ window.KI_ANBIETER = [
       "spitzenmodell.datum",
       "produkt"
     ],
-    geprueftAm: "2026-11-17",
+    geprueftAm: "2026-12-23",
     logoGrund: "dunkel"
   },
   {
@@ -1741,13 +1743,13 @@ window.KI_ANBIETER = [
       tr: "Suno, metin girdilerinden vokalli eksiksiz müzik parçaları üreten modeller geliştirir ve stüdyo aracı da içeren kendi platformunu işletir. Hizmet, yapay zekâ müziği alanındaki en bilinen tekliflerden biridir."
     },
     spitzenmodell: {
-      name: "Suno v6",
+      name: "Suno v6.1",
       art: "audio",
-      datum: "2026-09-09",
+      datum: "2026-12-14",
       datumBelegt: true,
       quelle: {
-        name: "Suno, Release Notes: Introducing v6",
-        url: "https://suno.com/release-notes/introducing-v6"
+        name: "Suno, Release Notes: v6.1 and v6.1-wild, based on your feedback",
+        url: "https://suno.com/release-notes/v6-1-based-on-your-feedback"
       }
     },
     quellen: [
@@ -1761,7 +1763,7 @@ window.KI_ANBIETER = [
       }
     ],
     offen: [],
-    geprueftAm: "2026-11-17"
+    geprueftAm: "2026-12-23"
   },
   {
     id: "reve",
@@ -1975,8 +1977,8 @@ window.KI_ANBIETER = [
       datum: "2026-08-18",
       datumBelegt: true,
       quelle: {
-        name: "Cerebras, Pressemitteilung: Cerebras Unveils CS-4",
-        url: "https://www.cerebras.ai/press-release/cerebras-unveils-cs-4-up-to-30-times-faster-than-gpu-based-solutions-3347356"
+        name: "Cerebras Blog: Introducing Cerebras CS-4 (18.08.2026)",
+        url: "https://www.cerebras.ai/blog/introducing-cerebras-cs-4"
       }
     },
     quellen: [

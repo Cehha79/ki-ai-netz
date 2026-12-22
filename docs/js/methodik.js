@@ -23,7 +23,7 @@ window.Methodik = (() => {
   // null heißt: für diese Datenart gibt es kein eigenes Prüfdatum.
   const staende = {
     anbieter: (window.KI_DATENSTAND || {}).anbieter || null,
-    spitzenmodelle: (window.KI_DATENSTAND || {}).anbieter || null,
+    spitzenmodelle: (window.KI_DATENSTAND || {}).spitzenmodelle || null,
     modelle: (window.KI_MODELLE_STAND || {}).abgerufenAm || null,
     abhaengigkeiten: (window.KI_NETZ_STAND || {}).erzeugt || null,
     beziehungen: (window.KI_BEZIEHUNGEN_STAND || {}).geprueftAm || null,
